@@ -123,7 +123,7 @@ python src/main.py stats
 # Questions Attempted: 30
 # Correct Answers: 22
 # Accuracy: 73.3%
-# 
+#
 # By Domain:
 # Development: 22/30 (73.3%)
 ```

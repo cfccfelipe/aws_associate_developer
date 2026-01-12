@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Quiz - AWS Developer Associate{% endblock %}
+
+{% block content %}
+<h2>🎯 Start Your Quiz</h2>
+
+<div class="card">
+    <h3>Choose Your Study Mode</h3>
+    <p>Select a domain, topic, and number of questions to begin your practice session.</p>
+</div>
+
+<div class="grid">
+    <div class="domain-card" onclick="startQuiz('development')">
+        <h3>Development</h3>
+        <div class="weight">32%</div>
+        <p>Lambda, DynamoDB, API Gateway</p>
+        <p style="margin-top: 10px;">75 questions available</p>
+    </div>
+
+    <div class="domain-card" onclick="startQuiz('security')">
+        <h3>Security</h3>
+        <div class="weight">26%</div>
+        <p>IAM, Cognito, KMS, Encryption</p>
+        <p style="margin-top: 10px;">49 questions available</p>
+    </div>
+
+    <div class="domain-card" onclick="startQuiz('deployment')">
+        <h3>Deployment</h3>
+        <div class="weight">24%</div>
+        <p>CI/CD, CloudFormation, SAM</p>
+        <p style="margin-top: 10px;">30 questions available</p>
+    </div>
+
+    <div class="domain-card" onclick="startQuiz('optimization')">
+        <h3>Optimization</h3>
+        <div class="weight">18%</div>
+        <p>CloudWatch, X-Ray, Performance</p>
+        <p style="margin-top: 10px;">36 questions available</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Custom Quiz</h3>
+    <form method="GET" action="/quiz/session/">
+        <div style="margin-bottom: 15px;">
+            <label>Domain:</label>
+            <select name="domain" style="width: 100%; padding: 8px; margin-top: 5px;">
+                <option value="">All Domains</option>
+                <option value="development">Development (32%)</option>
+                <option value="security">Security (26%)</option>
+                <option value="deployment">Deployment (24%)</option>
+                <option value="optimization">Optimization (18%)</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Number of Questions:</label>
+            <input type="number" name="count" value="20" min="5" max="65"
+                style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+
+        <button type="submit" class="btn">Start Quiz</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>📊 Quick Stats</h3>
+    <p>Total Questions Available: <strong>190</strong></p>
+    <p>Questions Attempted: <strong>0</strong></p>
+    <p>Current Accuracy: <strong>N/A</strong></p>
+</div>
+
+<script>
+    function startQuiz(domain) {
+        window.location.href = `/quiz/session/?domain=${domain}&count=20`;
+    }
+</script>
+{% endblock %}
