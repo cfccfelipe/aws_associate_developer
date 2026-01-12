@@ -204,6 +204,37 @@ Add to `.vscode/settings.json`:
 
 ---
 
+## Migration from pip to uv
+
+This project now uses **uv** instead of pip! Key changes:
+
+### What Changed
+1. **`requirements.txt` → `pyproject.toml`**: All dependencies now in `pyproject.toml`
+2. **`ruff.toml` → `pyproject.toml`**: Ruff configuration merged into `pyproject.toml`
+3. **`venv/` → `.venv/`**: UV creates `.venv` by default
+4. **`uv.lock`**: Lockfile for reproducible builds (like `package-lock.json`)
+5. **`.python-version`**: Specifies Python 3.12 for uv
+
+### Old vs New Commands
+
+| Old (pip) | New (uv) |
+|-----------|----------|
+| `pip install -r requirements.txt` | `uv sync` |
+| `source venv/bin/activate && python` | `uv run python` |
+| `pip install <package>` | `uv add <package>` |
+| `pip freeze > requirements.txt` | `uv lock` |
+| `venv/bin/ruff check` | `uv run ruff check` |
+
+### Why UV?
+- ⚡ **10-100x faster** installs
+- 🔒 **Better dependency resolution**  
+- 💾 **Shared cache** across projects
+- 📦 **Automatic venv management**
+- 🎯 **Modern Python standard** (pyproject.toml)
+- 🔄 **Lockfile support** (reproducible builds)
+
+---
+
 ## Common Commands
 
 ```bash
