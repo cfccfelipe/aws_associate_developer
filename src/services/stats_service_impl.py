@@ -10,10 +10,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from ...models.session import UserStats
-from ...ports.flashcard_service import FlashcardServicePort
-from ...ports.question_repository import QuestionRepositoryPort
-from ...ports.stats_service import StatsServicePort
+from ..models.session import UserStats
+from ..ports.flashcard_service import FlashcardServicePort
+from ..ports.question_repository import QuestionRepositoryPort
+from ..ports.stats_service import StatsServicePort
 
 
 class StatsServiceImpl(StatsServicePort):

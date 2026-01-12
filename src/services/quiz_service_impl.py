@@ -10,10 +10,10 @@ import uuid
 from datetime import datetime
 from typing import Dict, List, Optional
 
-from ...models.question import Question
-from ...models.session import QuizSession
-from ...ports.question_repository import QuestionRepositoryPort
-from ...ports.quiz_service import QuizServicePort
+from ..models.question import Question
+from ..models.session import QuizSession
+from ..ports.question_repository import QuestionRepositoryPort
+from ..ports.quiz_service import QuizServicePort
 
 
 class QuizServiceImpl(QuizServicePort):

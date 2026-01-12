@@ -10,10 +10,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from ...models.flashcard import FlashCard
-from ...models.question import Question
-from ...ports.flashcard_service import FlashcardServicePort
-from ...ports.question_repository import QuestionRepositoryPort
+from ..models.flashcard import FlashCard
+from ..models.question import Question
+from ..ports.flashcard_service import FlashcardServicePort
+from ..ports.question_repository import QuestionRepositoryPort
 
 
 class FlashcardServiceImpl(FlashcardServicePort):

@@ -1,24 +1,21 @@
 """
 Adapters (Infrastructure Layer)
 
-This package contains concrete implementations of the ports (interfaces).
-Adapters connect the application to external systems and services.
+Infrastructure implementations that connect to external systems.
+Only repositories belong here - services are in src/services/.
+
+Following Single Responsibility Principle:
+- Adapters handle external system integration
+- Services handle business logic
 
 Structure:
-- repositories/: Data access implementations
-- services/: Business logic implementations
+- repositories/: Database, file system, API adapters
 """
 
 from .repositories.json_question_repository import JSONQuestionRepository
 from .repositories.postgres_question_repository import PostgreSQLQuestionRepository
-from .services.flashcard_service_impl import FlashcardServiceImpl
-from .services.quiz_service_impl import QuizServiceImpl
-from .services.stats_service_impl import StatsServiceImpl
 
 __all__ = [
     "JSONQuestionRepository",
     "PostgreSQLQuestionRepository",
-    "QuizServiceImpl",
-    "FlashcardServiceImpl",
-    "StatsServiceImpl",
 ]
