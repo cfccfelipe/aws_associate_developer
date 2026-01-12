@@ -1,0 +1,5 @@
+# AWS Developer Associate Exam Study Tool - Dependencies
+
+# Core dependencies
+rich>=13.0.0          # Beautiful terminal output
+typer>=0.9.0          # CLI framework
