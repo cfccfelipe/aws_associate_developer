@@ -220,7 +220,9 @@ class QuizServiceImpl(QuizServicePort):
             "domain_breakdown": domain_stats,
             "topic_breakdown": topic_stats,
             "duration_seconds": duration,
-            "started_at": session.started_at.isoformat() if session.started_at else None,
+            "started_at": session.started_at.isoformat()
+            if session.started_at
+            else None,
             "completed_at": (
                 session.completed_at.isoformat() if session.completed_at else None
             ),

@@ -10,12 +10,14 @@ Structure:
 """
 
 from .repositories.json_question_repository import JSONQuestionRepository
+from .repositories.postgres_question_repository import PostgreSQLQuestionRepository
 from .services.flashcard_service_impl import FlashcardServiceImpl
 from .services.quiz_service_impl import QuizServiceImpl
 from .services.stats_service_impl import StatsServiceImpl
 
 __all__ = [
     "JSONQuestionRepository",
+    "PostgreSQLQuestionRepository",
     "QuizServiceImpl",
     "FlashcardServiceImpl",
     "StatsServiceImpl",

@@ -6,7 +6,7 @@ and flashcard management.
 """
 
 import json
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -20,7 +20,9 @@ class FlashcardServiceImpl(FlashcardServicePort):
     """Implementation of flashcard service with spaced repetition"""
 
     def __init__(
-        self, question_repository: QuestionRepositoryPort, data_dir: Optional[Path] = None
+        self,
+        question_repository: QuestionRepositoryPort,
+        data_dir: Optional[Path] = None,
     ):
         """
         Initialize the flashcard service
@@ -76,7 +78,9 @@ class FlashcardServiceImpl(FlashcardServicePort):
 
         return list(self._flashcards.values())
 
-    def get_due_cards(self, domain: Optional[str] = None, limit: Optional[int] = None) -> List[FlashCard]:
+    def get_due_cards(
+        self, domain: Optional[str] = None, limit: Optional[int] = None
+    ) -> List[FlashCard]:
         """
         Get flashcards that are due for review
 
@@ -270,7 +274,9 @@ class FlashcardServiceImpl(FlashcardServicePort):
             "difficult": difficult,
             "new_cards": new,
             "average_ease_factor": round(avg_ease, 2),
-            "completion_percentage": round((mastered / total * 100) if total > 0 else 0, 1),
+            "completion_percentage": round(
+                (mastered / total * 100) if total > 0 else 0, 1
+            ),
         }
 
     def _load_flashcards(self):
@@ -313,21 +319,23 @@ class FlashcardServiceImpl(FlashcardServicePort):
         """Save flashcards to JSON file"""
         data = []
         for card in self._flashcards.values():
-            data.append({
-                "card_id": card.card_id,
-                "question_id": card.question_id,
-                "front": card.front,
-                "back": card.back,
-                "domain": card.domain,
-                "topics": card.topics,
-                "ease_factor": card.ease_factor,
-                "interval_days": card.interval_days,
-                "review_count": card.review_count,
-                "last_reviewed": (
-                    card.last_reviewed.isoformat() if card.last_reviewed else None
-                ),
-                "next_review": card.next_review.isoformat(),
-            })
+            data.append(
+                {
+                    "card_id": card.card_id,
+                    "question_id": card.question_id,
+                    "front": card.front,
+                    "back": card.back,
+                    "domain": card.domain,
+                    "topics": card.topics,
+                    "ease_factor": card.ease_factor,
+                    "interval_days": card.interval_days,
+                    "review_count": card.review_count,
+                    "last_reviewed": (
+                        card.last_reviewed.isoformat() if card.last_reviewed else None
+                    ),
+                    "next_review": card.next_review.isoformat(),
+                }
+            )
 
         with open(self.flashcards_file, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)

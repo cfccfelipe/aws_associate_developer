@@ -327,7 +327,7 @@ def test_question_validation():
         domain="development",
         topics=["lambda"]
     )
-    
+
     assert question.is_correct("A") == True
     assert question.is_correct("B") == False
 ```
@@ -341,11 +341,11 @@ def test_quiz_service():
     # Mock the repository
     mock_repo = Mock(spec=QuestionRepositoryPort)
     mock_repo.get_questions_by_filters.return_value = [question1, question2]
-    
+
     # Test the service
     service = QuizServiceImpl(mock_repo)
     session = service.create_quiz_session(count=2)
-    
+
     assert len(session.questions) == 2
     mock_repo.get_questions_by_filters.assert_called_once()
 ```

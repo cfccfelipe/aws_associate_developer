@@ -144,13 +144,15 @@ class StatsServiceImpl(StatsServicePort):
 
             accuracy = stats["correct"] / stats["attempts"]
             if accuracy < threshold:
-                weak_areas.append({
-                    "type": "domain",
-                    "name": domain,
-                    "accuracy": round(accuracy * 100, 1),
-                    "attempts": stats["attempts"],
-                    "recommendation": f"Focus on {domain} - practice more questions in this domain",
-                })
+                weak_areas.append(
+                    {
+                        "type": "domain",
+                        "name": domain,
+                        "accuracy": round(accuracy * 100, 1),
+                        "attempts": stats["attempts"],
+                        "recommendation": f"Focus on {domain} - practice more questions in this domain",
+                    }
+                )
 
         # Check topics
         for topic, stats in self.user_stats.topic_stats.items():
@@ -159,13 +161,15 @@ class StatsServiceImpl(StatsServicePort):
 
             accuracy = stats["correct"] / stats["attempts"]
             if accuracy < threshold:
-                weak_areas.append({
-                    "type": "topic",
-                    "name": topic,
-                    "accuracy": round(accuracy * 100, 1),
-                    "attempts": stats["attempts"],
-                    "recommendation": f"Review {topic} concepts and practice more questions",
-                })
+                weak_areas.append(
+                    {
+                        "type": "topic",
+                        "name": topic,
+                        "accuracy": round(accuracy * 100, 1),
+                        "attempts": stats["attempts"],
+                        "recommendation": f"Review {topic} concepts and practice more questions",
+                    }
+                )
 
         # Sort by accuracy (worst first)
         weak_areas.sort(key=lambda x: x["accuracy"])
@@ -188,7 +192,9 @@ class StatsServiceImpl(StatsServicePort):
         repo_stats = self.repository.get_repository_stats()
         available_domains = set(repo_stats["available_domains"])
         attempted_domains = set(self.user_stats.domain_stats.keys())
-        coverage = len(attempted_domains) / len(available_domains) if available_domains else 0
+        coverage = (
+            len(attempted_domains) / len(available_domains) if available_domains else 0
+        )
         coverage_score = coverage * 100
 
         # Factor 3: Volume (20% weight)
@@ -249,12 +255,14 @@ class StatsServiceImpl(StatsServicePort):
             )
 
         # Add to session history
-        self.user_stats.session_history.append({
-            "session_id": session_data.get("session_id"),
-            "date": datetime.now().isoformat(),
-            "score": session_data.get("score", {}),
-            "duration": session_data.get("duration"),
-        })
+        self.user_stats.session_history.append(
+            {
+                "session_id": session_data.get("session_id"),
+                "date": datetime.now().isoformat(),
+                "score": session_data.get("score", {}),
+                "duration": session_data.get("duration"),
+            }
+        )
 
         # Update study streak
         self._update_study_streak()
@@ -299,7 +307,9 @@ class StatsServiceImpl(StatsServicePort):
         weak_areas = self.get_weak_areas(threshold=0.7)
         if weak_areas:
             top_weak = weak_areas[0]
-            recommendations.append(f"Priority: Improve {top_weak['name']} (current: {top_weak['accuracy']}%)")
+            recommendations.append(
+                f"Priority: Improve {top_weak['name']} (current: {top_weak['accuracy']}%)"
+            )
 
         # Check coverage
         repo_stats = self.repository.get_repository_stats()
@@ -307,10 +317,14 @@ class StatsServiceImpl(StatsServicePort):
         missing_domains = set(repo_stats["available_domains"]) - attempted_domains
 
         if missing_domains:
-            recommendations.append(f"Practice questions from: {', '.join(missing_domains)}")
+            recommendations.append(
+                f"Practice questions from: {', '.join(missing_domains)}"
+            )
 
         if not recommendations:
-            recommendations.append("Keep up the great work! Take a mock exam to validate.")
+            recommendations.append(
+                "Keep up the great work! Take a mock exam to validate."
+            )
 
         return recommendations
 

@@ -18,7 +18,9 @@ from ...ports.question_repository import QuestionRepositoryPort
 class JSONQuestionRepository(QuestionRepositoryPort):
     """Question repository that uses JSON files for storage"""
 
-    def __init__(self, data_dir: Optional[Path] = None, resources_dir: Optional[Path] = None):
+    def __init__(
+        self, data_dir: Optional[Path] = None, resources_dir: Optional[Path] = None
+    ):
         """
         Initialize the repository
 
@@ -88,13 +90,13 @@ class JSONQuestionRepository(QuestionRepositoryPort):
 
         if topic:
             filtered = [
-                q
-                for q in filtered
-                if any(t.lower() == topic.lower() for t in q.topics)
+                q for q in filtered if any(t.lower() == topic.lower() for t in q.topics)
             ]
 
         if difficulty:
-            filtered = [q for q in filtered if q.difficulty.lower() == difficulty.lower()]
+            filtered = [
+                q for q in filtered if q.difficulty.lower() == difficulty.lower()
+            ]
 
         # Shuffle if requested
         if shuffle:
@@ -220,24 +222,28 @@ class JSONQuestionRepository(QuestionRepositoryPort):
             self._loaded = True
         else:
             # No cache file, reload from source
-            print(f"No questions file found at {self.questions_file}, parsing from markdown...")
+            print(
+                f"No questions file found at {self.questions_file}, parsing from markdown..."
+            )
             self.reload_from_source()
 
     def _save_to_json(self):
         """Save questions to JSON file"""
         data = []
         for question in self._questions:
-            data.append({
-                "id": question.id,
-                "text": question.text,
-                "options": question.options,
-                "correct_answer": question.correct_answer,
-                "explanation": question.explanation,
-                "domain": question.domain,
-                "topics": question.topics,
-                "difficulty": question.difficulty,
-                "source_file": question.source_file,
-            })
+            data.append(
+                {
+                    "id": question.id,
+                    "text": question.text,
+                    "options": question.options,
+                    "correct_answer": question.correct_answer,
+                    "explanation": question.explanation,
+                    "domain": question.domain,
+                    "topics": question.topics,
+                    "difficulty": question.difficulty,
+                    "source_file": question.source_file,
+                }
+            )
 
         with open(self.questions_file, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)

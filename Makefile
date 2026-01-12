@@ -1,15 +1,25 @@
-.PHONY: help install setup run test clean migrate shell parse-questions
+.PHONY: help install setup run test clean migrate shell parse-questions docker-build docker-up docker-down docker-logs
 
 # Colors for output
 BLUE := \033[0;34m
 GREEN := \033[0;32m
 YELLOW := \033[0;33m
+RED := \033[0;31m
 NC := \033[0m # No Color
 
 help: ## Show this help message
 	@echo "$(BLUE)AWS Developer Associate Exam Preparation - Available Commands$(NC)"
 	@echo ""
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "$(GREEN)%-20s$(NC) %s\n", $$1, $$2}'
+	@echo "$(YELLOW)Docker Commands:$(NC)"
+	@echo "  $(GREEN)docker-build$(NC)      - Build Docker containers"
+	@echo "  $(GREEN)docker-up$(NC)         - Start all services (PostgreSQL + Django)"
+	@echo "  $(GREEN)docker-down$(NC)       - Stop all services"
+	@echo "  $(GREEN)docker-logs$(NC)       - View container logs"
+	@echo "  $(GREEN)docker-shell$(NC)      - Open shell in Django container"
+	@echo "  $(GREEN)docker-db-shell$(NC)   - Open PostgreSQL shell"
+	@echo ""
+	@echo "$(YELLOW)Local Development:$(NC)"
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(GREEN)%-20s$(NC) %s\n", $$1, $$2}'
 	@echo ""
 
 install: ## Install all dependencies
@@ -182,6 +192,65 @@ mock-exam: ## Run a full mock exam (65 questions, timed)
 	@echo "$(BLUE)Starting Mock Exam (65 questions, 130 minutes)$(NC)"
 	@echo "$(YELLOW)Good luck!$(NC)"
 	./venv/bin/python src/main.py quiz --count 65 --timed
+
+# ==========================================
+# Docker Commands
+# ==========================================
+
+docker-build: ## Build Docker containers
+	@echo "$(BLUE)Building Docker containers...$(NC)"
+	docker-compose build
+	@echo "$(GREEN)✓ Containers built$(NC)"
+
+docker-up: ## Start all services (PostgreSQL + Django)
+	@echo "$(BLUE)Starting services...$(NC)"
+	docker-compose up -d
+	@echo "$(GREEN)✓ Services started$(NC)"
+	@echo "$(YELLOW)Web app: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)PostgreSQL: localhost:5432$(NC)"
+
+docker-down: ## Stop all services
+	@echo "$(BLUE)Stopping services...$(NC)"
+	docker-compose down
+	@echo "$(GREEN)✓ Services stopped$(NC)"
+
+docker-logs: ## View container logs
+	docker-compose logs -f
+
+docker-shell: ## Open shell in Django container
+	@echo "$(BLUE)Opening Django container shell...$(NC)"
+	docker-compose exec web bash
+
+docker-db-shell: ## Open PostgreSQL shell
+	@echo "$(BLUE)Opening PostgreSQL shell...$(NC)"
+	docker-compose exec postgres psql -U aws_exam_user -d aws_exam
+
+docker-restart: ## Restart all services
+	@echo "$(BLUE)Restarting services...$(NC)"
+	docker-compose restart
+	@echo "$(GREEN)✓ Services restarted$(NC)"
+
+docker-clean: ## Stop and remove all containers, volumes, and images
+	@echo "$(RED)Removing all containers, volumes, and images...$(NC)"
+	docker-compose down -v --rmi all
+	@echo "$(GREEN)✓ Cleaned$(NC)"
+
+docker-migrate: ## Run Django migrations in container
+	@echo "$(BLUE)Running migrations...$(NC)"
+	docker-compose exec web python manage.py migrate
+	@echo "$(GREEN)✓ Migrations complete$(NC)"
+
+docker-parse-questions: ## Parse questions in container
+	@echo "$(BLUE)Parsing questions...$(NC)"
+	docker-compose exec web python src/parser.py
+	@echo "$(GREEN)✓ Questions parsed$(NC)"
+
+docker-create-superuser: ## Create Django superuser in container
+	docker-compose exec web python manage.py createsuperuser
+
+docker-dev: docker-up docker-migrate docker-parse-questions ## Start development environment
+	@echo "$(GREEN)✓ Development environment ready!$(NC)"
+	@echo "$(YELLOW)Access at: http://localhost:8000$(NC)"
 
 version: ## Show version information
 	@echo "$(BLUE)AWS Developer Associate Exam Prep System$(NC)"
