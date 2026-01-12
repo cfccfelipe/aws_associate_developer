@@ -55,3 +55,4 @@ known-first-party = ["src", "web"]
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]  # Allow unused imports in __init__.py
 "*/migrations/*" = ["E501", "N806"]  # Ignore line length and naming in migrations
+"src/adapters/database_session_manager.py" = ["N812"]  # Allow PgConnection type alias
