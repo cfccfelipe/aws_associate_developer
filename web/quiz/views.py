@@ -107,3 +107,54 @@ def quiz_web_home(request):
             "title": "AWS Developer Associate Quiz",
         },
     )
+
+
+def quiz_session(request):
+    """Active quiz session"""
+    # TODO: Implement quiz session logic
+    return render(
+        request,
+        "quiz/session.html",
+        {
+            "title": "Quiz Session",
+        },
+    )
+
+
+def quiz_results(request, session_id):
+    """Quiz results page"""
+    # TODO: Load session results
+    return render(
+        request,
+        "quiz/results.html",
+        {
+            "title": "Quiz Results",
+            "session_id": session_id,
+        },
+    )
+
+
+@api_view(["GET"])
+def get_question(request, question_id):
+    """Get a specific question"""
+    # TODO: Implement question retrieval
+    return Response(
+        {
+            "question_id": question_id,
+            "text": "Sample question text",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+        }
+    )
+
+
+@api_view(["POST"])
+def submit_answer(request):
+    """Submit answer for evaluation"""
+    # TODO: Implement answer evaluation
+    data = request.data
+    return Response(
+        {
+            "correct": True,
+            "explanation": "Sample explanation",
+        }
+    )
