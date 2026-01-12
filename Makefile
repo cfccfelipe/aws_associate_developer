@@ -199,54 +199,54 @@ mock-exam: ## Run a full mock exam (65 questions, timed)
 
 docker-build: ## Build Docker containers
 	@echo "$(BLUE)Building Docker containers...$(NC)"
-	docker-compose build
+	docker compose build
 	@echo "$(GREEN)✓ Containers built$(NC)"
 
 docker-up: ## Start all services (PostgreSQL + Django)
 	@echo "$(BLUE)Starting services...$(NC)"
-	docker-compose up -d
+	docker compose up -d
 	@echo "$(GREEN)✓ Services started$(NC)"
 	@echo "$(YELLOW)Web app: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)PostgreSQL: localhost:5432$(NC)"
 
 docker-down: ## Stop all services
 	@echo "$(BLUE)Stopping services...$(NC)"
-	docker-compose down
+	docker compose down
 	@echo "$(GREEN)✓ Services stopped$(NC)"
 
 docker-logs: ## View container logs
-	docker-compose logs -f
+	docker compose logs -f
 
 docker-shell: ## Open shell in Django container
 	@echo "$(BLUE)Opening Django container shell...$(NC)"
-	docker-compose exec web bash
+	docker compose exec web bash
 
 docker-db-shell: ## Open PostgreSQL shell
 	@echo "$(BLUE)Opening PostgreSQL shell...$(NC)"
-	docker-compose exec postgres psql -U aws_exam_user -d aws_exam
+	docker compose exec postgres psql -U aws_exam_user -d aws_exam
 
 docker-restart: ## Restart all services
 	@echo "$(BLUE)Restarting services...$(NC)"
-	docker-compose restart
+	docker compose restart
 	@echo "$(GREEN)✓ Services restarted$(NC)"
 
 docker-clean: ## Stop and remove all containers, volumes, and images
 	@echo "$(RED)Removing all containers, volumes, and images...$(NC)"
-	docker-compose down -v --rmi all
+	docker compose down -v --rmi all
 	@echo "$(GREEN)✓ Cleaned$(NC)"
 
 docker-migrate: ## Run Django migrations in container
 	@echo "$(BLUE)Running migrations...$(NC)"
-	docker-compose exec web python manage.py migrate
+	docker compose exec web python manage.py migrate
 	@echo "$(GREEN)✓ Migrations complete$(NC)"
 
 docker-parse-questions: ## Parse questions in container
 	@echo "$(BLUE)Parsing questions...$(NC)"
-	docker-compose exec web python src/parser.py
+	docker compose exec web python src/parser.py
 	@echo "$(GREEN)✓ Questions parsed$(NC)"
 
 docker-create-superuser: ## Create Django superuser in container
-	docker-compose exec web python manage.py createsuperuser
+	docker compose exec web python manage.py createsuperuser
 
 docker-dev: docker-up docker-migrate docker-parse-questions ## Start development environment
 	@echo "$(GREEN)✓ Development environment ready!$(NC)"
