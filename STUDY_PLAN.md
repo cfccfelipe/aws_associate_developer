@@ -8,7 +8,7 @@
 ### Time Allocation by Domain
 Based on exam weightings and complexity:
 - **Domain 1 - Development (32%):** 6 hours
-- **Domain 2 - Security (26%):** 5 hours  
+- **Domain 2 - Security (26%):** 5 hours
 - **Domain 3 - Deployment (24%):** 4.5 hours
 - **Domain 4 - Troubleshooting (18%):** 3.5 hours
 
