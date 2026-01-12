@@ -265,9 +265,7 @@ class QuizServiceImpl(QuizServicePort):
 
         for domain, weight in domain_weights.items():
             count = round(total_questions * weight)
-            domain_questions = self.repository.get_questions_by_filters(
-                domain=domain, shuffle=True, limit=count
-            )
+            domain_questions = self.repository.get_questions_by_filters(domain=domain, shuffle=True, limit=count)
             questions.extend(domain_questions)
 
         # Shuffle all questions

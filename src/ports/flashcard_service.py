@@ -44,9 +44,7 @@ class FlashcardServicePort(ABC):
         pass
 
     @abstractmethod
-    def review_card(
-        self, card_id: str, was_correct: bool, confidence_level: int | None = None
-    ) -> FlashCard:
+    def review_card(self, card_id: str, was_correct: bool, confidence_level: int | None = None) -> FlashCard:
         """
         Record a flashcard review and update spaced repetition schedule
 

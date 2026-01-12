@@ -76,9 +76,7 @@ class StatsServiceImpl(StatsServicePort):
             }
 
         accuracy = (
-            domain_data["correct"] / domain_data["attempts"] * 100
-            if domain_data.get("attempts", 0) > 0
-            else 0
+            domain_data["correct"] / domain_data["attempts"] * 100 if domain_data.get("attempts", 0) > 0 else 0
         )
 
         # Get topic breakdown for this domain
@@ -111,11 +109,7 @@ class StatsServiceImpl(StatsServicePort):
         if not topic_data:
             return {"topic": topic, "attempts": 0, "correct": 0, "accuracy": 0}
 
-        accuracy = (
-            topic_data["correct"] / topic_data["attempts"] * 100
-            if topic_data.get("attempts", 0) > 0
-            else 0
-        )
+        accuracy = topic_data["correct"] / topic_data["attempts"] * 100 if topic_data.get("attempts", 0) > 0 else 0
 
         return {
             "topic": topic,
@@ -149,9 +143,7 @@ class StatsServiceImpl(StatsServicePort):
                         "name": domain,
                         "accuracy": round(accuracy * 100, 1),
                         "attempts": stats["attempts"],
-                        "recommendation": (
-                            f"Focus on {domain} - practice more questions in this domain"
-                        ),
+                        "recommendation": (f"Focus on {domain} - practice more questions in this domain"),
                     }
                 )
 
@@ -208,10 +200,7 @@ class StatsServiceImpl(StatsServicePort):
 
         # Calculate weighted score
         readiness_score = (
-            accuracy_score * 0.4
-            + coverage_score * 0.3
-            + volume_score * 0.2
-            + consistency_score * 0.1
+            accuracy_score * 0.4 + coverage_score * 0.3 + volume_score * 0.2 + consistency_score * 0.1
         )
 
         # Determine readiness level
@@ -306,9 +295,7 @@ class StatsServiceImpl(StatsServicePort):
         weak_areas = self.get_weak_areas(threshold=0.7)
         if weak_areas:
             top_weak = weak_areas[0]
-            recommendations.append(
-                f"Priority: Improve {top_weak['name']} (current: {top_weak['accuracy']}%)"
-            )
+            recommendations.append(f"Priority: Improve {top_weak['name']} (current: {top_weak['accuracy']}%)")
 
         # Check coverage
         repo_stats = self.repository.get_repository_stats()

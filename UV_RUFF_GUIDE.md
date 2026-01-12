@@ -227,7 +227,7 @@ This project now uses **uv** instead of pip! Key changes:
 
 ### Why UV?
 - ⚡ **10-100x faster** installs
-- 🔒 **Better dependency resolution**  
+- 🔒 **Better dependency resolution**
 - 💾 **Shared cache** across projects
 - 📦 **Automatic venv management**
 - 🎯 **Modern Python standard** (pyproject.toml)

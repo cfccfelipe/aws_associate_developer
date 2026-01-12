@@ -59,6 +59,8 @@ class JSONQuestionRepository(QuestionRepositoryPort):
         domain: str | None = None,
         topic: str | None = None,
         difficulty: str | None = None,
+        tags: list[str] | None = None,
+        service: str | None = None,
         limit: int | None = None,
         shuffle: bool = False,
     ) -> list[Question]:
@@ -69,6 +71,8 @@ class JSONQuestionRepository(QuestionRepositoryPort):
             domain: Filter by domain (development, security, deployment, optimization)
             topic: Filter by topic (lambda, dynamodb, etc.)
             difficulty: Filter by difficulty (easy, medium, hard)
+            tags: Optional list of tags to filter by
+            service: Optional AWS service filter
             limit: Maximum number of questions to return
             shuffle: Whether to randomize the order
 
@@ -109,7 +113,12 @@ class JSONQuestionRepository(QuestionRepositoryPort):
         """Get all questions for a specific topic"""
         return self.get_questions_by_filters(topic=topic)
 
-    def get_available_domains(self) -> list[str]:
+    def get_question_count(self, domain: str | None = None, topic: str | None = None) -> int:
+        """Count questions matching optional filters"""
+        filtered = self.get_questions_by_filters(domain=domain, topic=topic)
+        return len(filtered)
+
+    def get_all_domains(self) -> list[str]:
         """Get list of all available domains"""
         if not self._loaded:
             self._load_questions()
@@ -117,15 +126,66 @@ class JSONQuestionRepository(QuestionRepositoryPort):
         domains = {q.domain for q in self._questions}
         return sorted(domains)
 
-    def get_available_topics(self) -> list[str]:
+    def get_all_topics(self, domain: str | None = None) -> list[str]:
         """Get list of all available topics"""
         if not self._loaded:
             self._load_questions()
 
         topics = set()
         for question in self._questions:
-            topics.update(question.topics)
+            if domain is None or question.domain.lower() == domain.lower():
+                topics.update(question.topics)
         return sorted(topics)
+
+    def get_all_services(self) -> list[str]:
+        """Get list of all AWS services covered in questions"""
+        if not self._loaded:
+            self._load_questions()
+
+        # Extract services from topics (topics often contain service names)
+        services = set()
+        for question in self._questions:
+            for topic in question.topics:
+                # Common AWS services
+                if any(
+                    service in topic.lower()
+                    for service in [
+                        "lambda",
+                        "dynamodb",
+                        "s3",
+                        "ec2",
+                        "rds",
+                        "api gateway",
+                        "cloudformation",
+                        "cloudwatch",
+                        "sns",
+                        "sqs",
+                        "kinesis",
+                        "ecs",
+                        "eks",
+                        "fargate",
+                        "elasticbeanstalk",
+                        "codepipeline",
+                        "codebuild",
+                        "codedeploy",
+                        "codecommit",
+                        "iam",
+                        "cognito",
+                        "kms",
+                        "secrets manager",
+                        "parameter store",
+                        "xray",
+                        "step functions",
+                    ]
+                ):
+                    services.add(topic)
+        return sorted(services)
+
+    def save_questions(self, questions: list[Question]):
+        """Save/update questions in the repository"""
+        self._questions = questions
+        self._save_to_json()
+        self._loaded = True
 
     def reload_from_source(self) -> int:
         """
@@ -187,8 +247,9 @@ class JSONQuestionRepository(QuestionRepositoryPort):
             "domains": domain_counts,
             "difficulties": difficulty_counts,
             "topics": topic_counts,
-            "available_domains": self.get_available_domains(),
-            "available_topics": self.get_available_topics(),
+            "all_domains": self.get_all_domains(),
+            "all_topics": self.get_all_topics(),
+            "all_services": self.get_all_services(),
         }
 
     def _load_questions(self):

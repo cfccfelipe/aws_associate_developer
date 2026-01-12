@@ -122,6 +122,8 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         domain: str | None = None,
         topic: str | None = None,
         difficulty: str | None = None,
+        tags: list[str] | None = None,
+        service: str | None = None,
         limit: int | None = None,
         shuffle: bool = False,
     ) -> list[Question]:
@@ -170,7 +172,28 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         """Get all questions for a specific topic"""
         return self.get_questions_by_filters(topic=topic)
 
-    def get_available_domains(self) -> list[str]:
+    def get_question_count(self, domain: str | None = None, topic: str | None = None) -> int:
+        """Count questions matching optional filters"""
+        conn = self._get_connection()
+        try:
+            with conn.cursor() as cur:
+                query = "SELECT COUNT(*) FROM questions WHERE 1=1"
+                params = []
+
+                if domain:
+                    query += " AND domain = %s"
+                    params.append(domain)
+
+                if topic:
+                    query += " AND %s = ANY(topics)"
+                    params.append(topic)
+
+                cur.execute(query, params)
+                return cur.fetchone()[0]
+        finally:
+            conn.close()
+
+    def get_all_domains(self) -> list[str]:
         """Get list of all available domains"""
         conn = self._get_connection()
         try:
@@ -180,17 +203,118 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             conn.close()
 
-    def get_available_topics(self) -> list[str]:
+    def get_all_topics(self, domain: str | None = None) -> list[str]:
         """Get list of all available topics"""
         conn = self._get_connection()
         try:
             with conn.cursor() as cur:
-                cur.execute("""
+                if domain:
+                    cur.execute(
+                        """
+                        SELECT DISTINCT unnest(topics) as topic
+                        FROM questions
+                        WHERE domain = %s
+                        ORDER BY topic
+                        """,
+                        (domain,),
+                    )
+                else:
+                    cur.execute(
+                        """
+                        SELECT DISTINCT unnest(topics) as topic
+                        FROM questions
+                        ORDER BY topic
+                        """
+                    )
+                return [row[0] for row in cur.fetchall()]
+        finally:
+            conn.close()
+
+    def get_all_services(self) -> list[str]:
+        """Get list of all AWS services covered in questions"""
+        conn = self._get_connection()
+        try:
+            with conn.cursor() as cur:
+                # Get all unique topics that likely contain service names
+                cur.execute(
+                    """
                     SELECT DISTINCT unnest(topics) as topic
                     FROM questions
                     ORDER BY topic
-                """)
-                return [row[0] for row in cur.fetchall()]
+                    """
+                )
+                all_topics = [row[0] for row in cur.fetchall()]
+
+                # Filter for common AWS services
+                services = []
+                service_keywords = [
+                    "lambda",
+                    "dynamodb",
+                    "s3",
+                    "ec2",
+                    "rds",
+                    "api gateway",
+                    "cloudformation",
+                    "cloudwatch",
+                    "sns",
+                    "sqs",
+                    "kinesis",
+                    "ecs",
+                    "eks",
+                    "fargate",
+                    "elasticbeanstalk",
+                    "codepipeline",
+                    "codebuild",
+                    "codedeploy",
+                    "codecommit",
+                    "iam",
+                    "cognito",
+                    "kms",
+                    "secrets manager",
+                    "parameter store",
+                    "xray",
+                    "step functions",
+                ]
+
+                for topic in all_topics:
+                    if any(service in topic.lower() for service in service_keywords):
+                        services.append(topic)
+
+                return services
+        finally:
+            conn.close()
+
+    def save_questions(self, questions: list[Question]):
+        """Save/update questions in the repository"""
+        conn = self._get_connection()
+        try:
+            with conn.cursor() as cur:
+                # Clear existing questions
+                cur.execute("DELETE FROM questions")
+
+                # Insert new questions
+                for question in questions:
+                    cur.execute(
+                        """
+                        INSERT INTO questions
+                        (id, text, options, correct_answer, explanation,
+                         domain, topics, difficulty, source_file)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        """,
+                        (
+                            question.id,
+                            question.text,
+                            json.dumps(question.options),
+                            question.correct_answer,
+                            question.explanation,
+                            question.domain,
+                            question.topics,
+                            question.difficulty,
+                            question.source_file,
+                        ),
+                    )
+
+                conn.commit()
         finally:
             conn.close()
 
@@ -270,8 +394,9 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
                     "domains": domain_counts,
                     "difficulties": difficulty_counts,
                     "topics": topic_counts,
-                    "available_domains": self.get_available_domains(),
-                    "available_topics": self.get_available_topics(),
+                    "all_domains": self.get_all_domains(),
+                    "all_topics": self.get_all_topics(),
+                    "all_services": self.get_all_services(),
                 }
         finally:
             conn.close()
@@ -281,9 +406,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         return Question(
             id=row["id"],
             text=row["text"],
-            options=row["options"]
-            if isinstance(row["options"], dict)
-            else json.loads(row["options"]),
+            options=row["options"] if isinstance(row["options"], dict) else json.loads(row["options"]),
             correct_answer=row["correct_answer"],
             explanation=row["explanation"],
             domain=row["domain"],

@@ -112,9 +112,7 @@ Good luck with your exam preparation! 🚀
                 continue
 
             console.print(f"\n[bold cyan]Question {idx}/{len(session.questions)}[/bold cyan]")
-            console.print(
-                f"[yellow]Domain: {config.DOMAINS[question['domain']]['name']}[/yellow]\n"
-            )
+            console.print(f"[yellow]Domain: {config.DOMAINS[question['domain']]['name']}[/yellow]\n")
 
             # Display question
             console.print(Panel(question["question_text"], border_style="cyan", box=box.ROUNDED))
@@ -140,14 +138,10 @@ Good luck with your exam preparation! 🚀
                         console.print("[bold green]✓ Correct![/bold green]")
                         console.print(f"[green]{question['explanation']}[/green]")
                     else:
-                        console.print(
-                            f"[bold red]✗ Incorrect. Correct answer: {correct}[/bold red]"
-                        )
+                        console.print(f"[bold red]✗ Incorrect. Correct answer: {correct}[/bold red]")
                         console.print(f"[green]✓ {correct}: {question['explanation']}[/green]")
                         if answer in question["incorrect_explanations"]:
-                            console.print(
-                                f"[red]✗ {answer}: {question['incorrect_explanations'][answer]}[/red]"
-                            )
+                            console.print(f"[red]✗ {answer}: {question['incorrect_explanations'][answer]}[/red]")
 
                     if idx < len(session.questions):
                         Prompt.ask("\nPress Enter to continue", default="")
@@ -251,9 +245,7 @@ Good luck with your exam preparation! 🚀
             console.print("4 - Correct after hesitation")
             console.print("5 - Perfect recall")
 
-            quality = int(
-                Prompt.ask("Rate your recall", choices=["1", "2", "3", "4", "5"], default="3")
-            )
+            quality = int(Prompt.ask("Rate your recall", choices=["1", "2", "3", "4", "5"], default="3"))
 
             self.flashcard_system.update_card(card.id, quality)
 
@@ -295,9 +287,7 @@ Good luck with your exam preparation! 🚀
 
             for domain, domain_stats in stats["by_domain"].items():
                 accuracy = (
-                    (domain_stats["correct"] / domain_stats["total"] * 100)
-                    if domain_stats["total"] > 0
-                    else 0
+                    (domain_stats["correct"] / domain_stats["total"] * 100) if domain_stats["total"] > 0 else 0
                 )
                 domain_name = config.DOMAINS[domain]["name"]
 
@@ -334,9 +324,7 @@ Good luck with your exam preparation! 🚀
             for session in recent:
                 if session.score is not None:
                     date = datetime.fromisoformat(session.start_time).strftime("%Y-%m-%d %H:%M")
-                    console.print(
-                        f"  • {date} - {session.mode.upper()} - Score: {session.score:.1f}%"
-                    )
+                    console.print(f"  • {date} - {session.mode.upper()} - Score: {session.score:.1f}%")
 
         Prompt.ask("\nPress Enter to continue", default="")
 

@@ -75,9 +75,7 @@ class QuestionParser:
             correct_answer = correct_match.group(1)
 
             # Extract explanation
-            explanation_match = re.search(
-                rf"✔\s*{correct_answer}\s+is correct:\s*(.*?)(?=✖|$)", block, re.DOTALL
-            )
+            explanation_match = re.search(rf"✔\s*{correct_answer}\s+is correct:\s*(.*?)(?=✖|$)", block, re.DOTALL)
             explanation = explanation_match.group(1).strip() if explanation_match else ""
 
             # Extract incorrect explanations

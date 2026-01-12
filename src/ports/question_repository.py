@@ -72,6 +72,8 @@ class QuestionRepositoryPort(ABC):
         difficulty: str | None = None,
         tags: list[str] | None = None,
         service: str | None = None,
+        limit: int | None = None,
+        shuffle: bool = False,
     ) -> list[Question]:
         """
         Get questions matching multiple filters
@@ -82,6 +84,8 @@ class QuestionRepositoryPort(ABC):
             difficulty: Optional difficulty filter
             tags: Optional list of tags
             service: Optional AWS service filter
+            limit: Maximum number of questions to return
+            shuffle: Whether to randomize the order
 
         Returns:
             List of Question objects matching all filters

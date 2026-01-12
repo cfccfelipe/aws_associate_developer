@@ -245,9 +245,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
 
         total = len(self._flashcards)
         due = len([c for c in self._flashcards.values() if c.next_review <= now])
-        mastered = len(
-            [c for c in self._flashcards.values() if c.ease_factor >= 2.5 and c.review_count >= 3]
-        )
+        mastered = len([c for c in self._flashcards.values() if c.ease_factor >= 2.5 and c.review_count >= 3])
         difficult = len([c for c in self._flashcards.values() if c.ease_factor < 2.0])
         new = len([c for c in self._flashcards.values() if c.review_count == 0])
 
@@ -286,9 +284,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
                 interval_days=card_data.get("interval_days", 1),
                 review_count=card_data.get("review_count", 0),
                 last_reviewed=(
-                    datetime.fromisoformat(card_data["last_reviewed"])
-                    if card_data.get("last_reviewed")
-                    else None
+                    datetime.fromisoformat(card_data["last_reviewed"]) if card_data.get("last_reviewed") else None
                 ),
                 next_review=(
                     datetime.fromisoformat(card_data["next_review"])
@@ -315,9 +311,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
                     "ease_factor": card.ease_factor,
                     "interval_days": card.interval_days,
                     "review_count": card.review_count,
-                    "last_reviewed": (
-                        card.last_reviewed.isoformat() if card.last_reviewed else None
-                    ),
+                    "last_reviewed": (card.last_reviewed.isoformat() if card.last_reviewed else None),
                     "next_review": card.next_review.isoformat(),
                 }
             )
