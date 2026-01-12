@@ -23,10 +23,10 @@ help: ## Show this help message
 	@echo ""
 
 install: ## Install all dependencies
-	@echo "$(BLUE)Installing dependencies...$(NC)"
+	@echo "$(BLUE)Installing dependencies with uv...$(NC)"
 	python3 -m venv venv
-	./venv/bin/pip install --upgrade pip
-	./venv/bin/pip install -r requirements.txt
+	~/.local/bin/uv pip install --python venv/bin/python --upgrade pip
+	~/.local/bin/uv pip install --python venv/bin/python -r requirements.txt
 	@echo "$(GREEN)✓ Dependencies installed$(NC)"
 
 setup: install parse-questions migrate ## Complete setup (install, parse questions, migrate DB)
@@ -77,6 +77,25 @@ cli-flashcards: ## Start CLI flashcard review
 
 cli-stats: ## View CLI statistics
 	./venv/bin/python src/main.py stats
+
+lint: ## Run ruff linter
+	@echo "$(BLUE)Running ruff linter...$(NC)"
+	./venv/bin/ruff check src/ web/
+	@echo "$(GREEN)✓ Linting complete$(NC)"
+
+format: ## Format code with ruff
+	@echo "$(BLUE)Formatting code with ruff...$(NC)"
+	./venv/bin/ruff format src/ web/
+	@echo "$(GREEN)✓ Formatting complete$(NC)"
+
+format-check: ## Check code formatting without changes
+	@echo "$(BLUE)Checking code formatting...$(NC)"
+	./venv/bin/ruff format --check src/ web/
+
+lint-fix: ## Run ruff linter and auto-fix issues
+	@echo "$(BLUE)Running ruff linter with auto-fix...$(NC)"
+	./venv/bin/ruff check --fix src/ web/
+	@echo "$(GREEN)✓ Linting and fixes complete$(NC)"
 
 clean: ## Clean up generated files and cache
 	@echo "$(BLUE)Cleaning up...$(NC)"

@@ -2,7 +2,6 @@
 
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
-from typing import Dict, List, Optional
 
 
 @dataclass
@@ -10,14 +9,14 @@ class QuizSession:
     """Represents a quiz session"""
 
     session_id: str
-    domain: Optional[str] = None
-    topic: Optional[str] = None
+    domain: str | None = None
+    topic: str | None = None
     total_questions: int = 0
     correct_answers: int = 0
     start_time: str = field(default_factory=lambda: datetime.now().isoformat())
-    end_time: Optional[str] = None
-    questions_attempted: List[str] = field(default_factory=list)
-    answers: Dict[str, str] = field(default_factory=dict)  # question_id -> answer
+    end_time: str | None = None
+    questions_attempted: list[str] = field(default_factory=list)
+    answers: dict[str, str] = field(default_factory=dict)  # question_id -> answer
 
     def to_dict(self):
         return asdict(self)
@@ -67,10 +66,10 @@ class UserStats:
 
     total_questions_attempted: int = 0
     correct_answers: int = 0
-    by_domain: Dict[str, Dict[str, int]] = field(default_factory=dict)
-    by_topic: Dict[str, Dict[str, int]] = field(default_factory=dict)
-    question_history: List[Dict] = field(default_factory=list)
-    sessions: List[Dict] = field(default_factory=list)
+    by_domain: dict[str, dict[str, int]] = field(default_factory=dict)
+    by_topic: dict[str, dict[str, int]] = field(default_factory=dict)
+    question_history: list[dict] = field(default_factory=list)
+    sessions: list[dict] = field(default_factory=list)
 
     @property
     def overall_accuracy(self) -> float:
@@ -83,7 +82,7 @@ class UserStats:
         self,
         question_id: str,
         domain: str,
-        topic: Optional[str],
+        topic: str | None,
         is_correct: bool,
         answer: str,
     ):
@@ -128,7 +127,7 @@ class UserStats:
             return 0.0
         return (stats["correct"] / stats["total"]) * 100
 
-    def get_weak_topics(self, threshold: float = 70.0) -> List[str]:
+    def get_weak_topics(self, threshold: float = 70.0) -> list[str]:
         """Get topics with accuracy below threshold"""
         weak = []
         for topic, stats in self.by_topic.items():

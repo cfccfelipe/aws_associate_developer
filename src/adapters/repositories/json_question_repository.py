@@ -8,7 +8,6 @@ It parses markdown files from resources/ and caches them in data/questions.json.
 import json
 import random
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from ...models.question import Question
 from ...parser import QuestionParser
@@ -18,9 +17,7 @@ from ...ports.question_repository import QuestionRepositoryPort
 class JSONQuestionRepository(QuestionRepositoryPort):
     """Question repository that uses JSON files for storage"""
 
-    def __init__(
-        self, data_dir: Optional[Path] = None, resources_dir: Optional[Path] = None
-    ):
+    def __init__(self, data_dir: Path | None = None, resources_dir: Path | None = None):
         """
         Initialize the repository
 
@@ -35,19 +32,19 @@ class JSONQuestionRepository(QuestionRepositoryPort):
         self.questions_file = self.data_dir / "questions.json"
 
         # In-memory cache
-        self._questions: List[Question] = []
+        self._questions: list[Question] = []
         self._loaded = False
 
         # Ensure data directory exists
         self.data_dir.mkdir(parents=True, exist_ok=True)
 
-    def get_all_questions(self) -> List[Question]:
+    def get_all_questions(self) -> list[Question]:
         """Get all questions from the repository"""
         if not self._loaded:
             self._load_questions()
         return self._questions.copy()
 
-    def get_question_by_id(self, question_id: str) -> Optional[Question]:
+    def get_question_by_id(self, question_id: str) -> Question | None:
         """Get a specific question by ID"""
         if not self._loaded:
             self._load_questions()
@@ -59,12 +56,12 @@ class JSONQuestionRepository(QuestionRepositoryPort):
 
     def get_questions_by_filters(
         self,
-        domain: Optional[str] = None,
-        topic: Optional[str] = None,
-        difficulty: Optional[str] = None,
-        limit: Optional[int] = None,
+        domain: str | None = None,
+        topic: str | None = None,
+        difficulty: str | None = None,
+        limit: int | None = None,
         shuffle: bool = False,
-    ) -> List[Question]:
+    ) -> list[Question]:
         """
         Get questions matching the specified filters
 
@@ -89,14 +86,10 @@ class JSONQuestionRepository(QuestionRepositoryPort):
             filtered = [q for q in filtered if q.domain.lower() == domain.lower()]
 
         if topic:
-            filtered = [
-                q for q in filtered if any(t.lower() == topic.lower() for t in q.topics)
-            ]
+            filtered = [q for q in filtered if any(t.lower() == topic.lower() for t in q.topics)]
 
         if difficulty:
-            filtered = [
-                q for q in filtered if q.difficulty.lower() == difficulty.lower()
-            ]
+            filtered = [q for q in filtered if q.difficulty.lower() == difficulty.lower()]
 
         # Shuffle if requested
         if shuffle:
@@ -108,15 +101,15 @@ class JSONQuestionRepository(QuestionRepositoryPort):
 
         return filtered
 
-    def get_questions_by_domain(self, domain: str) -> List[Question]:
+    def get_questions_by_domain(self, domain: str) -> list[Question]:
         """Get all questions for a specific domain"""
         return self.get_questions_by_filters(domain=domain)
 
-    def get_questions_by_topic(self, topic: str) -> List[Question]:
+    def get_questions_by_topic(self, topic: str) -> list[Question]:
         """Get all questions for a specific topic"""
         return self.get_questions_by_filters(topic=topic)
 
-    def get_available_domains(self) -> List[str]:
+    def get_available_domains(self) -> list[str]:
         """Get list of all available domains"""
         if not self._loaded:
             self._load_questions()
@@ -124,7 +117,7 @@ class JSONQuestionRepository(QuestionRepositoryPort):
         domains = set(q.domain for q in self._questions)
         return sorted(domains)
 
-    def get_available_topics(self) -> List[str]:
+    def get_available_topics(self) -> list[str]:
         """Get list of all available topics"""
         if not self._loaded:
             self._load_questions()
@@ -166,7 +159,7 @@ class JSONQuestionRepository(QuestionRepositoryPort):
 
         return len(self._questions)
 
-    def get_repository_stats(self) -> Dict[str, any]:
+    def get_repository_stats(self) -> dict[str, any]:
         """Get statistics about the question repository"""
         if not self._loaded:
             self._load_questions()
@@ -201,7 +194,7 @@ class JSONQuestionRepository(QuestionRepositoryPort):
     def _load_questions(self):
         """Load questions from JSON file"""
         if self.questions_file.exists():
-            with open(self.questions_file, "r", encoding="utf-8") as f:
+            with open(self.questions_file, encoding="utf-8") as f:
                 data = json.load(f)
 
             self._questions = []
@@ -222,9 +215,7 @@ class JSONQuestionRepository(QuestionRepositoryPort):
             self._loaded = True
         else:
             # No cache file, reload from source
-            print(
-                f"No questions file found at {self.questions_file}, parsing from markdown..."
-            )
+            print(f"No questions file found at {self.questions_file}, parsing from markdown...")
             self.reload_from_source()
 
     def _save_to_json(self):

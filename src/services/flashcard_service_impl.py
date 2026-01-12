@@ -8,7 +8,6 @@ and flashcard management.
 import json
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from ..models.flashcard import FlashCard
 from ..models.question import Question
@@ -22,7 +21,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
     def __init__(
         self,
         question_repository: QuestionRepositoryPort,
-        data_dir: Optional[Path] = None,
+        data_dir: Path | None = None,
     ):
         """
         Initialize the flashcard service
@@ -45,7 +44,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
         self.data_dir.mkdir(parents=True, exist_ok=True)
 
         # In-memory storage
-        self._flashcards: Dict[str, FlashCard] = {}
+        self._flashcards: dict[str, FlashCard] = {}
         self._loaded = False
 
     def create_flashcard_from_question(self, question: Question) -> FlashCard:
@@ -64,23 +63,21 @@ class FlashcardServiceImpl(FlashcardServicePort):
 
         return flashcard
 
-    def get_flashcard(self, card_id: str) -> Optional[FlashCard]:
+    def get_flashcard(self, card_id: str) -> FlashCard | None:
         """Get a specific flashcard by ID"""
         if not self._loaded:
             self._load_flashcards()
 
         return self._flashcards.get(card_id)
 
-    def get_all_flashcards(self) -> List[FlashCard]:
+    def get_all_flashcards(self) -> list[FlashCard]:
         """Get all flashcards"""
         if not self._loaded:
             self._load_flashcards()
 
         return list(self._flashcards.values())
 
-    def get_due_cards(
-        self, domain: Optional[str] = None, limit: Optional[int] = None
-    ) -> List[FlashCard]:
+    def get_due_cards(self, domain: str | None = None, limit: int | None = None) -> list[FlashCard]:
         """
         Get flashcards that are due for review
 
@@ -143,7 +140,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
 
         return card
 
-    def get_study_recommendations(self, max_cards: int = 20) -> Dict[str, any]:
+    def get_study_recommendations(self, max_cards: int = 20) -> dict[str, any]:
         """
         Get personalized study recommendations
 
@@ -217,9 +214,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
             "study_time_estimate_minutes": len(study_cards) * 2,  # ~2 min per card
         }
 
-    def create_flashcards_from_wrong_answers(
-        self, questions: List[Question]
-    ) -> List[FlashCard]:
+    def create_flashcards_from_wrong_answers(self, questions: list[Question]) -> list[FlashCard]:
         """
         Create flashcards from incorrectly answered questions
 
@@ -241,7 +236,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
 
         return created
 
-    def get_flashcard_stats(self) -> Dict[str, any]:
+    def get_flashcard_stats(self) -> dict[str, any]:
         """Get statistics about flashcard collection"""
         if not self._loaded:
             self._load_flashcards()
@@ -251,21 +246,13 @@ class FlashcardServiceImpl(FlashcardServicePort):
         total = len(self._flashcards)
         due = len([c for c in self._flashcards.values() if c.next_review <= now])
         mastered = len(
-            [
-                c
-                for c in self._flashcards.values()
-                if c.ease_factor >= 2.5 and c.review_count >= 3
-            ]
+            [c for c in self._flashcards.values() if c.ease_factor >= 2.5 and c.review_count >= 3]
         )
         difficult = len([c for c in self._flashcards.values() if c.ease_factor < 2.0])
         new = len([c for c in self._flashcards.values() if c.review_count == 0])
 
         # Average ease factor
-        avg_ease = (
-            sum(c.ease_factor for c in self._flashcards.values()) / total
-            if total > 0
-            else 0
-        )
+        avg_ease = sum(c.ease_factor for c in self._flashcards.values()) / total if total > 0 else 0
 
         return {
             "total_cards": total,
@@ -274,9 +261,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
             "difficult": difficult,
             "new_cards": new,
             "average_ease_factor": round(avg_ease, 2),
-            "completion_percentage": round(
-                (mastered / total * 100) if total > 0 else 0, 1
-            ),
+            "completion_percentage": round((mastered / total * 100) if total > 0 else 0, 1),
         }
 
     def _load_flashcards(self):
@@ -285,7 +270,7 @@ class FlashcardServiceImpl(FlashcardServicePort):
             self._loaded = True
             return
 
-        with open(self.flashcards_file, "r", encoding="utf-8") as f:
+        with open(self.flashcards_file, encoding="utf-8") as f:
             data = json.load(f)
 
         self._flashcards = {}

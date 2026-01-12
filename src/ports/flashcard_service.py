@@ -1,7 +1,6 @@
 """Flashcard Service Port - defines the interface for flashcard operations"""
 
 from abc import ABC, abstractmethod
-from typing import List, Optional
 
 from src.models import FlashCard
 
@@ -18,9 +17,7 @@ class FlashcardServicePort(ABC):
     """
 
     @abstractmethod
-    def get_due_cards(
-        self, category: Optional[str] = None, limit: int = 20
-    ) -> List[FlashCard]:
+    def get_due_cards(self, category: str | None = None, limit: int = 20) -> list[FlashCard]:
         """
         Get flashcards that are due for review
 
@@ -34,7 +31,7 @@ class FlashcardServicePort(ABC):
         pass
 
     @abstractmethod
-    def get_card(self, card_id: str) -> Optional[FlashCard]:
+    def get_card(self, card_id: str) -> FlashCard | None:
         """
         Get a specific flashcard by ID
 
@@ -48,7 +45,7 @@ class FlashcardServicePort(ABC):
 
     @abstractmethod
     def review_card(
-        self, card_id: str, was_correct: bool, confidence_level: Optional[int] = None
+        self, card_id: str, was_correct: bool, confidence_level: int | None = None
     ) -> FlashCard:
         """
         Record a flashcard review and update spaced repetition schedule
@@ -64,7 +61,7 @@ class FlashcardServicePort(ABC):
         pass
 
     @abstractmethod
-    def get_categories(self) -> List[str]:
+    def get_categories(self) -> list[str]:
         """
         Get list of all flashcard categories
 

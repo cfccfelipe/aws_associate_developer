@@ -8,7 +8,6 @@ analytics, and exam readiness calculations.
 import json
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from ..models.session import UserStats
 from ..ports.flashcard_service import FlashcardServicePort
@@ -23,7 +22,7 @@ class StatsServiceImpl(StatsServicePort):
         self,
         question_repository: QuestionRepositoryPort,
         flashcard_service: FlashcardServicePort,
-        data_dir: Optional[Path] = None,
+        data_dir: Path | None = None,
     ):
         """
         Initialize the statistics service
@@ -50,7 +49,7 @@ class StatsServiceImpl(StatsServicePort):
         # Load user stats
         self.user_stats = self._load_stats()
 
-    def get_overall_stats(self) -> Dict[str, any]:
+    def get_overall_stats(self) -> dict[str, any]:
         """Get overall user performance statistics"""
         return {
             "total_attempts": self.user_stats.total_questions_attempted,
@@ -63,7 +62,7 @@ class StatsServiceImpl(StatsServicePort):
             "total_study_time_minutes": self.user_stats.total_study_time_minutes,
         }
 
-    def get_domain_stats(self, domain: str) -> Dict[str, any]:
+    def get_domain_stats(self, domain: str) -> dict[str, any]:
         """Get statistics for a specific domain"""
         domain_data = self.user_stats.domain_stats.get(domain, {})
 
@@ -105,7 +104,7 @@ class StatsServiceImpl(StatsServicePort):
             "topics": topics,
         }
 
-    def get_topic_stats(self, topic: str) -> Dict[str, any]:
+    def get_topic_stats(self, topic: str) -> dict[str, any]:
         """Get statistics for a specific topic"""
         topic_data = self.user_stats.topic_stats.get(topic, {})
 
@@ -125,7 +124,7 @@ class StatsServiceImpl(StatsServicePort):
             "accuracy": round(accuracy, 1),
         }
 
-    def get_weak_areas(self, threshold: float = 0.7) -> List[Dict[str, any]]:
+    def get_weak_areas(self, threshold: float = 0.7) -> list[dict[str, any]]:
         """
         Identify weak areas (domains/topics below threshold)
 
@@ -176,7 +175,7 @@ class StatsServiceImpl(StatsServicePort):
 
         return weak_areas
 
-    def get_exam_readiness_score(self) -> Dict[str, any]:
+    def get_exam_readiness_score(self) -> dict[str, any]:
         """
         Calculate exam readiness score based on multiple factors
 
@@ -192,9 +191,7 @@ class StatsServiceImpl(StatsServicePort):
         repo_stats = self.repository.get_repository_stats()
         available_domains = set(repo_stats["available_domains"])
         attempted_domains = set(self.user_stats.domain_stats.keys())
-        coverage = (
-            len(attempted_domains) / len(available_domains) if available_domains else 0
-        )
+        coverage = len(attempted_domains) / len(available_domains) if available_domains else 0
         coverage_score = coverage * 100
 
         # Factor 3: Volume (20% weight)
@@ -242,7 +239,7 @@ class StatsServiceImpl(StatsServicePort):
             "recommendations": self._get_readiness_recommendations(readiness_score),
         }
 
-    def record_quiz_session(self, session_data: Dict[str, any]):
+    def record_quiz_session(self, session_data: dict[str, any]):
         """Record a completed quiz session"""
         # Update stats from session
         for question_id, answer_data in session_data.get("answers", {}).items():
@@ -291,7 +288,7 @@ class StatsServiceImpl(StatsServicePort):
             if days_gap > 1:
                 self.user_stats.study_streak_days = 0
 
-    def _get_readiness_recommendations(self, score: float) -> List[str]:
+    def _get_readiness_recommendations(self, score: float) -> list[str]:
         """Get recommendations based on readiness score"""
         recommendations = []
 
@@ -317,14 +314,10 @@ class StatsServiceImpl(StatsServicePort):
         missing_domains = set(repo_stats["available_domains"]) - attempted_domains
 
         if missing_domains:
-            recommendations.append(
-                f"Practice questions from: {', '.join(missing_domains)}"
-            )
+            recommendations.append(f"Practice questions from: {', '.join(missing_domains)}")
 
         if not recommendations:
-            recommendations.append(
-                "Keep up the great work! Take a mock exam to validate."
-            )
+            recommendations.append("Keep up the great work! Take a mock exam to validate.")
 
         return recommendations
 
@@ -333,7 +326,7 @@ class StatsServiceImpl(StatsServicePort):
         if not self.stats_file.exists():
             return UserStats()
 
-        with open(self.stats_file, "r", encoding="utf-8") as f:
+        with open(self.stats_file, encoding="utf-8") as f:
             data = json.load(f)
 
         stats = UserStats()

@@ -1,0 +1,62 @@
+# Ruff configuration for AWS Exam Study System
+
+# Target Python 3.12
+target-version = "py312"
+
+# Line length
+line-length = 100
+
+# Exclude patterns
+extend-exclude = [
+    "venv",
+    ".venv",
+    "__pycache__",
+    "*.pyc",
+    ".pytest_cache",
+    ".ruff_cache",
+    "migrations",
+    "data",
+]
+
+[lint]
+# Enable additional rules
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+]
+
+# Ignore specific rules
+ignore = [
+    "E501",  # line too long (handled by formatter)
+    "B008",  # do not perform function calls in argument defaults
+    "B904",  # use raise from to specify exception cause
+]
+
+# Allow autofix for all enabled rules
+fixable = ["ALL"]
+unfixable = []
+
+# Ignore in specific files
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]  # imported but unused
+"**/migrations/*.py" = ["ALL"]  # ignore all in migrations
+
+[format]
+# Use double quotes for strings
+quote-style = "double"
+
+# Indent with 4 spaces
+indent-style = "space"
+
+# Respect magic trailing comma
+skip-magic-trailing-comma = false
+
+# Format docstrings
+docstring-code-format = true

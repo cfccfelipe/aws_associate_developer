@@ -12,6 +12,8 @@ from pathlib import Path
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent))
 
+from flashcards import FlashcardSystem
+from quiz_engine import QuizEngine
 from rich import box
 from rich.console import Console
 from rich.markdown import Markdown
@@ -20,8 +22,6 @@ from rich.prompt import Confirm, Prompt
 from rich.table import Table
 
 import config
-from flashcards import FlashcardSystem
-from quiz_engine import QuizEngine
 
 console = Console()
 
@@ -49,9 +49,7 @@ Welcome to your interactive study companion!
 
 Good luck with your exam preparation! 🚀
 """
-        console.print(
-            Panel(Markdown(welcome_text), border_style="blue", box=box.ROUNDED)
-        )
+        console.print(Panel(Markdown(welcome_text), border_style="blue", box=box.ROUNDED))
 
     def main_menu(self):
         """Display main menu and get user choice"""
@@ -62,9 +60,7 @@ Good luck with your exam preparation! 🚀
         console.print("4. 📊 View Statistics")
         console.print("5. ❌ Exit")
 
-        choice = Prompt.ask(
-            "\nSelect an option", choices=["1", "2", "3", "4", "5"], default="1"
-        )
+        choice = Prompt.ask("\nSelect an option", choices=["1", "2", "3", "4", "5"], default="1")
         return choice
 
     def practice_quiz_menu(self):
@@ -77,9 +73,7 @@ Good luck with your exam preparation! 🚀
         console.print("5. Troubleshooting & Optimization (18%)")
         console.print("6. Back to main menu")
 
-        choice = Prompt.ask(
-            "Select domain", choices=["1", "2", "3", "4", "5", "6"], default="1"
-        )
+        choice = Prompt.ask("Select domain", choices=["1", "2", "3", "4", "5", "6"], default="1")
 
         domain_map = {
             "1": None,
@@ -117,23 +111,17 @@ Good luck with your exam preparation! 🚀
             if not question:
                 continue
 
-            console.print(
-                f"\n[bold cyan]Question {idx}/{len(session.questions)}[/bold cyan]"
-            )
+            console.print(f"\n[bold cyan]Question {idx}/{len(session.questions)}[/bold cyan]")
             console.print(
                 f"[yellow]Domain: {config.DOMAINS[question['domain']]['name']}[/yellow]\n"
             )
 
             # Display question
-            console.print(
-                Panel(question["question_text"], border_style="cyan", box=box.ROUNDED)
-            )
+            console.print(Panel(question["question_text"], border_style="cyan", box=box.ROUNDED))
 
             # Display options
             for option_key in sorted(question["options"].keys()):
-                console.print(
-                    f"  [bold]{option_key}.[/bold] {question['options'][option_key]}"
-                )
+                console.print(f"  [bold]{option_key}.[/bold] {question['options'][option_key]}")
 
             # Get answer
             answer = Prompt.ask(
@@ -155,9 +143,7 @@ Good luck with your exam preparation! 🚀
                         console.print(
                             f"[bold red]✗ Incorrect. Correct answer: {correct}[/bold red]"
                         )
-                        console.print(
-                            f"[green]✓ {correct}: {question['explanation']}[/green]"
-                        )
+                        console.print(f"[green]✓ {correct}: {question['explanation']}[/green]")
                         if answer in question["incorrect_explanations"]:
                             console.print(
                                 f"[red]✗ {answer}: {question['incorrect_explanations'][answer]}[/red]"
@@ -196,11 +182,7 @@ Good luck with your exam preparation! 🚀
             table.add_column("Percentage", justify="right")
 
             for domain, stats in results["by_domain"].items():
-                percentage = (
-                    (stats["correct"] / stats["total"] * 100)
-                    if stats["total"] > 0
-                    else 0
-                )
+                percentage = (stats["correct"] / stats["total"] * 100) if stats["total"] > 0 else 0
                 domain_name = config.DOMAINS[domain]["name"]
 
                 # Color based on performance
@@ -235,8 +217,7 @@ Good luck with your exam preparation! 🚀
 
         console.print(
             Panel(
-                f"[bold green]Flashcard Review[/bold green]\n"
-                f"Cards due today: {len(due_cards)}",
+                f"[bold green]Flashcard Review[/bold green]\nCards due today: {len(due_cards)}",
                 border_style="green",
             )
         )
@@ -271,21 +252,15 @@ Good luck with your exam preparation! 🚀
             console.print("5 - Perfect recall")
 
             quality = int(
-                Prompt.ask(
-                    "Rate your recall", choices=["1", "2", "3", "4", "5"], default="3"
-                )
+                Prompt.ask("Rate your recall", choices=["1", "2", "3", "4", "5"], default="3")
             )
 
             self.flashcard_system.update_card(card.id, quality)
 
             if quality < 3:
-                console.print(
-                    "[yellow]Don't worry! You'll see this again soon.[/yellow]"
-                )
+                console.print("[yellow]Don't worry! You'll see this again soon.[/yellow]")
             else:
-                console.print(
-                    f"[green]Great! Next review in {card.interval_days} days.[/green]"
-                )
+                console.print(f"[green]Great! Next review in {card.interval_days} days.[/green]")
 
             if idx < len(due_cards):
                 time.sleep(1)
@@ -354,15 +329,11 @@ Good luck with your exam preparation! 🚀
         # Recent sessions
         if self.quiz_engine.history:
             console.print("\n[bold cyan]Recent Sessions[/bold cyan]")
-            recent = sorted(
-                self.quiz_engine.history, key=lambda x: x.start_time, reverse=True
-            )[:5]
+            recent = sorted(self.quiz_engine.history, key=lambda x: x.start_time, reverse=True)[:5]
 
             for session in recent:
                 if session.score is not None:
-                    date = datetime.fromisoformat(session.start_time).strftime(
-                        "%Y-%m-%d %H:%M"
-                    )
+                    date = datetime.fromisoformat(session.start_time).strftime("%Y-%m-%d %H:%M")
                     console.print(
                         f"  • {date} - {session.mode.upper()} - Score: {session.score:.1f}%"
                     )

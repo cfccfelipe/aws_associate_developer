@@ -8,7 +8,6 @@ and answer validation logic.
 import random
 import uuid
 from datetime import datetime
-from typing import Dict, List, Optional
 
 from ..models.question import Question
 from ..models.session import QuizSession
@@ -27,14 +26,14 @@ class QuizServiceImpl(QuizServicePort):
             question_repository: Repository for accessing questions
         """
         self.repository = question_repository
-        self._active_sessions: Dict[str, QuizSession] = {}
+        self._active_sessions: dict[str, QuizSession] = {}
 
     def create_quiz_session(
         self,
         count: int = 20,
-        domain: Optional[str] = None,
-        topic: Optional[str] = None,
-        difficulty: Optional[str] = None,
+        domain: str | None = None,
+        topic: str | None = None,
+        difficulty: str | None = None,
     ) -> QuizSession:
         """
         Create a new quiz session with specified parameters
@@ -81,11 +80,11 @@ class QuizServiceImpl(QuizServicePort):
 
         return session
 
-    def get_session(self, session_id: str) -> Optional[QuizSession]:
+    def get_session(self, session_id: str) -> QuizSession | None:
         """Get an existing quiz session by ID"""
         return self._active_sessions.get(session_id)
 
-    def get_current_question(self, session_id: str) -> Optional[Question]:
+    def get_current_question(self, session_id: str) -> Question | None:
         """Get the current question for a session"""
         session = self.get_session(session_id)
         if not session:
@@ -96,9 +95,7 @@ class QuizServiceImpl(QuizServicePort):
 
         return session.questions[session.current_index]
 
-    def submit_answer(
-        self, session_id: str, question_id: str, answer: str
-    ) -> Dict[str, any]:
+    def submit_answer(self, session_id: str, question_id: str, answer: str) -> dict[str, any]:
         """
         Submit an answer for the current question
 
@@ -145,7 +142,7 @@ class QuizServiceImpl(QuizServicePort):
             "progress": f"{session.current_index}/{len(session.questions)}",
         }
 
-    def get_session_score(self, session_id: str) -> Dict[str, any]:
+    def get_session_score(self, session_id: str) -> dict[str, any]:
         """
         Get the current score for a session
 
@@ -167,7 +164,7 @@ class QuizServiceImpl(QuizServicePort):
             "remaining": len(session.questions) - session.current_index,
         }
 
-    def get_session_results(self, session_id: str) -> Dict[str, any]:
+    def get_session_results(self, session_id: str) -> dict[str, any]:
         """
         Get detailed results for a completed session
 
@@ -189,10 +186,7 @@ class QuizServiceImpl(QuizServicePort):
                 domain_stats[domain] = {"total": 0, "correct": 0}
 
             domain_stats[domain]["total"] += 1
-            if (
-                question.id in session.answers
-                and session.answers[question.id]["correct"]
-            ):
+            if question.id in session.answers and session.answers[question.id]["correct"]:
                 domain_stats[domain]["correct"] += 1
 
         # Analyze by topic
@@ -203,10 +197,7 @@ class QuizServiceImpl(QuizServicePort):
                     topic_stats[topic] = {"total": 0, "correct": 0}
 
                 topic_stats[topic]["total"] += 1
-                if (
-                    question.id in session.answers
-                    and session.answers[question.id]["correct"]
-                ):
+                if question.id in session.answers and session.answers[question.id]["correct"]:
                     topic_stats[topic]["correct"] += 1
 
         # Time taken
@@ -220,17 +211,11 @@ class QuizServiceImpl(QuizServicePort):
             "domain_breakdown": domain_stats,
             "topic_breakdown": topic_stats,
             "duration_seconds": duration,
-            "started_at": session.started_at.isoformat()
-            if session.started_at
-            else None,
-            "completed_at": (
-                session.completed_at.isoformat() if session.completed_at else None
-            ),
+            "started_at": session.started_at.isoformat() if session.started_at else None,
+            "completed_at": (session.completed_at.isoformat() if session.completed_at else None),
         }
 
-    def get_review_questions(
-        self, session_id: str, incorrect_only: bool = True
-    ) -> List[Question]:
+    def get_review_questions(self, session_id: str, incorrect_only: bool = True) -> list[Question]:
         """
         Get questions from a session for review
 

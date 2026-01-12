@@ -1,7 +1,6 @@
 """Quiz Service Port - defines the interface for quiz operations"""
 
 from abc import ABC, abstractmethod
-from typing import List, Optional
 
 from src.models import Question, QuizSession
 
@@ -21,9 +20,9 @@ class QuizServicePort(ABC):
     def create_quiz_session(
         self,
         count: int = 20,
-        domain: Optional[str] = None,
-        topic: Optional[str] = None,
-        difficulty: Optional[str] = None,
+        domain: str | None = None,
+        topic: str | None = None,
+        difficulty: str | None = None,
         random_order: bool = True,
     ) -> QuizSession:
         """
@@ -42,7 +41,7 @@ class QuizServicePort(ABC):
         pass
 
     @abstractmethod
-    def get_question(self, question_id: str) -> Optional[Question]:
+    def get_question(self, question_id: str) -> Question | None:
         """
         Get a specific question by ID
 
@@ -96,7 +95,7 @@ class QuizServicePort(ABC):
         pass
 
     @abstractmethod
-    def get_review_questions(self, limit: int = 20) -> List[Question]:
+    def get_review_questions(self, limit: int = 20) -> list[Question]:
         """
         Get questions that were previously answered incorrectly
 
@@ -109,7 +108,7 @@ class QuizServicePort(ABC):
         pass
 
     @abstractmethod
-    def get_available_topics(self, domain: Optional[str] = None) -> List[str]:
+    def get_available_topics(self, domain: str | None = None) -> list[str]:
         """
         Get list of available topics, optionally filtered by domain
 

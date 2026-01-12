@@ -2,7 +2,6 @@
 
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
-from typing import Optional
 
 
 @dataclass
@@ -14,8 +13,8 @@ class FlashCard:
     front: str  # Question/prompt
     back: str  # Answer/explanation
     difficulty: int = 0  # 0 = new, 1 = learning, 2 = mastered
-    last_reviewed: Optional[str] = None
-    next_review: Optional[str] = None
+    last_reviewed: str | None = None
+    next_review: str | None = None
     review_count: int = 0
     correct_count: int = 0
 

@@ -1,7 +1,6 @@
 """Statistics Service Port - defines the interface for stats and analytics"""
 
 from abc import ABC, abstractmethod
-from typing import List
 
 from src.models import UserStats
 
@@ -54,9 +53,7 @@ class StatsServicePort(ABC):
         pass
 
     @abstractmethod
-    def get_weak_areas(
-        self, threshold: float = 70.0, min_attempts: int = 3
-    ) -> List[dict]:
+    def get_weak_areas(self, threshold: float = 70.0, min_attempts: int = 3) -> list[dict]:
         """
         Identify topics/domains where user needs improvement
 
@@ -70,9 +67,7 @@ class StatsServicePort(ABC):
         pass
 
     @abstractmethod
-    def get_progress_over_time(
-        self, days: int = 7, granularity: str = "day"
-    ) -> List[dict]:
+    def get_progress_over_time(self, days: int = 7, granularity: str = "day") -> list[dict]:
         """
         Get performance trend over time
 
@@ -116,9 +111,7 @@ class StatsServicePort(ABC):
         pass
 
     @abstractmethod
-    def record_study_session(
-        self, session_type: str, duration_minutes: int, items_covered: int
-    ):
+    def record_study_session(self, session_type: str, duration_minutes: int, items_covered: int):
         """
         Record a study session for time tracking
 

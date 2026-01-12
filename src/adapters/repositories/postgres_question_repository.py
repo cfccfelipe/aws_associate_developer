@@ -6,7 +6,6 @@ This adapter implements the QuestionRepositoryPort using PostgreSQL database.
 
 import json
 from pathlib import Path
-from typing import Dict, List, Optional
 
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -26,7 +25,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         database: str = "aws_exam",
         user: str = "aws_exam_user",
         password: str = "aws_exam_pass_2026",
-        resources_dir: Optional[Path] = None,
+        resources_dir: Path | None = None,
     ):
         """
         Initialize the repository
@@ -96,7 +95,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             conn.close()
 
-    def get_all_questions(self) -> List[Question]:
+    def get_all_questions(self) -> list[Question]:
         """Get all questions from the repository"""
         conn = self._get_connection()
         try:
@@ -107,7 +106,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             conn.close()
 
-    def get_question_by_id(self, question_id: str) -> Optional[Question]:
+    def get_question_by_id(self, question_id: str) -> Question | None:
         """Get a specific question by ID"""
         conn = self._get_connection()
         try:
@@ -120,12 +119,12 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
 
     def get_questions_by_filters(
         self,
-        domain: Optional[str] = None,
-        topic: Optional[str] = None,
-        difficulty: Optional[str] = None,
-        limit: Optional[int] = None,
+        domain: str | None = None,
+        topic: str | None = None,
+        difficulty: str | None = None,
+        limit: int | None = None,
         shuffle: bool = False,
-    ) -> List[Question]:
+    ) -> list[Question]:
         """Get questions matching the specified filters"""
         conn = self._get_connection()
         try:
@@ -163,15 +162,15 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             conn.close()
 
-    def get_questions_by_domain(self, domain: str) -> List[Question]:
+    def get_questions_by_domain(self, domain: str) -> list[Question]:
         """Get all questions for a specific domain"""
         return self.get_questions_by_filters(domain=domain)
 
-    def get_questions_by_topic(self, topic: str) -> List[Question]:
+    def get_questions_by_topic(self, topic: str) -> list[Question]:
         """Get all questions for a specific topic"""
         return self.get_questions_by_filters(topic=topic)
 
-    def get_available_domains(self) -> List[str]:
+    def get_available_domains(self) -> list[str]:
         """Get list of all available domains"""
         conn = self._get_connection()
         try:
@@ -181,7 +180,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             conn.close()
 
-    def get_available_topics(self) -> List[str]:
+    def get_available_topics(self) -> list[str]:
         """Get list of all available topics"""
         conn = self._get_connection()
         try:
@@ -232,7 +231,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             conn.close()
 
-    def get_repository_stats(self) -> Dict[str, any]:
+    def get_repository_stats(self) -> dict[str, any]:
         """Get statistics about the question repository"""
         conn = self._get_connection()
         try:
@@ -255,9 +254,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
                     FROM questions
                     GROUP BY difficulty
                 """)
-                difficulty_counts = {
-                    row["difficulty"]: row["count"] for row in cur.fetchall()
-                }
+                difficulty_counts = {row["difficulty"]: row["count"] for row in cur.fetchall()}
 
                 # Count by topic
                 cur.execute("""
@@ -278,7 +275,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             conn.close()
 
-    def _row_to_question(self, row: Dict) -> Question:
+    def _row_to_question(self, row: dict) -> Question:
         """Convert database row to Question object"""
         return Question(
             id=row["id"],

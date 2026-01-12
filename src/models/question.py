@@ -1,7 +1,6 @@
 """Question domain model"""
 
 from dataclasses import asdict, dataclass, field
-from typing import Dict, List, Optional
 
 
 class DifficultyLevel:
@@ -43,20 +42,20 @@ class Question:
     id: str
     domain: str
     question_text: str
-    options: Dict[str, str]  # A: text, B: text, etc.
+    options: dict[str, str]  # A: text, B: text, etc.
     correct_answer: str
     explanation: str
-    incorrect_explanations: Dict[str, str] = field(default_factory=dict)
+    incorrect_explanations: dict[str, str] = field(default_factory=dict)
     difficulty: str = DifficultyLevel.MEDIUM
-    topic: Optional[str] = None
-    tags: List[str] = field(default_factory=list)
-    service: Optional[str] = None
+    topic: str | None = None
+    tags: list[str] = field(default_factory=list)
+    service: str | None = None
 
     def to_dict(self):
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: Dict) -> "Question":
+    def from_dict(cls, data: dict) -> "Question":
         """Create Question from dictionary"""
         return cls(**data)
 
@@ -68,6 +67,4 @@ class Question:
         """Get explanation for a specific answer"""
         if self.is_correct(answer):
             return self.explanation
-        return self.incorrect_explanations.get(
-            answer.upper(), "No explanation available"
-        )
+        return self.incorrect_explanations.get(answer.upper(), "No explanation available")

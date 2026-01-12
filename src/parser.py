@@ -4,7 +4,6 @@ import json
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Dict, List, Optional
 
 
 @dataclass
@@ -14,10 +13,10 @@ class Question:
     id: str
     domain: str
     question_text: str
-    options: Dict[str, str]  # A: text, B: text, etc.
+    options: dict[str, str]  # A: text, B: text, etc.
     correct_answer: str
     explanation: str
-    incorrect_explanations: Dict[str, str]  # A: why wrong, B: why wrong, etc.
+    incorrect_explanations: dict[str, str]  # A: why wrong, B: why wrong, etc.
     difficulty: str = "medium"  # easy, medium, hard
 
     def to_dict(self):
@@ -28,11 +27,11 @@ class QuestionParser:
     """Parses markdown files to extract questions"""
 
     def __init__(self):
-        self.questions: List[Question] = []
+        self.questions: list[Question] = []
 
-    def parse_file(self, file_path: Path, domain: str) -> List[Question]:
+    def parse_file(self, file_path: Path, domain: str) -> list[Question]:
         """Parse a markdown file and extract all questions"""
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(file_path, encoding="utf-8") as f:
             content = f.read()
 
         # Split content by question numbers
@@ -50,13 +49,11 @@ class QuestionParser:
 
         return parsed_questions
 
-    def _parse_question_block(self, block: str, domain: str) -> Optional[Question]:
+    def _parse_question_block(self, block: str, domain: str) -> Question | None:
         """Parse a single question block"""
         try:
             # Extract question number and text
-            question_match = re.search(
-                r"(\d+)\.\s+(.*?)(?=\n[A-D]\.|\nAnswer)", block, re.DOTALL
-            )
+            question_match = re.search(r"(\d+)\.\s+(.*?)(?=\n[A-D]\.|\nAnswer)", block, re.DOTALL)
             if not question_match:
                 return None
 
@@ -81,18 +78,14 @@ class QuestionParser:
             explanation_match = re.search(
                 rf"✔\s*{correct_answer}\s+is correct:\s*(.*?)(?=✖|$)", block, re.DOTALL
             )
-            explanation = (
-                explanation_match.group(1).strip() if explanation_match else ""
-            )
+            explanation = explanation_match.group(1).strip() if explanation_match else ""
 
             # Extract incorrect explanations
             incorrect_explanations = {}
             for letter in ["A", "B", "C", "D"]:
                 if letter == correct_answer:
                     continue
-                inc_match = re.search(
-                    rf"✖\s*{letter}:?\s*(.*?)(?=✖|$)", block, re.DOTALL
-                )
+                inc_match = re.search(rf"✖\s*{letter}:?\s*(.*?)(?=✖|$)", block, re.DOTALL)
                 if inc_match:
                     incorrect_explanations[letter] = inc_match.group(1).strip()
 
@@ -113,7 +106,7 @@ class QuestionParser:
             print(f"Error parsing question block: {e}")
             return None
 
-    def parse_all_domains(self, resources_dir: Path) -> Dict[str, List[Question]]:
+    def parse_all_domains(self, resources_dir: Path) -> dict[str, list[Question]]:
         """Parse all domain question files"""
         from config import DOMAINS
 
@@ -132,9 +125,7 @@ class QuestionParser:
 
         return all_questions
 
-    def save_questions_db(
-        self, questions_by_domain: Dict[str, List[Question]], output_path: Path
-    ):
+    def save_questions_db(self, questions_by_domain: dict[str, list[Question]], output_path: Path):
         """Save parsed questions to JSON database"""
         db = {"version": "1.0", "domains": {}}
 

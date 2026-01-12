@@ -8,6 +8,13 @@ typer>=0.9.0          # CLI framework
 psycopg2-binary>=2.9.9  # PostgreSQL adapter
 dj-database-url>=2.1.0   # Database URL parsing
 
-# Database
-psycopg2-binary>=2.9.9  # PostgreSQL adapter
-dj-database-url>=2.1.0   # Database URL parsing
+# Django and REST framework
+Django>=6.0.0
+djangorestframework>=3.16.0
+django-cors-headers>=4.9.0
+gunicorn>=21.2.0         # WSGI HTTP Server
+whitenoise>=6.6.0        # Static file serving
+
+# Development tools
+ruff>=0.8.0              # Fast Python linter and formatter
+
