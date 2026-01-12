@@ -20,33 +20,38 @@ aws_exam/
 │   │   ├── stats_service.py               # StatsServicePort (interface)
 │   │   └── question_repository.py         # QuestionRepositoryPort (interface)
 │   │
-│   ├── adapters/                          # ⚙️ INFRASTRUCTURE LAYER (Implementations)
+│   ├── services/                          # 💼 APPLICATION LAYER (Business Logic)
+│   │   ├── __init__.py
+│   │   ├── quiz_service_impl.py          # ✅ Quiz management
+│   │   │                                 # - Create quiz sessions
+│   │   │                                 # - Validate answers
+│   │   │                                 # - Calculate scores
+│   │   │                                 # - Mock exam generation
+│   │   │
+│   │   ├── flashcard_service_impl.py     # ✅ Flashcard system
+│   │   │                                 # - Spaced repetition
+│   │   │                                 # - Due card calculation
+│   │   │                                 # - Study recommendations
+│   │   │
+│   │   └── stats_service_impl.py         # ✅ Analytics
+│   │                                     # - Performance tracking
+│   │                                     # - Weak area detection
+│   │                                     # - Exam readiness score
+│   │
+│   ├── adapters/                          # ⚙️ INFRASTRUCTURE LAYER (External Systems)
 │   │   ├── __init__.py
 │   │   │
-│   │   ├── repositories/                  # Data Access Adapters
-│   │   │   ├── __init__.py
-│   │   │   └── json_question_repository.py   # ✅ JSON file storage
-│   │   │                                     # - Parse markdown questions
-│   │   │                                     # - Cache to data/questions.json
-│   │   │                                     # - Filter by domain/topic
-│   │   │
-│   │   └── services/                      # Business Logic Adapters
+│   │   └── repositories/                  # Data Access Only
 │   │       ├── __init__.py
-│   │       ├── quiz_service_impl.py          # ✅ Quiz management
-│   │       │                                 # - Create quiz sessions
-│   │       │                                 # - Validate answers
-│   │       │                                 # - Calculate scores
-│   │       │                                 # - Mock exam generation
+│   │       ├── json_question_repository.py    # ✅ JSON file storage
+│   │       │                                  # - Parse markdown questions
+│   │       │                                  # - Cache to data/questions.json
+│   │       │                                  # - Filter by domain/topic
 │   │       │
-│   │       ├── flashcard_service_impl.py     # ✅ Flashcard system
-│   │       │                                 # - Spaced repetition
-│   │       │                                 # - Due card calculation
-│   │       │                                 # - Study recommendations
-│   │       │
-│   │       └── stats_service_impl.py         # ✅ Analytics
-│   │                                         # - Performance tracking
-│   │                                         # - Weak area detection
-│   │                                         # - Exam readiness score
+│   │       └── postgres_question_repository.py # ✅ PostgreSQL storage
+│   │                                          # - Database persistence
+│   │                                          # - Complex queries
+│   │                                          # - Production ready
 │   │
 │   ├── parser.py                          # Question markdown parser
 │   ├── config.py                          # Configuration management
