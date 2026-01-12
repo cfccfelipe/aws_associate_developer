@@ -149,7 +149,9 @@ class StatsServiceImpl(StatsServicePort):
                         "name": domain,
                         "accuracy": round(accuracy * 100, 1),
                         "attempts": stats["attempts"],
-                        "recommendation": f"Focus on {domain} - practice more questions in this domain",
+                        "recommendation": (
+                            f"Focus on {domain} - practice more questions in this domain"
+                        ),
                     }
                 )
 
@@ -242,7 +244,7 @@ class StatsServiceImpl(StatsServicePort):
     def record_quiz_session(self, session_data: dict[str, any]):
         """Record a completed quiz session"""
         # Update stats from session
-        for question_id, answer_data in session_data.get("answers", {}).items():
+        for _question_id, answer_data in session_data.get("answers", {}).items():
             # This would ideally get the question object
             # For now, we'll use the data from session_data
             self.user_stats.add_attempt(

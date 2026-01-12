@@ -210,7 +210,8 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
                     cur.execute(
                         """
                         INSERT INTO questions
-                        (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file)
+                        (id, text, options, correct_answer, explanation,
+                         domain, topics, difficulty, source_file)
                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                         """,
                         (

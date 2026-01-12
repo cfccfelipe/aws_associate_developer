@@ -2,7 +2,7 @@
 
 ## UV Package Manager
 
-**UV** is a blazingly fast Python package installer (10-100x faster than pip).
+**UV** is a blazingly fast Python package installer and project manager (10-100x faster than pip).
 
 ### Installation
 ```bash
@@ -10,22 +10,54 @@
 uv --version  # v0.9.24
 ```
 
-### Usage in Project
-```bash
-# Install dependencies (via Makefile)
-make install
+### Project Structure
 
-# Direct uv commands
-uv pip install --python venv/bin/python <package>
-uv pip list --python venv/bin/python
-uv pip freeze --python venv/bin/python
+This project uses `pyproject.toml` for dependency management:
+
+```toml
+[project]
+name = "aws-developer-associate-exam-prep"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0.1",
+    "djangorestframework>=3.16.1",
+    "psycopg2-binary>=2.9.9",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8.0",
+]
+```
+
+### Usage in Project
+
+```bash
+# Install all dependencies (production + dev)
+uv sync
+
+# Run commands with uv (automatically uses .venv)
+uv run python src/main.py
+uv run ruff check src/
+uv run django-admin --version
+
+# Add new dependency
+uv add <package>
+
+# Add dev dependency
+uv add --dev <package>
+
+# Remove dependency
+uv remove <package>
 ```
 
 ### Benefits
 - ⚡ **10-100x faster** than pip
 - 🔒 Better dependency resolution
 - 💾 Disk space efficient (shared cache)
-- 🎯 Drop-in replacement for pip
+- 📦 Manages virtual environments automatically
+- 🎯 Uses `pyproject.toml` (modern Python standard)
+- 🔄 Lockfile support with `uv.lock`
 
 ---
 
@@ -87,11 +119,21 @@ make format-check
 
 ### Configuration
 
-See [ruff.toml](ruff.toml):
-- Line length: 100
-- Target: Python 3.12
-- Auto-fix enabled
-- Excludes: venv, migrations, data
+Configured in [pyproject.toml](pyproject.toml):
+```toml
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "C4", "SIM"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+```
+
+No separate `ruff.toml` needed - everything is in `pyproject.toml`!
 
 ### Manual Fixes Needed
 
@@ -165,8 +207,14 @@ Add to `.vscode/settings.json`:
 ## Common Commands
 
 ```bash
+# Initial setup
+uv sync
+
 # Install dependencies
 make install
+
+# Run Python with uv
+uv run python src/main.py
 
 # Lint code
 make lint

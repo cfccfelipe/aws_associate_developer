@@ -114,7 +114,7 @@ class JSONQuestionRepository(QuestionRepositoryPort):
         if not self._loaded:
             self._load_questions()
 
-        domains = set(q.domain for q in self._questions)
+        domains = {q.domain for q in self._questions}
         return sorted(domains)
 
     def get_available_topics(self) -> list[str]:

@@ -151,7 +151,6 @@ def get_question(request, question_id):
 def submit_answer(request):
     """Submit answer for evaluation"""
     # TODO: Implement answer evaluation
-    data = request.data
     return Response(
         {
             "correct": True,
