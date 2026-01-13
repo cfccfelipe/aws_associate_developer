@@ -32,37 +32,30 @@ setup: install parse-questions migrate ## Complete setup (install, parse questio
 	@echo ""
 	@echo "Run '$(YELLOW)make start$(NC)' to start the application"
 
-start: docker-up ## Start the complete application (database + web server)
-	@echo "$(BLUE)Starting AWS Exam application...$(NC)"
-	@sleep 3
-	@echo "$(YELLOW)Starting Django in background...$(NC)"
-	@cd src/application && ~/.local/bin/uv run python manage.py runserver > /tmp/django.log 2>&1 &
-	@echo "$(GREEN)✓ Application started in background$(NC)"
-	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
-	@echo "$(YELLOW)View logs: tail -f /tmp/django.log$(NC)"
+start: ## Start the complete application (database + web server in containers)
+	@echo "$(BLUE)Starting AWS Exam application in containers...$(NC)"
+	@docker compose up -d postgres web
+	@echo "$(GREEN)✓ Application started$(NC)"
+	@echo "$(YELLOW)Access: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)Logs: docker compose logs -f web$(NC)"
 
-start-console: docker-up ## Start with logs in console (foreground)
+start-console: ## Start with logs in console (foreground)
 	@echo "$(BLUE)Starting AWS Exam application with console logs...$(NC)"
-	@sleep 3
-	@echo "$(YELLOW)Starting Django server (press Ctrl+C to stop)...$(NC)"
-	@cd src/application && ~/.local/bin/uv run python manage.py runserver
+	@docker compose up postgres web
 
 stop: ## Stop the application and database
 	@echo "$(BLUE)Stopping AWS Exam application...$(NC)"
-	@-pkill -f "manage.py runserver" 2>/dev/null || true
 	@docker compose down
 	@echo "$(GREEN)✓ Application stopped$(NC)"
 
-restart: ## Restart application (stops, rebuilds containers, starts fresh)
+restart: ## Restart application (rebuild containers and start fresh)
 	@echo "$(BLUE)Restarting AWS Exam application...$(NC)"
-	@-pkill -f "manage.py runserver" 2>/dev/null || true
 	@docker compose down
-	@docker compose pull postgres
-	@docker compose up -d postgres
-	@sleep 3
-	@cd src/application && ~/.local/bin/uv run python manage.py runserver > /tmp/django.log 2>&1 &
-	@echo "$(GREEN)✓ Application restarted$(NC)"
-	@echo "$(YELLOW)Access: http://localhost:8000 | Logs: tail -f /tmp/django.log$(NC)"
+	@docker compose build web
+	@docker compose up -d postgres web
+	@echo "$(GREEN)✓ Application restarted with fresh build$(NC)"
+	@echo "$(YELLOW)Access: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)Logs: docker compose logs -f web$(NC)"
 
 parse-questions: ## Parse markdown questions into database
 	@echo "$(BLUE)Parsing questions from markdown...$(NC)"
@@ -260,10 +253,11 @@ docker-build: ## Build Docker containers
 	docker compose build
 	@echo "$(GREEN)✓ Containers built$(NC)"
 
-docker-up: ## Start PostgreSQL database only
-	@echo "$(BLUE)Starting PostgreSQL database...$(NC)"
-	docker compose up -d postgres
-	@echo "$(GREEN)✓ PostgreSQL started$(NC)"
+docker-up: ## Start all services (postgres + web)
+	@echo "$(BLUE)Starting all services...$(NC)"
+	docker compose up -d postgres web
+	@echo "$(GREEN)✓ Services started$(NC)"
+	@echo "$(YELLOW)Django: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)PostgreSQL: localhost:5433$(NC)"
 
 docker-down: ## Stop all services

@@ -5,6 +5,8 @@ Manages database connections and provides context managers for
 proper resource handling and transaction management.
 """
 
+import os
+import time
 from collections.abc import Generator
 from contextlib import contextmanager
 
@@ -29,11 +31,11 @@ class DatabaseSessionManager:
 
     def __init__(
         self,
-        host: str = "localhost",
-        port: int = 5433,
-        database: str = "aws_exam",
-        user: str = "aws_exam_user",
-        password: str = "aws_exam_pass_2026",
+        host: str | None = None,
+        port: int | None = None,
+        database: str | None = None,
+        user: str | None = None,
+        password: str | None = None,
         min_connections: int = 1,
         max_connections: int = 10,
     ):
@@ -41,20 +43,20 @@ class DatabaseSessionManager:
         Initialize the session manager
 
         Args:
-            host: PostgreSQL host
-            port: PostgreSQL port
-            database: Database name
-            user: Database user
-            password: Database password
+            host: PostgreSQL host (defaults to env POSTGRES_HOST or localhost)
+            port: PostgreSQL port (defaults to env POSTGRES_PORT or 5433)
+            database: Database name (defaults to env POSTGRES_DB or aws_exam)
+            user: Database user (defaults to env POSTGRES_USER or aws_exam_user)
+            password: Database password (defaults to env POSTGRES_PASSWORD)
             min_connections: Minimum connections in pool
             max_connections: Maximum connections in pool
         """
         self.connection_params = {
-            "host": host,
-            "port": port,
-            "database": database,
-            "user": user,
-            "password": password,
+            "host": host or os.getenv("POSTGRES_HOST", "localhost"),
+            "port": int(port or os.getenv("POSTGRES_PORT", "5433")),
+            "database": database or os.getenv("POSTGRES_DB", "aws_exam"),
+            "user": user or os.getenv("POSTGRES_USER", "aws_exam_user"),
+            "password": password or os.getenv("POSTGRES_PASSWORD", "aws_exam_pass_2026"),
         }
         self.min_connections = min_connections
         self.max_connections = max_connections

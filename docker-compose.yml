@@ -52,11 +52,11 @@ services:
       dockerfile: Dockerfile
     container_name: aws_exam_web
     command: >
-      sh -c "python manage.py migrate &&
+      sh -c "cd src/application &&
+             python manage.py migrate &&
              python manage.py collectstatic --noinput &&
              gunicorn aws_exam_web.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120"
     volumes:
-      - ./web:/app/web
       - ./src:/app/src
       - ./data:/app/data
       - ./resources:/app/resources
@@ -68,10 +68,12 @@ services:
       - DEBUG=1
       - DATABASE_URL=postgresql://aws_exam_user:aws_exam_pass_2026@postgres:5432/aws_exam
       - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
       - POSTGRES_DB=aws_exam
       - POSTGRES_USER=aws_exam_user
       - POSTGRES_PASSWORD=aws_exam_pass_2026
       - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/src:/app/src/application
       - DJANGO_SETTINGS_MODULE=aws_exam_web.settings
     depends_on:
       postgres:
