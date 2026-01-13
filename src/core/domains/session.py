@@ -14,7 +14,8 @@ class QuizSession:
     """Represents a quiz session with answers and scoring"""
 
     session_id: str
-    user_id: int
+    questions: list = field(default_factory=list)  # List of Question objects
+    user_id: int | None = None
     domain: str | None = None
     topics: list[str] = field(default_factory=list)
     difficulty: str | None = None

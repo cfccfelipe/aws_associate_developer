@@ -124,9 +124,10 @@ class QuizServiceImpl(QuizServicePort):
         session = QuizSession(
             session_id=str(uuid.uuid4()),
             questions=selected_questions,
-            current_index=0,
-            answers={},
-            started_at=datetime.now(),
+            domain=domain,
+            topics=[topic] if topic else [],
+            difficulty=difficulty,
+            total_questions=len(selected_questions),
         )
 
         # Store session
