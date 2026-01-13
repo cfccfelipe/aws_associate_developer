@@ -1,8 +1,8 @@
 # Feature Specification: Database Seeding & Admin Interface for AWS Exam Questions
 
-**Feature Branch**: `003-implement-database-seeding`  
-**Created**: 2026-01-13  
-**Status**: Draft  
+**Feature Branch**: `003-implement-database-seeding`
+**Created**: 2026-01-13
+**Status**: Draft
 **Input**: User description: "Implement database seeding system to parse AWS exam questions from markdown files and populate PostgreSQL database. Add Django admin interface for question management."
 
 ## User Scenarios & Testing *(mandatory)*
@@ -13,7 +13,7 @@
 
 **Why this priority**: Ensures questions test correct AWS services and topics per official exam blueprint. Without this validation, seeded questions may not prepare users for actual exam.
 
-**Task**: 
+**Task**:
 1. Download and review exam guide pages 50-68 (Developer Associate section)
 2. Document official exam domains and percentage breakdown
 3. Map official task statements to markdown file content
