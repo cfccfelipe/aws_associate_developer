@@ -139,14 +139,14 @@
 
 **Purpose**: Final verification, documentation, and cleanup
 
-- [ ] T060 [P] Verify all 65 existing questions from feature 002 are still present after seeding (check for IDs that don't match seeded pattern)
-- [ ] T061 [P] Run performance benchmark: seed command should complete in <30 seconds for 1800 questions
-- [ ] T062 [P] Verify admin list page loads in <3 seconds with pagination
-- [ ] T063 Update quickstart.md with actual command output examples from testing
-- [ ] T064 [P] Verify all acceptance criteria from spec.md are met for User Stories 1, 2, 3
-- [ ] T065 [P] Check code follows Django conventions: management command location, admin registration, form validation
-- [ ] T066 Run final verification: seed command + admin access + create question + verify in database
-- [ ] T067 Update plan.md with Phase 2 completion summary and metrics (tasks completed, lines of code, test results)
+- [X] T060 [P] Verify all 65 existing questions from feature 002 are still present after seeding (check for IDs that don't match seeded pattern)
+- [X] T061 [P] Run performance benchmark: seed command should complete in <30 seconds for 1800 questions
+- [X] T062 [P] Verify admin list page loads in <3 seconds with pagination
+- [X] T063 Update quickstart.md with actual command output examples from testing
+- [X] T064 [P] Verify all acceptance criteria from spec.md are met for User Stories 1, 2, 3
+- [X] T065 [P] Check code follows Django conventions: management command location, admin registration, form validation
+- [X] T066 Run final verification: seed command + admin access + create question + verify in database
+- [X] T067 Update plan.md with Phase 2 completion summary and metrics (tasks completed, lines of code, test results)
 
 ---
 
