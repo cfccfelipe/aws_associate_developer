@@ -48,6 +48,7 @@ class QuizServiceImpl(QuizServicePort):
         domain: str | None = None,
         topic: str | None = None,
         difficulty: str | None = None,
+        random_order: bool = True,
     ) -> QuizSession:
         """
         Create a new quiz session with specified parameters
@@ -57,6 +58,7 @@ class QuizServiceImpl(QuizServicePort):
             domain: Filter by domain
             topic: Filter by topic
             difficulty: Filter by difficulty
+            random_order: Whether to randomize question order
 
         Returns:
             New quiz session
@@ -80,7 +82,7 @@ class QuizServiceImpl(QuizServicePort):
             domain=domain,
             topic=topic,
             difficulty=difficulty,
-            shuffle=True,
+            shuffle=random_order,
         )
 
         # Validate we have enough questions
