@@ -94,22 +94,37 @@ class QuizApplicationService:
         Returns:
             AnswerValidationResponse with validation result
         """
-        # Get the session
-        session = self.quiz_service.get_session(request_dto.session_id)
-        if not session:
-            raise ValueError(f"Session not found: {request_dto.session_id}")
-
-        # Submit answer through domain service
-        result = self.quiz_service.submit_answer(
-            session=session,
-            question_id=request_dto.question_id,
-            answer_given=request_dto.answer,
+        # Note: Session is managed in Django session storage, not in domain service
+        # We need to reconstruct the session from the stored session_id
+        # For now, we'll call submit_answer directly without the full session object
+        # and just validate the answer
+        
+        # Get question from repository
+        question_dict = self.repository.get_by_id(request_dto.question_id)
+        if not question_dict:
+            raise ValueError(f"Question not found: {request_dto.question_id}")
+        
+        # Convert to Question domain object
+        from core.domains.question import Question
+        question = Question(
+            id=question_dict["id"],
+            question_text=question_dict["text"],
+            options=question_dict["options"],
+            correct_answer=question_dict["correct_answer"],
+            explanation=question_dict.get("explanation", ""),
+            domain=question_dict["domain"],
+            topic=question_dict["topics"][0] if question_dict.get("topics") else None,
+            tags=question_dict.get("topics", []),
+            difficulty=question_dict.get("difficulty", "medium"),
         )
+        
+        # Validate answer
+        is_correct = question.correct_answer == request_dto.answer
 
         return AnswerValidationResponse(
-            is_correct=result["is_correct"],
-            correct_answer=result["correct_answer"],
-            explanation=result.get("explanation", ""),
+            is_correct=is_correct,
+            correct_answer=question.correct_answer,
+            explanation=question.explanation,
             user_answer=request_dto.answer,
         )
 
