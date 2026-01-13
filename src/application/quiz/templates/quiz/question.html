@@ -188,22 +188,20 @@
 
             // Show next button or finish
             submitBtn.style.display = 'none';
-            if ({{ question_num }
-        } < {{ total_questions }
-    }) {
-        nextBtn.style.display = 'block';
-    } else {
-        nextBtn.textContent = '🎉 View Results';
-        nextBtn.onclick = function () {
-            window.location.href = '{% url "quiz:results" session_id=session_id %}';
-        };
-        nextBtn.style.display = 'block';
-    }
+            if ({{ question_num }} < {{ total_questions }}) {
+                nextBtn.style.display = 'block';
+            } else {
+                nextBtn.textContent = '🎉 View Results';
+                nextBtn.onclick = function () {
+                    window.location.href = '{% url "quiz:results" session_id=session_id %}';
+                };
+                nextBtn.style.display = 'block';
+            }
 
         } catch (error) {
-        console.error('Error:', error);
-        alert('Error submitting answer. Please try again.');
-    }
+            console.error('Error:', error);
+            alert('Error submitting answer. Please try again.');
+        }
     });
 </script>
 {% endblock %}
