@@ -77,13 +77,29 @@ class QuizServiceImpl(QuizServicePort):
         if difficulty is not None and difficulty not in ["easy", "medium", "hard"]:
             raise ValidationError("difficulty", difficulty, "Must be 'easy', 'medium', or 'hard'")
 
-        # Get filtered questions
-        questions = self.repository.get_questions_by_filters(
+        # Get filtered questions from repository (returns dicts)
+        question_dicts = self.repository.get_with_filters(
             domain=domain,
-            topic=topic,
+            topics=[topic] if topic else None,
             difficulty=difficulty,
             shuffle=random_order,
         )
+
+        # Convert dicts to Question domain objects
+        questions = [
+            Question(
+                id=q["id"],
+                question_text=q["text"],
+                options=q["options"],
+                correct_answer=q["correct_answer"],
+                explanation=q.get("explanation"),
+                domain=q["domain"],
+                topics=q["topics"],
+                difficulty=q.get("difficulty", "medium"),
+                source_file=q.get("source_file"),
+            )
+            for q in question_dicts
+        ]
 
         # Validate we have enough questions
         if len(questions) == 0:
