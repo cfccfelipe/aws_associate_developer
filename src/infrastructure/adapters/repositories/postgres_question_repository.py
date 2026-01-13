@@ -33,13 +33,15 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
             self.connection = session_manager.get_connection()
             self._owns_connection = False
         else:
-            # Create connection with default settings
+            # Create connection with environment variables
+            import os
+            
             self.connection = psycopg2.connect(
-                host="localhost",
-                port=5433,  # Docker PostgreSQL port
-                database="aws_exam",
-                user="aws_exam_user",
-                password="aws_exam_pass_2026",
+                host=os.getenv("POSTGRES_HOST", "localhost"),
+                port=int(os.getenv("POSTGRES_PORT", "5433")),
+                database=os.getenv("POSTGRES_DB", "aws_exam"),
+                user=os.getenv("POSTGRES_USER", "aws_exam_user"),
+                password=os.getenv("POSTGRES_PASSWORD", "aws_exam_pass_2026"),
             )
             self.session_manager = None
             self._owns_connection = True
