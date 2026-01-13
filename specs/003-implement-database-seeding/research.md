@@ -1,7 +1,7 @@
 # Research: Database Seeding & Admin Interface
 
-**Feature**: 003-implement-database-seeding  
-**Date**: 2026-01-13  
+**Feature**: 003-implement-database-seeding
+**Date**: 2026-01-13
 **Status**: Phase 0 - Research Complete
 
 ---
@@ -42,14 +42,14 @@ from infrastructure.adapters.repositories.postgres_question_repository import Po
 
 class Command(BaseCommand):
     help = "Seed database with AWS exam questions from markdown files"
-    
+
     def handle(self, *args, **options):
         self.stdout.write("Starting question seeding...")
-        
+
         with transaction.atomic():
             questions = self.parse_all_markdown_files()
             self.repository.save_many(questions)
-            
+
         self.stdout.write(self.style.SUCCESS(
             f"Successfully seeded {len(questions)} questions"
         ))
@@ -117,14 +117,14 @@ def parse_markdown_file(filepath: str, domain: str) -> List[Question]:
     questions = []
     current_question = None
     state = 'SEEKING_QUESTION'  # States: SEEKING_QUESTION, IN_QUESTION, IN_OPTIONS, IN_ANSWER
-    
+
     with open(filepath, 'r', encoding='utf-8') as f:
         for line_num, line in enumerate(f, 1):
             line = line.strip()
-            
+
             if not line:
                 continue  # Skip blank lines
-            
+
             if state == 'SEEKING_QUESTION':
                 match = QUESTION_START.match(line)
                 if match:
@@ -135,7 +135,7 @@ def parse_markdown_file(filepath: str, domain: str) -> List[Question]:
                         'line_number': line_num
                     }
                     state = 'IN_QUESTION'
-            
+
             elif state == 'IN_QUESTION':
                 option_match = OPTION_LINE.match(line)
                 if option_match:
@@ -145,7 +145,7 @@ def parse_markdown_file(filepath: str, domain: str) -> List[Question]:
                 else:
                     # Continue multi-line question text
                     current_question['text'] += ' ' + line
-            
+
             elif state == 'IN_OPTIONS':
                 option_match = OPTION_LINE.match(line)
                 if option_match:
@@ -153,30 +153,30 @@ def parse_markdown_file(filepath: str, domain: str) -> List[Question]:
                     current_question['options'][letter] = text
                 elif line == 'Answer':
                     state = 'IN_ANSWER'
-            
+
             elif state == 'IN_ANSWER':
                 answer_match = ANSWER_LINE.match(line)
                 if answer_match:
                     current_question['correct_answer'] = answer_match.group(1)
-                
+
                 check_match = EXPLANATION_CHECK.match(line)
                 cross_match = EXPLANATION_CROSS.match(line)
                 if check_match or cross_match:
                     if 'explanation' not in current_question:
                         current_question['explanation'] = ''
                     current_question['explanation'] += line + '\n'
-                
+
                 # Check if next question starting
                 if QUESTION_START.match(line):
                     questions.append(create_question_from_dict(current_question))
                     current_question = None
                     state = 'SEEKING_QUESTION'
                     # Re-process this line as new question
-    
+
     # Don't forget last question
     if current_question:
         questions.append(create_question_from_dict(current_question))
-    
+
     return questions
 ```
 
@@ -224,11 +224,11 @@ class QuestionAdminForm(forms.ModelForm):
     option_b = forms.CharField(max_length=500, required=True)
     option_c = forms.CharField(max_length=500, required=True)
     option_d = forms.CharField(max_length=500, required=True)
-    
+
     class Meta:
         model = Question
         fields = '__all__'
-    
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if self.instance and self.instance.options:
@@ -236,13 +236,13 @@ class QuestionAdminForm(forms.ModelForm):
             self.fields['option_b'].initial = self.instance.options.get('B', '')
             self.fields['option_c'].initial = self.instance.options.get('C', '')
             self.fields['option_d'].initial = self.instance.options.get('D', '')
-    
+
     def clean_correct_answer(self):
         answer = self.cleaned_data['correct_answer'].upper()
         if answer not in ['A', 'B', 'C', 'D']:
             raise forms.ValidationError("Correct answer must be A, B, C, or D")
         return answer
-    
+
     def save(self, commit=True):
         question = super().save(commit=False)
         question.options = {
@@ -258,14 +258,14 @@ class QuestionAdminForm(forms.ModelForm):
 @admin.register(Question)
 class QuestionAdmin(admin.ModelAdmin):
     form = QuestionAdminForm
-    
+
     list_display = ['id', 'domain', 'truncated_text', 'difficulty', 'created_at']
     list_filter = ['domain', 'difficulty']
     search_fields = ['text', 'explanation']
     list_per_page = 50
-    
+
     readonly_fields = ['id', 'created_at']
-    
+
     fieldsets = (
         ('Question', {
             'fields': ('id', 'text')
@@ -281,7 +281,7 @@ class QuestionAdmin(admin.ModelAdmin):
             'classes': ('collapse',)
         }),
     )
-    
+
     def truncated_text(self, obj):
         return obj.text[:80] + '...' if len(obj.text) > 80 else obj.text
     truncated_text.short_description = 'Question Text'

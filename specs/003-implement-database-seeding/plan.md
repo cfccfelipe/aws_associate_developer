@@ -11,14 +11,14 @@ Implement database seeding system to parse 2000+ AWS exam questions from markdow
 
 ## Technical Context
 
-**Language/Version**: Python 3.12.3  
-**Primary Dependencies**: Django 6.0.1, psycopg2-binary 2.9.9, Python standard library `re` (regex parsing)  
-**Storage**: PostgreSQL 16 (localhost:5433, database: aws_exam, existing `questions` table)  
-**Testing**: pytest 9.0.2, pytest-django 4.11.1, pytest-cov 7.0.0  
-**Target Platform**: Linux server (development), Docker containerized (production)  
-**Project Type**: Web application (Django) with management commands  
-**Performance Goals**: Parse and insert 2000+ questions in <30 seconds, admin list queries <3 seconds with pagination  
-**Constraints**: Memory-efficient parsing (streaming line-by-line), PostgreSQL JSONB for options storage, Django ORM only (no raw SQL in admin), pagination for large datasets (50 per page)  
+**Language/Version**: Python 3.12.3
+**Primary Dependencies**: Django 6.0.1, psycopg2-binary 2.9.9, Python standard library `re` (regex parsing)
+**Storage**: PostgreSQL 16 (localhost:5433, database: aws_exam, existing `questions` table)
+**Testing**: pytest 9.0.2, pytest-django 4.11.1, pytest-cov 7.0.0
+**Target Platform**: Linux server (development), Docker containerized (production)
+**Project Type**: Web application (Django) with management commands
+**Performance Goals**: Parse and insert 2000+ questions in <30 seconds, admin list queries <3 seconds with pagination
+**Constraints**: Memory-efficient parsing (streaming line-by-line), PostgreSQL JSONB for options storage, Django ORM only (no raw SQL in admin), pagination for large datasets (50 per page)
 **Scale/Scope**: 2000+ questions across 4 markdown files (~6000 lines total), 4 exam domains, admin interface for staff users
 
 ## Constitution Check
