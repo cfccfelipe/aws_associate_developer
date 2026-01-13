@@ -217,6 +217,14 @@ These files provide NO value and should be deleted:
 ## Architectural Principles
 
 ### 1. Clean Architecture & Onion Architecture (Domain-Centric)
+
+**Based on Domain-Driven Design (DDD)**:
+- Domain entities represent business concepts (Question, Session, QuizAttempt)
+- Ubiquitous language: code matches business terminology
+- Bounded contexts: each domain has clear boundaries
+- Aggregates: entities + value objects that change together
+- Domain services: business logic that doesn't fit in entities
+
 ```
 ┌─────────────────────────────────────────────────────┐
 │  src/application/                                    │
@@ -228,6 +236,7 @@ These files provide NO value and should be deleted:
 │  src/core/ (DOMAIN LAYER - INNERMOST)              │
 │  ├── domains/ (Question, Session, Stats)           │
 │  │   └── Pure business entities (dataclasses)      │
+│  │   └── Rich domain models (methods, validation)  │
 │  ├── ports/ (interfaces - dependency inversion)    │
 │  │   └── Repository interfaces, service interfaces │
 │  ├── services/ (business logic)                    │
@@ -287,7 +296,62 @@ These files provide NO value and should be deleted:
 4. ⚠️ **Strategy Pattern** - Only if multiple algorithms needed
 5. ❌ **Singleton** - Avoid global state (use DI instead)
 
+**CQRS (Command Query Responsibility Segregation)**:
+- ⚠️ **Evaluate if needed**: Separate read/write models
+- Current approach: Same model for reads and writes (simpler)
+- **Consider CQRS if**:
+  - Read queries become complex (joins, aggregations)
+  - Write operations need different validation than reads
+  - Performance bottlenecks emerge
+- **For now**: KISS - don't implement until proven necessary
+
 **Rule**: Simplicity first, then design patterns. Don't apply patterns "because textbook says so".
+
+### 4. DRY (Don't Repeat Yourself) & KISS (Keep It Simple)
+
+**DRY Principle**:
+- ❌ No duplicate code across files
+- ❌ No copy-paste programming
+- ✅ Extract common logic into shared functions/classes
+- ✅ Use inheritance or composition for shared behavior
+- ⚠️ But don't over-DRY: some duplication better than wrong abstraction
+
+**Examples of DRY violations to fix**:
+```python
+# BAD - Duplicate serialization logic
+class QuestionSerializer:
+    def to_dict(question): return {...}
+
+class Question:
+    def to_dict(self): return {...}  # Same logic!
+
+# GOOD - Single source of truth
+class Question:
+    def to_dict(self): return {...}
+# Views use Question.to_dict() directly
+```
+
+**KISS Principle (Keep It Simple, Stupid)**:
+- ✅ Simple solutions over clever solutions
+- ✅ Readable code over optimized code (optimize later)
+- ✅ Direct approach over abstracted approach (until complexity requires it)
+- ❌ No premature optimization
+- ❌ No unnecessary abstractions
+
+**KISS Examples**:
+```python
+# BAD - Over-engineered
+class QuestionFactoryStrategyBuilder:
+    def build_with_strategy(self, strategy_type):
+        factory = self._get_factory(strategy_type)
+        return factory.create()
+
+# GOOD - Simple and clear
+def create_question(data: dict) -> Question:
+    return Question(**data)
+```
+
+**Balance**: DRY reduces duplication, KISS reduces complexity. When they conflict, favor KISS.
 
 ### 4. Use Cases in Application Layer
 
@@ -309,12 +373,42 @@ src/application/
 
 **Current Status**: NOT NEEDED YET - keep views simple for now
 
-### 5. Simplicity Over Abstraction
+### 5. Simplicity Over Abstraction (KISS + DRY Balance)
+
+**Core Principles**:
 - Use direct SQL in repositories (no ORM magic)
 - Use dataclasses, not complex class hierarchies
 - Single responsibility: one file = one clear purpose
 - No premature optimization
 - **Refactor to patterns only when pain points emerge**
+
+**Decision Framework**:
+```
+Is the code duplicated? → Consider DRY (extract common logic)
+Is the code complex? → Consider KISS (simplify first)
+Is abstraction needed? → Only if complexity is proven
+Does pattern solve real problem? → Apply pattern
+Is it "just in case"? → DON'T DO IT
+```
+
+**Examples**:
+```python
+# ❌ Over-abstracted (premature DRY)
+class AbstractBaseRepositoryFactory:
+    def create_repository(self, type):
+        # Complex factory for 2 repositories
+
+# ✅ Simple and clear (KISS)
+def get_question_repository():
+    return PostgreSQLQuestionRepository(db_manager)
+
+# ❌ Duplicated logic (violates DRY)
+# In 3 files: same validation logic copy-pasted
+
+# ✅ Extracted common logic (DRY)
+# In validators.py: validate_question(data)
+# In 3 files: call validators.validate_question(data)
+```
 
 ---
 
@@ -455,10 +549,12 @@ Add architectural rules to `.specify/memory/constitution.md`:
 ## Architectural Principles
 
 ### Clean Architecture & Dependency Rules
-1. **Onion Architecture**: All dependencies point INWARD toward domain
+1. **Onion Architecture + DDD**: All dependencies point INWARD toward domain
    - Core (domain) has ZERO external dependencies
    - Application and Infrastructure depend on Core, never the reverse
    - Use ports (interfaces) for dependency inversion
+   - Domain entities represent business concepts (ubiquitous language)
+   - Rich domain models with behavior, not just data containers
 
 2. **Dependency Injection**
    - NO direct instantiation of repositories or services in business logic
@@ -479,6 +575,20 @@ Add architectural rules to `.specify/memory/constitution.md`:
 4. **Interface Segregation**: Focused ports, not god interfaces
 5. **Dependency Inversion**: Depend on abstractions (ports)
 
+### DRY (Don't Repeat Yourself)
+1. **No duplicate code** across files or modules
+2. **Extract common logic** into shared utilities
+3. **Single source of truth** for business rules
+4. **BUT**: Don't over-DRY - wrong abstraction worse than duplication
+5. **Rule**: Duplicate once = OK, duplicate twice = refactor
+
+### KISS (Keep It Simple, Stupid)
+1. **Simple solutions over clever** solutions
+2. **Readable code over optimized** code (optimize when proven necessary)
+3. **Direct approach first**, abstract only when complexity requires
+4. **No premature optimization** or abstraction
+5. **Rule**: If you can't explain it simply, it's too complex
+
 ### Design Pattern Guidelines
 1. **Simplicity First**: Don't apply patterns "because textbook"
 2. **Refactor to Patterns**: Only when pain points emerge
@@ -486,10 +596,31 @@ Add architectural rules to `.specify/memory/constitution.md`:
    - Repository Pattern (data access)
    - Dependency Injection (loose coupling)
    - Factory Pattern (complex object creation, if needed)
+   - Strategy Pattern (multiple algorithms, if needed)
 4. **Avoid**:
    - Singleton (use DI instead)
    - God classes
    - Deep inheritance hierarchies
+5. **CQRS**: Evaluate if read/write separation needed (probably not for MVP)
+
+### Balance Framework
+```
+Problem: Duplicate code
+→ DRY: Extract common logic
+→ But: Don't create wrong abstraction
+
+Problem: Complex code
+→ KISS: Simplify first
+→ If still complex: Apply appropriate pattern
+
+Problem: Need flexibility
+→ Use interfaces (dependency inversion)
+→ But: Don't create interfaces "just in case"
+
+Decision: Unsure?
+→ Choose KISS
+→ Refactor to DRY/patterns later when pain is proven
+```
 
 ### Use Cases Layer
 - Create `application/use_cases/` ONLY for complex workflows
@@ -500,10 +631,12 @@ Add architectural rules to `.specify/memory/constitution.md`:
 ### Code Quality Rules
 1. No TODO comments in committed code (implement or document as issue)
 2. No duplicate code (DRY principle)
-3. No unused imports or variables (ruff enforced)
-4. Clear naming: intention-revealing, not implementation-revealing
-5. Functions: <20 lines, single responsibility
-6. Classes: <200 lines, focused purpose
+3. No over-abstraction (KISS principle)
+4. No unused imports or variables (ruff enforced)
+5. Clear naming: intention-revealing, not implementation-revealing
+6. Functions: <20 lines, single responsibility
+7. Classes: <200 lines, focused purpose
+8. Complexity: Cyclomatic complexity <10 per function
 
 ### Repository Structure Flexibility
 - Willing to adjust folder structure for clarity
@@ -525,23 +658,39 @@ Before accepting any implementation:
 - [ ] Dependency injection used (no direct instantiation)
 - [ ] All dependencies point inward
 - [ ] Interfaces (ports) properly defined
+- [ ] Domain entities use ubiquitous language
 
 ✅ **SOLID**
 - [ ] Single responsibility per class/function
 - [ ] Open for extension, closed for modification
 - [ ] Dependencies inverted via interfaces
 
-✅ **Simplicity**
+✅ **DRY (Don't Repeat Yourself)**
+- [ ] No duplicate code across files
+- [ ] Common logic extracted to shared utilities
+- [ ] Single source of truth for business rules
+- [ ] BUT: No wrong abstractions (some duplication OK if abstraction unclear)
+
+✅ **KISS (Keep It Simple)**
+- [ ] Simple solution chosen over clever solution
 - [ ] No premature optimization
+- [ ] No unnecessary abstractions
 - [ ] Design patterns only when justified
-- [ ] Clear, readable code over clever code
+- [ ] Code is readable and maintainable
 
 ✅ **Quality**
 - [ ] No TODO comments
-- [ ] No duplicate code
+- [ ] No duplicate code (DRY)
+- [ ] No over-abstraction (KISS)
 - [ ] Meaningful names
 - [ ] Functions < 20 lines
+- [ ] Cyclomatic complexity < 10
 - [ ] Tests covering business logic
+
+✅ **Decision Framework Applied**
+- [ ] Complexity justified before abstraction
+- [ ] Pattern solves real problem, not "just in case"
+- [ ] KISS favored when DRY conflicts with simplicity
 ```
 
 ---
