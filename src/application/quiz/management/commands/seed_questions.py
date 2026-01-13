@@ -42,6 +42,7 @@ class Command(BaseCommand):
     CORRECT_ANSWER = re.compile(r"^Correct Answer:\s*([A-D])\s*$")
     CORRECT_EXPLANATION = re.compile(r"^✔\s+([A-D])\s+is correct:\s+(.+)$")
     INCORRECT_EXPLANATION = re.compile(r"^✖\s+([A-D]):\s+(.+)$")
+    SEPARATOR = re.compile(r"^___+$")  # Question separator (3 or more underscores)
 
     def __init__(self):
         super().__init__()
@@ -179,16 +180,16 @@ class Command(BaseCommand):
                         correct_answer=question_data["correct_answer"],
                         explanation=question_data["explanation"],
                         domain=domain,
-                        difficulty='medium',  # Default difficulty
+                        difficulty="medium",  # Default difficulty
                         topic=None,  # No topic for seeded questions
                         tags=[],  # Empty tags for seeded questions
                         incorrect_explanations={},  # Could parse from explanation later
-                        service=None  # Could infer from text later
+                        service=None,  # Could infer from text later
                     )
                     # Add fields expected by repository but not in domain model
                     question.topics = []  # Repository expects this field
                     question.source_file = file_path.name  # Repository expects this field
-                    
+
                     questions.append(question)
                     self.stats["successfully_parsed"] += 1
                     question_number += 1
@@ -224,6 +225,12 @@ class Command(BaseCommand):
         while current_index < len(lines) and state != ParserState.COMPLETE:
             line = lines[current_index].rstrip()
             lines_consumed += 1
+
+            # Check for separator - marks end of question
+            if self.SEPARATOR.match(line):
+                state = ParserState.COMPLETE
+                current_index += 1
+                break
 
             # SEEKING_QUESTION: Looking for question start
             if state == ParserState.SEEKING_QUESTION:
@@ -273,11 +280,7 @@ class Command(BaseCommand):
                     current_index += 1
                     continue
 
-                # If we hit next question, we're done (malformed but save what we have)
-                if self.QUESTION_START.match(line):
-                    state = ParserState.COMPLETE
-                    continue
-
+                # Any other line - might be continuation of option text
                 current_index += 1
                 continue
 
@@ -304,16 +307,7 @@ class Command(BaseCommand):
                     current_index += 1
                     continue
 
-                # Check if next question starts
-                if self.QUESTION_START.match(line):
-                    state = ParserState.COMPLETE
-                    continue
-
-                # Empty line or other content
-                if not line.strip():
-                    current_index += 1
-                    continue
-
+                # Empty line or other content - continue reading
                 current_index += 1
                 continue
 
