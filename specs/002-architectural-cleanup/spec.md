@@ -109,16 +109,51 @@ The current implementation has architectural drift and unnecessary complexity th
     - ❌ We don't use Django migrations (we use init_db.sql)
     - **Action**: DELETE migrate target
 
-13. **stop command uses pkill -9**
-    - Kills processes forcefully, may leave orphans
-    - **Action**: Improve graceful shutdown
+13. **stop command incomplete - doesn't stop containers**
+    ```makefile
+    stop: ## Stop the application and database
+        @pkill -9 -f "manage.py runserver" || true
+        @pkill -9 -f "uv run python manage.py" || true
+        @sleep 1
+        @$(MAKE) docker-down  # ← This line exists but may fail silently
+    ```
+    - ❌ `pkill -9` kills Django process forcefully (may leave orphans)
+    - ❌ Users report containers still running after `make stop`
+    - ❌ No verification that containers actually stopped
+    - **Issue**: docker-down may fail but || true hides errors
+    - **Action**:
+      1. Add explicit docker container checks
+      2. Improve error reporting
+      3. Add retry logic for stubborn containers
+      4. Use graceful shutdown (SIGTERM before SIGKILL)
+
+14. **start command uses background process with /tmp/django.log**
+    ```makefile
+    start: docker-up
+        @cd src/application && uv run python manage.py runserver > /tmp/django.log 2>&1 &
+    ```
+    - ⚠️ Background process with log redirection
+    - Hard to debug when things go wrong
+    - No PID tracking for clean shutdown
+    - **Action**: Use Docker Compose service instead, or track PID properly
+
+15. **docker-up vs docker-down inconsistency**
+    - `docker-up` starts only PostgreSQL (not Django)
+    - `docker-down` stops all services
+    - Naming doesn't match behavior
+    - **Action**: Rename or clarify what each does
+
+16. **No health checks**
+    - Commands don't verify services are ready
+    - `make start` returns immediately, but PostgreSQL may still be initializing
+    - **Action**: Add wait-for-healthy checks
 
 ### Architecture Violations
-14. **Core layer is clean** ✅
+17. **Core layer is clean** ✅
     - No imports of application/ or infrastructure/
     - Good separation maintained
 
-15. **Application services duplicate core services**
+18. **Application services duplicate core services**
     - QuizApplicationService → wraps QuizServiceImpl
     - QuizStatisticsService → wraps StatsServiceImpl
     - **Action**: Simplify - views should call core services directly via DI
@@ -147,6 +182,11 @@ These files provide NO value and should be deleted:
 
 ### Makefile Targets to Remove
 - [ ] `migrate` target (we don't use Django migrations)
+
+### Makefile Targets to Fix
+- [ ] `stop` - doesn't stop Docker containers reliably
+- [ ] `start` - background process hard to debug, no health checks
+- [ ] `docker-up` / `docker-down` - naming inconsistency
 
 **Estimated cleanup**: Remove ~30+ files, ~3000+ lines of unused code
 
@@ -288,14 +328,19 @@ Tasks:
 **Goal**: Reliable development commands
 
 Tasks:
-1. Fix `make start` - ensure clean startup
-2. Fix `make stop` - properly kill processes
-3. Fix `make test` - run in isolated environment
-4. Add `make seed` - load questions from resources/
-5. Improve Docker compose reliability
-6. Add health checks
+1. Fix `make stop` - properly stop Django process AND Docker containers
+   - Add verification that containers stopped
+   - Use graceful shutdown (SIGTERM) before force kill
+   - Report any errors clearly (don't hide with || true)
+2. Fix `make start` - add health checks, wait for PostgreSQL ready
+3. Improve background process management - track PID or use Docker service
+4. Fix `make test` - run in isolated environment
+5. Add `make seed` - load questions from resources/
+6. Improve Docker compose reliability
+7. Add container health checks to docker-compose.yml
+8. Remove `make migrate` target
 
-**Verification**: All make commands work on fresh install
+**Verification**: All make commands work on fresh install, containers stop when expected
 
 ---
 
