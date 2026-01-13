@@ -1,7 +1,7 @@
 # Quickstart Guide: Database Seeding & Admin Interface
 
-**Feature**: 003-implement-database-seeding  
-**Audience**: Developers setting up the AWS exam prep system  
+**Feature**: 003-implement-database-seeding
+**Audience**: Developers setting up the AWS exam prep system
 **Time to Complete**: 30 minutes (including exam guide validation)
 
 ---
@@ -24,7 +24,7 @@
    ```bash
    # Open the template
    $EDITOR specs/003-implement-database-seeding/exam-guide-validation.md
-   
+
    # Complete all sections:
    # - Official domain names and percentages
    # - Task statement coverage mapping
@@ -453,7 +453,7 @@ head -n 50 resources/Exams/Developer-Associate/Development\ question.md
 ```bash
 # Check database performance
 psql -h localhost -p 5433 -U aws_exam_user -d aws_exam -c "
-EXPLAIN ANALYZE 
+EXPLAIN ANALYZE
 INSERT INTO questions (id, text, options, correct_answer, explanation, domain, topics, difficulty)
 VALUES ('test_123', 'test', '{\"A\":\"a\"}'::jsonb, 'A', 'test', 'Development', ARRAY['test'], 'medium');
 "

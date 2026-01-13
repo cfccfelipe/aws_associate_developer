@@ -30,7 +30,7 @@
 
 ### User Story 1 - Seed Database from Markdown Files (Priority: P1)
 
-Administrator runs a command to import AWS exam questions from existing markdown files into the PostgreSQL database. The system parses 2000+ questions from 4 domain files (Development, Security, Deployment, Troubleshooting), extracts question text, 4 multiple-choice options, correct answer, and explanation, then inserts them into the database.
+Administrator runs a command to import AWS exam questions from existing markdown files into the PostgreSQL database. The system parses 1800+ questions (estimated) from 4 domain files (Development, Security, Deployment, Troubleshooting and Optimization), extracts question text, 4 multiple-choice options, correct answer, and explanation, then inserts them into the database.
 
 **Why this priority**: This is the foundation - without seeded data, the quiz application has no questions to serve. Delivers immediate value by populating the empty database with actual AWS exam content.
 
@@ -41,13 +41,13 @@ Administrator runs a command to import AWS exam questions from existing markdown
 1. **Given** markdown files exist in `resources/Exams/Developer-Associate/` with proper format, **When** admin runs `python manage.py seed_questions`, **Then** all questions are parsed and inserted into `questions` table with correct domain, options, answer, and explanation
 2. **Given** database already contains some questions, **When** admin runs seed command again, **Then** duplicate questions are skipped or updated (upsert behavior), no errors occur
 3. **Given** a markdown file has malformed question (missing options or answer), **When** seed command runs, **Then** system logs error for that question, skips it, and continues processing remaining questions
-4. **Given** seed command completes successfully, **When** admin queries database, **Then** questions are distributed correctly: Development (~500 questions), Security (~300), Deployment (~250), Troubleshooting (~200)
+4. **Given** seed command completes successfully, **When** admin queries database, **Then** questions are distributed correctly: Development (450-550 questions, ~32%), Security (280-330 questions, ~26%), Deployment (230-280 questions, ~24%), Troubleshooting and Optimization (180-230 questions, ~18%)
 
 ---
 
 ### User Story 2 - Browse Questions in Django Admin (Priority: P2)
 
-Administrator logs into Django admin interface at `/admin/` and views list of all questions with filtering by domain, difficulty, and search by text. Each question row shows ID, domain, first 50 characters of text, difficulty, and created date.
+Administrator logs into Django admin interface at `/admin/` and views list of all questions with filtering by domain, difficulty, and search by text. Each question row shows ID, domain, first 80 characters of text (truncated with "..."), difficulty, and created date.
 
 **Why this priority**: Provides visibility into what's in the database. Essential for verifying seed operation worked correctly and for managing question content.
 
@@ -73,7 +73,7 @@ Administrator creates a new AWS exam question through Django admin form by enter
 **Acceptance Scenarios**:
 
 1. **Given** admin is on Questions list page, **When** they click "Add Question" button, **Then** form appears with required fields
-2. **Given** admin fills all required fields correctly, **When** they click "Save", **Then** question is created with auto-generated ID, success message appears
+2. **Given** admin fills all required fields correctly, **When** they click "Save", **Then** question is created with auto-generated ID in format `Custom_{timestamp}` (e.g., "Custom_20260113143052"), success message appears
 3. **Given** admin leaves required field empty, **When** they try to save, **Then** validation error appears
 4. **Given** admin enters invalid correct answer (not A-D), **When** they try to save, **Then** validation error appears
 
@@ -83,10 +83,10 @@ Administrator creates a new AWS exam question through Django admin form by enter
 
 - Empty markdown files: Log warning, continue
 - Malformed markdown: Log error with line number, skip question
-- Duplicate IDs: Append _v2, _v3 to make unique
-- Unicode characters: Store correctly in PostgreSQL
+- Duplicate IDs: Upsert behavior (ON CONFLICT DO UPDATE) - existing questions updated with new data
+- Unicode characters: Store correctly in PostgreSQL (UTF-8 encoding)
 - Very long questions: Display in textarea
-- Concurrent seeding: Transaction handling prevents duplicates
+- Concurrent seeding: Transaction handling with row-level locks prevents conflicts
 
 ## Requirements *(mandatory)*
 
@@ -119,7 +119,7 @@ Administrator creates a new AWS exam question through Django admin form by enter
 - **FR-011**: Command MUST use upsert logic for re-running
 - **FR-012**: Command MUST log progress
 - **FR-013**: Command MUST handle errors gracefully
-- **FR-014**: Command MUST preserve existing 65 questions
+- **FR-014**: Command MUST preserve existing 65 questions from feature 002 (upsert only updates questions with matching IDs, never deletes)
 
 #### Django Admin Interface (P2-P3)
 
@@ -148,10 +148,10 @@ Administrator creates a new AWS exam question through Django admin form by enter
 
 ## Success Criteria *(mandatory)*
 
-1. **Database Population**: 1800+ questions after seed (2000+ minus <10% parsing errors)
-2. **Domain Distribution**: Development 30-35%, Security 20-25%, Deployment 20-25%, Troubleshooting 15-20%
+1. **Database Population**: 1600+ questions after seed (1800+ estimated minus <10% parsing errors)
+2. **Domain Distribution**: Development 30-35%, Security 24-28%, Deployment 22-26%, Troubleshooting and Optimization 16-20%
 3. **Data Quality**: All questions have text, 4 options, valid answer A-D, explanation
-4. **Seed Performance**: < 30 seconds for 2000 questions
+4. **Seed Performance**: < 30 seconds for 1800 questions (parse + bulk insert)
 5. **Admin Usability**: Find question via search in < 5 seconds
 6. **Form Validation**: 100% invalid submissions rejected with clear errors
 7. **Quiz Integration**: New questions appear in quiz within 1 second
@@ -207,9 +207,9 @@ Administrator creates a new AWS exam question through Django admin form by enter
 
 ## Technical Constraints *(optional)*
 
-- Seed must handle 2000+ questions without memory issues
-- Admin list load in < 3 seconds with pagination
-- Use Django ORM, no raw SQL in admin
+- Seed must handle 1800+ questions without memory issues (line-by-line streaming)
+- Admin list load in < 3 seconds with pagination (50 per page)
+- Use Django ORM in admin.py, no raw SQL in admin interface code (repository layer uses psycopg2 directly per architecture)
 - Compatible with Python 3.12.3, Django 6.0.1, PostgreSQL 16
 
 ## Pre-Implementation Task: Exam Guide Validation *(critical)*
@@ -315,10 +315,10 @@ Create document: `specs/003-implement-database-seeding/exam-guide-validation.md`
 All have suggested defaults to avoid blocking:
 
 1. **Existing IDs**: Keep as-is, don't renumber
-2. **Duplicates**: Skip, log "already exists"
-3. **Topics**: Leave empty, admin adds later
-4. **Difficulty**: Default "medium"
-5. **Options UI**: 4 separate input fields
-6. **Command flags**: No flags, seed all files
-7. **Malformed**: Skip entirely, log error
-8. **Superuser**: Separate manual step
+2. **Duplicates**: Upsert behavior - update existing questions with same ID
+3. **Topics**: Leave empty array `[]` for seeded questions (admin can populate via admin interface)
+4. **Difficulty**: Default "medium" for all seeded questions
+5. **Options UI**: 4 separate input fields (option_a, option_b, option_c, option_d)
+6. **Command flags**: No command-line flags, seed all 4 files automatically
+7. **Malformed**: Skip question entirely, log error with line number, continue processing
+8. **Superuser**: Created manually via `python manage.py createsuperuser` before accessing admin

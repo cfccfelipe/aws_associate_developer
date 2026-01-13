@@ -1,7 +1,7 @@
 # Django Admin Interface Contract: Question Management
 
-**Admin Site**: `/admin/quiz/question/`  
-**Model**: `Question` from `quiz.models`  
+**Admin Site**: `/admin/quiz/question/`
+**Model**: `Question` from `quiz.models`
 **Admin Class**: `QuestionAdmin` in `quiz/admin.py`
 
 ---
@@ -39,8 +39,8 @@ Hard (150)
 
 ### Search Functionality
 
-**Search Fields**: `text`, `explanation`  
-**Search Type**: Case-insensitive substring match (PostgreSQL ILIKE)  
+**Search Fields**: `text`, `explanation`
+**Search Type**: Case-insensitive substring match (PostgreSQL ILIKE)
 **Search Box Placeholder**: "Search questions by text or explanation..."
 
 **Example Searches**:
@@ -51,8 +51,8 @@ Hard (150)
 
 ### Pagination
 
-**Items Per Page**: 50  
-**Navigation**: Django default pagination (First, Previous, Next, Last)  
+**Items Per Page**: 50
+**Navigation**: Django default pagination (First, Previous, Next, Last)
 **Display Format**: "Showing 1-50 of 1,250 questions"
 
 ### Actions
@@ -62,7 +62,7 @@ Hard (150)
 
 ### Performance
 
-**Load Time**: < 3 seconds for 50 questions  
+**Load Time**: < 3 seconds for 50 questions
 **Query Optimization**:
 - Use `only()` to fetch minimal fields
 - Leverage existing indexes on `domain`, `difficulty`
@@ -126,8 +126,8 @@ Hard (150)
 
 ### Save Behavior
 
-**Save Button** → Insert/Update question in database  
-**Save and continue editing** → Save + stay on same page  
+**Save Button** → Insert/Update question in database
+**Save and continue editing** → Save + stay on same page
 **Save and add another** → Save + redirect to create form
 
 **On Success**:
@@ -204,9 +204,9 @@ Objects to be deleted:
 
 ### Required User Permissions
 
-**View Questions**: `quiz.view_question`  
-**Add Questions**: `quiz.add_question`  
-**Change Questions**: `quiz.change_question`  
+**View Questions**: `quiz.view_question`
+**Add Questions**: `quiz.add_question`
+**Change Questions**: `quiz.change_question`
 **Delete Questions**: `quiz.delete_question`
 
 ### Staff User Requirement
@@ -275,14 +275,14 @@ question.options = {
 
 ### Responsive Design
 
-**Mobile Support**: Django admin default responsive layout  
-**Minimum Width**: 320px (mobile)  
+**Mobile Support**: Django admin default responsive layout
+**Minimum Width**: 320px (mobile)
 **Optimal Width**: 1024px+ (desktop)
 
 ### Accessibility
 
-**ARIA Labels**: Django admin default accessibility  
-**Keyboard Navigation**: Tab order, Enter to submit  
+**ARIA Labels**: Django admin default accessibility
+**Keyboard Navigation**: Tab order, Enter to submit
 **Screen Reader Support**: Form labels, error messages
 
 ---

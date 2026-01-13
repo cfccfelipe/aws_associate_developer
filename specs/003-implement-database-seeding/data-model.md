@@ -1,7 +1,7 @@
 # Data Model: Database Seeding & Admin Interface
 
-**Feature**: 003-implement-database-seeding  
-**Date**: 2026-01-13  
+**Feature**: 003-implement-database-seeding
+**Date**: 2026-01-13
 **Status**: Phase 1 - Design
 
 ---
@@ -14,7 +14,7 @@ This feature uses the **existing Question entity** from the core domain. No new 
 
 ## Question Entity (Existing - No Changes)
 
-**Location**: `src/core/domains/question.py`  
+**Location**: `src/core/domains/question.py`
 **Purpose**: Represent AWS exam questions with multiple-choice options, correct answer, and detailed explanation.
 
 ### Fields
@@ -90,12 +90,12 @@ CREATE INDEX idx_questions_topics ON questions USING GIN(topics);
 
 | File Name | Domain | Estimated Lines | Estimated Questions |
 |-----------|--------|----------------|---------------------|
-| Development question.md | Development | 2,050 | ~500 |
-| Security question.md | Security | 1,258 | ~300 |
-| Deployment question.md | Deployment | 983 | ~250 |
-| Optimization question.md | Troubleshooting | 882 | ~200 |
+| Development question.md | Development with AWS Services | 2,050 | 450-550 |
+| Security question.md | Security | 1,258 | 280-330 |
+| Deployment question.md | Deployment | 983 | 230-280 |
+| Optimization question.md | Troubleshooting and Optimization | 882 | 180-230 |
 
-**Total**: ~6,096 lines, ~1,250 questions
+**Total**: ~6,096 lines, ~1,800 questions (estimated)
 
 ### Format Pattern
 
@@ -341,7 +341,7 @@ Form Submit
 **Expected Metrics**:
 - **Parse Rate**: ~200 questions/second (regex + object creation)
 - **Insert Rate**: ~500 questions/second (bulk upsert with transaction)
-- **Total Time**: 1250 questions ÷ 200/sec = ~6 seconds parsing + 3 seconds insert = **< 10 seconds total**
+- **Total Time**: 1800 questions ÷ 200/sec = ~9 seconds parsing + 4 seconds insert = **< 15 seconds total**
 
 **Optimization Strategies**:
 - Use `transaction.atomic()` for single commit
@@ -373,19 +373,19 @@ Form Submit
 SELECT COUNT(*) FROM questions;
 
 -- Check distribution by domain
-SELECT domain, COUNT(*) as count 
-FROM questions 
-GROUP BY domain 
+SELECT domain, COUNT(*) as count
+FROM questions
+GROUP BY domain
 ORDER BY count DESC;
 
 -- Check seeded questions (have source_file)
-SELECT COUNT(*) 
-FROM questions 
+SELECT COUNT(*)
+FROM questions
 WHERE source_file IS NOT NULL;
 
 -- Sample seeded questions
-SELECT id, LEFT(text, 50), domain, difficulty 
-FROM questions 
-WHERE source_file IS NOT NULL 
+SELECT id, LEFT(text, 50), domain, difficulty
+FROM questions
+WHERE source_file IS NOT NULL
 LIMIT 10;
 ```

@@ -1,7 +1,7 @@
 # Management Command Contract: seed_questions
 
-**Command Name**: `seed_questions`  
-**Location**: `src/application/quiz/management/commands/seed_questions.py`  
+**Command Name**: `seed_questions`
+**Location**: `src/application/quiz/management/commands/seed_questions.py`
 **Type**: Django Management Command (extends `BaseCommand`)
 
 ---
@@ -41,7 +41,7 @@ resources/Exams/Developer-Associate/
 └── Optimization question.md
 ```
 
-**File Encoding**: UTF-8  
+**File Encoding**: UTF-8
 **File Format**: Markdown with structured question blocks (see data-model.md)
 
 ### Environment Requirements
