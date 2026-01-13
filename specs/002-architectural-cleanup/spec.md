@@ -216,29 +216,45 @@ These files provide NO value and should be deleted:
 
 ## Architectural Principles
 
-### 1. Hexagonal Architecture (Ports & Adapters)
+### 1. Clean Architecture & Onion Architecture (Domain-Centric)
 ```
 ┌─────────────────────────────────────────────────────┐
 │  src/application/                                    │
-│  ├── Django views (HTTP adapters)                   │
+│  ├── use_cases/ (if complex workflows)              │
+│  ├── views.py (HTTP adapters)                       │
 │  ├── REST API endpoints                             │
-│  └── DEPENDS ON ↓                                   │
+│  └── DEPENDS ON ↓ (via dependency injection)       │
 ├─────────────────────────────────────────────────────┤
-│  src/core/                                          │
+│  src/core/ (DOMAIN LAYER - INNERMOST)              │
 │  ├── domains/ (Question, Session, Stats)           │
-│  ├── ports/ (interfaces)                           │
+│  │   └── Pure business entities (dataclasses)      │
+│  ├── ports/ (interfaces - dependency inversion)    │
+│  │   └── Repository interfaces, service interfaces │
 │  ├── services/ (business logic)                    │
+│  │   └── Domain services (orchestrate entities)    │
 │  └── NO EXTERNAL DEPENDENCIES                      │
+│      (No Django, no PostgreSQL, no HTTP)           │
 ├─────────────────────────────────────────────────────┤
-│  src/infrastructure/                                │
-│  ├── adapters/repositories/ (PostgreSQL)           │
+│  src/infrastructure/ (OUTERMOST)                   │
+│  ├── adapters/repositories/ (PostgreSQL impl)      │
 │  ├── database/ (session manager)                   │
 │  ├── parsers/ (question parser)                    │
-│  └── IMPLEMENTS core/ports/                        │
+│  └── IMPLEMENTS core/ports/ interfaces            │
 └─────────────────────────────────────────────────────┘
 ```
 
-**Rule**: Application and Infrastructure depend on Core. Core depends on NOTHING.
+**Dependency Rule (Onion Architecture)**:
+- ✅ Application → Core (allowed)
+- ✅ Infrastructure → Core (allowed)
+- ❌ Core → Application (FORBIDDEN)
+- ❌ Core → Infrastructure (FORBIDDEN)
+- ✅ All dependencies point INWARD toward domain
+
+**Dependency Injection**:
+- Use `src/infrastructure/dependencies.py` as DI container
+- Views get services via `get_*_service()` functions
+- Services get repositories via constructor injection
+- NO direct instantiation in business logic
 
 ### 2. Data Layer Simplification
 **Current (wrong)**:
@@ -255,11 +271,148 @@ These files provide NO value and should be deleted:
 - ❌ Remove: models.py, serializers.py (use domain entities directly)
 - ⚠️ Keep: schemas.py (only for API request/response validation if needed)
 
-### 3. Simplicity Over Abstraction
+### 3. SOLID Principles & Design Patterns
+
+**Apply When Needed (Avoid Over-Engineering)**:
+- **Single Responsibility**: One class = one reason to change
+- **Open/Closed**: Extend via composition, not modification
+- **Liskov Substitution**: Interfaces define contracts
+- **Interface Segregation**: Ports should be focused (not god interfaces)
+- **Dependency Inversion**: Depend on abstractions (ports), not concretions
+
+**Design Patterns to Use**:
+1. ✅ **Repository Pattern** - Already implemented for data access
+2. ✅ **Dependency Injection** - Via dependencies.py container
+3. ✅ **Factory Pattern** - For complex object creation (if needed)
+4. ⚠️ **Strategy Pattern** - Only if multiple algorithms needed
+5. ❌ **Singleton** - Avoid global state (use DI instead)
+
+**Rule**: Simplicity first, then design patterns. Don't apply patterns "because textbook says so".
+
+### 4. Use Cases in Application Layer
+
+**When to Create use_cases/**:
+- ✅ Complex workflows spanning multiple services
+- ✅ Cross-cutting concerns (logging, transactions)
+- ✅ Application-specific orchestration
+- ❌ Simple CRUD - views can call services directly
+
+**Example Structure** (only if complexity justifies it):
+```
+src/application/
+├── use_cases/
+│   ├── complete_quiz_session.py      # Complex workflow
+│   ├── generate_study_recommendations.py
+│   └── track_learning_progress.py
+└── views.py  # Simple operations call services directly
+```
+
+**Current Status**: NOT NEEDED YET - keep views simple for now
+
+### 5. Simplicity Over Abstraction
 - Use direct SQL in repositories (no ORM magic)
 - Use dataclasses, not complex class hierarchies
 - Single responsibility: one file = one clear purpose
 - No premature optimization
+- **Refactor to patterns only when pain points emerge**
+
+---
+
+## Content & Data Strategy
+
+### resources/ Directory - Initial Seeding Only
+
+**Current Problem**:
+- resources/ contains raw markdown files
+- Mixed content quality
+- No clear organization
+- Acts as ongoing "source of truth"
+
+**Target Approach**:
+1. ✅ **Initial Seeding**: Use resources/ to populate database ONCE
+2. ✅ **Archive After Seeding**: Move to resources_archive/ or delete
+3. ✅ **Database as Source of Truth**: All questions live in PostgreSQL
+4. ✅ **Content Management**: Add/edit questions via admin interface or scripts
+
+**Workflow**:
+```bash
+# One-time setup
+make seed                    # Load from resources/ → PostgreSQL
+mv resources/ resources_archive/  # Archive original files
+# Database now owns the data
+```
+
+### Question Content Improvements
+
+**Phase 1: Common Question Sets**
+Add curated question collections:
+- ✅ AWS SAA-C03 practice questions (300-500 questions)
+- ✅ AWS Developer Associate dumps (ethical sources)
+- ✅ Official AWS sample questions
+- ✅ Community-contributed questions (verified)
+
+**Storage Options**:
+```
+content/                      # NEW - High-quality curated content
+├── aws_official/            # AWS official practice exams
+├── community_verified/      # Vetted community questions
+├── topic_deep_dives/        # Detailed explanations
+└── exam_strategies/         # Test-taking tips
+
+scripts/
+├── seed_from_resources.py   # Migrate old resources/
+├── import_aws_official.py   # Import official questions
+└── validate_questions.py    # Quality checks
+```
+
+**Phase 2: Content Quality**
+Enhance database with:
+- ✅ Detailed explanations (not just correct answer)
+- ✅ Links to AWS documentation
+- ✅ Real-world scenarios
+- ✅ Common pitfalls and gotchas
+- ✅ Related services and concepts
+- ✅ Difficulty ratings (beginner/intermediate/advanced)
+
+**Database Schema Enhancement**:
+```sql
+ALTER TABLE questions ADD COLUMN aws_doc_link TEXT;
+ALTER TABLE questions ADD COLUMN related_services TEXT[];
+ALTER TABLE questions ADD COLUMN common_pitfalls TEXT;
+ALTER TABLE questions ADD COLUMN real_world_scenario TEXT;
+ALTER TABLE questions ADD COLUMN verified BOOLEAN DEFAULT false;
+ALTER TABLE questions ADD COLUMN quality_score INTEGER;
+ALTER TABLE questions ADD COLUMN last_reviewed_at TIMESTAMP;
+```
+
+**Phase 3: Content Sources**
+- AWS Official Documentation
+- AWS Skill Builder
+- AWS Whitepapers
+- Linux Academy / A Cloud Guru content (with permission)
+- Community platforms (Reddit r/AWSCertifications)
+- Tutorial Dojo practice exams
+
+### Study Materials Organization
+
+**New Folder Structure**:
+```
+study_materials/              # NEW - Structured learning resources
+├── domains/
+│   ├── compute/
+│   │   ├── ec2_guide.md
+│   │   ├── lambda_guide.md
+│   │   └── ecs_guide.md
+│   ├── storage/
+│   ├── database/
+│   └── networking/
+├── whitepapers/             # Key AWS whitepapers
+├── cheatsheets/             # Quick reference guides
+├── exam_tips/               # Test-taking strategies
+└── practice_labs/           # Hands-on exercises
+
+resources_archive/           # OLD resources/ moved here after seeding
+```
 
 ---
 
@@ -289,6 +442,107 @@ These files provide NO value and should be deleted:
 2. **Schemas usage**:
    - Keep only for API request/response validation
    - Use domain entities everywhere else
+
+---
+
+## .specify Configuration Updates
+
+### Constitution.md Updates
+
+Add architectural rules to `.specify/memory/constitution.md`:
+
+```markdown
+## Architectural Principles
+
+### Clean Architecture & Dependency Rules
+1. **Onion Architecture**: All dependencies point INWARD toward domain
+   - Core (domain) has ZERO external dependencies
+   - Application and Infrastructure depend on Core, never the reverse
+   - Use ports (interfaces) for dependency inversion
+
+2. **Dependency Injection**
+   - NO direct instantiation of repositories or services in business logic
+   - Use `infrastructure/dependencies.py` as DI container
+   - Views get services via `get_*_service()` functions
+   - Services receive dependencies via constructor injection
+
+3. **Domain-Centric Design**
+   - Domain entities are pure Python (dataclasses)
+   - No framework dependencies in core/
+   - Business rules live in core/services/
+   - Validation in domain entities, not database or API layer
+
+### SOLID Principles
+1. **Single Responsibility**: One class, one reason to change
+2. **Open/Closed**: Extend via interfaces, not modification
+3. **Liskov Substitution**: Interfaces define contracts
+4. **Interface Segregation**: Focused ports, not god interfaces
+5. **Dependency Inversion**: Depend on abstractions (ports)
+
+### Design Pattern Guidelines
+1. **Simplicity First**: Don't apply patterns "because textbook"
+2. **Refactor to Patterns**: Only when pain points emerge
+3. **Approved Patterns**:
+   - Repository Pattern (data access)
+   - Dependency Injection (loose coupling)
+   - Factory Pattern (complex object creation, if needed)
+4. **Avoid**:
+   - Singleton (use DI instead)
+   - God classes
+   - Deep inheritance hierarchies
+
+### Use Cases Layer
+- Create `application/use_cases/` ONLY for complex workflows
+- Simple CRUD: views call services directly
+- Complex workflows: use_case orchestrates multiple services
+- Don't create use cases prematurely
+
+### Code Quality Rules
+1. No TODO comments in committed code (implement or document as issue)
+2. No duplicate code (DRY principle)
+3. No unused imports or variables (ruff enforced)
+4. Clear naming: intention-revealing, not implementation-revealing
+5. Functions: <20 lines, single responsibility
+6. Classes: <200 lines, focused purpose
+
+### Repository Structure Flexibility
+- Willing to adjust folder structure for clarity
+- Refactor when structure hinders understanding
+- Document major structural changes in ARCHITECTURE.md
+```
+
+### Agent Instructions Update
+
+Add to agent context files:
+
+```markdown
+## Code Review Checklist
+
+Before accepting any implementation:
+
+✅ **Architecture**
+- [ ] Core layer has no external dependencies
+- [ ] Dependency injection used (no direct instantiation)
+- [ ] All dependencies point inward
+- [ ] Interfaces (ports) properly defined
+
+✅ **SOLID**
+- [ ] Single responsibility per class/function
+- [ ] Open for extension, closed for modification
+- [ ] Dependencies inverted via interfaces
+
+✅ **Simplicity**
+- [ ] No premature optimization
+- [ ] Design patterns only when justified
+- [ ] Clear, readable code over clever code
+
+✅ **Quality**
+- [ ] No TODO comments
+- [ ] No duplicate code
+- [ ] Meaningful names
+- [ ] Functions < 20 lines
+- [ ] Tests covering business logic
+```
 
 ---
 
@@ -345,7 +599,7 @@ Tasks:
 ---
 
 ### Phase 4: Database Seeding (2-3 hours)
-**Goal**: Load AWS exam questions from resources/ directory
+**Goal**: Load AWS exam questions from resources/ directory AND archive original files
 
 Tasks:
 1. Analyze resources/ structure (markdown files with questions)
@@ -354,8 +608,42 @@ Tasks:
 4. Add `make seed` command
 5. Add seed data validation
 6. Test: Questions appear in API
+7. **Archive resources/ after seeding** → move to resources_archive/
+8. Update documentation: database is now source of truth
 
-**Verification**: `make seed` populates database, API returns questions
+**Verification**: `make seed` populates database, API returns questions, resources/ archived
+
+---
+
+### Phase 8: Content Enhancement (Optional - Post-MVP)
+**Goal**: Improve question quality with better sources
+
+Tasks:
+1. Create `content/` directory structure
+2. Import AWS official sample questions
+3. Add community-verified questions
+4. Enhance database schema (aws_doc_link, related_services, etc.)
+5. Create `study_materials/` organization
+6. Add quality scoring system
+7. Implement content verification workflow
+
+**Verification**: High-quality questions available, students report better learning outcomes
+
+---
+
+### Phase 9: Architecture Validation
+**Goal**: Ensure clean architecture rules are followed
+
+Tasks:
+1. Run dependency analysis (check imports)
+2. Verify core/ has no external dependencies
+3. Audit dependency injection usage
+4. Check SOLID principle violations
+5. Remove any remaining god classes
+6. Update `.specify/memory/constitution.md` with rules
+7. Add automated architecture tests
+
+**Verification**: `make lint-architecture` passes (new command)
 
 ---
 
@@ -409,14 +697,16 @@ src/
 │   │   ├── views.py          # HTTP handlers only
 │   │   ├── urls.py           # Routes
 │   │   └── templates/        # 3-4 minimal templates
+│   ├── use_cases/            # ONLY if complexity requires (not yet)
+│   │   └── (empty for now)
 │   ├── manage.py
 │   └── settings.py
-├── core/
+├── core/                      # DOMAIN LAYER - No external deps
 │   ├── domains/              # Domain entities (dataclasses)
-│   ├── ports/                # Interfaces
+│   ├── ports/                # Interfaces (dependency inversion)
 │   ├── services/             # Business logic
 │   └── commons/              # Constants, exceptions
-└── infrastructure/
+└── infrastructure/            # OUTER LAYER
     ├── adapters/repositories/  # PostgreSQL implementations
     ├── database/               # Session manager
     ├── parsers/                # Question parser
@@ -424,12 +714,33 @@ src/
 
 scripts/
 ├── init_db.sql              # Database schema
-└── seed_questions.py        # Load from resources/
+├── seed_from_resources.py   # One-time migration
+├── import_aws_official.py   # Import curated content
+└── validate_questions.py    # Quality checks
+
+content/                     # NEW - Curated high-quality content
+├── aws_official/
+├── community_verified/
+└── topic_deep_dives/
+
+study_materials/             # NEW - Structured learning
+├── domains/
+├── whitepapers/
+├── cheatsheets/
+└── exam_tips/
+
+resources_archive/           # OLD resources/ after seeding
 
 tests/                       # Mirror src/ structure
+├── architecture/            # NEW - Verify clean architecture
+│   └── test_dependencies.py
 
-Makefile                     # Reliable commands
-docker-compose.yml           # Container definitions
+.specify/
+└── memory/
+    └── constitution.md      # UPDATED with architecture rules
+
+Makefile                     # Reliable commands (fixed)
+docker-compose.yml           # Container definitions (health checks)
 ```
 
 **Removed**:
@@ -438,8 +749,10 @@ docker-compose.yml           # Container definitions
 - ❌ src/application/quiz/migrations/
 - ❌ src/application/quiz/management/commands/
 - ❌ src/application/quiz/services/ (duplicate of core/services/)
-- ❌ src/application/flashcards/ (if unused)
-- ❌ src/application/stats/ (if unused)
+- ❌ src/application/flashcards/ (entire app - 9 files)
+- ❌ src/application/load_config/ (entire app - 6 files)
+- ❌ conftest.py (moved to tests/)
+- ❌ demo.py (moved to scripts/)
 
 ---
 
@@ -451,14 +764,20 @@ Before marking complete, verify:
 - [ ] Zero Django models.py files exist
 - [ ] Zero serializers.py files exist
 - [ ] Zero TODO comments in code
+- [ ] Core layer has no external dependencies (verified by tests)
+- [ ] Dependency injection used throughout (no direct instantiation)
+- [ ] SOLID principles followed (single responsibility evident)
 - [ ] `make start` works reliably
-- [ ] `make stop` terminates cleanly
+- [ ] `make stop` terminates cleanly AND stops containers
 - [ ] `make seed` populates questions
 - [ ] `make test` passes (all tests)
+- [ ] `make lint-architecture` passes (new command)
 - [ ] All templates work or are removed
-- [ ] Hexagonal architecture enforced (import checker)
+- [ ] resources/ archived to resources_archive/
+- [ ] Database is source of truth (not markdown files)
 - [ ] Can study AWS questions via API/UI
-- [ ] Documentation updated
+- [ ] Documentation updated (.specify/memory/constitution.md)
+- [ ] content/ and study_materials/ directories created (if Phase 8 done)
 
 ---
 
