@@ -41,6 +41,15 @@ start: docker-up ## Start the complete application (database + web server)
 	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)View logs: tail -f /tmp/django.log$(NC)"
 
+start-fresh: docker-rebuild ## Stop, rebuild containers, and start fresh (use after code changes)
+	@echo "$(BLUE)Starting AWS Exam application fresh...$(NC)"
+	@sleep 3
+	@echo "$(YELLOW)Starting Django in background...$(NC)"
+	@cd src/application && ~/.local/bin/uv run python manage.py runserver > /tmp/django.log 2>&1 &
+	@echo "$(GREEN)✓ Application started fresh$(NC)"
+	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)View logs: tail -f /tmp/django.log$(NC)"
+
 start-console: docker-up ## Start with logs in console (foreground)
 	@echo "$(BLUE)Starting AWS Exam application with console logs...$(NC)"
 	@sleep 3
@@ -54,6 +63,8 @@ stop: ## Stop the application and database
 	@sleep 1
 	@$(MAKE) docker-down
 	@echo "$(GREEN)✓ Application stopped$(NC)"
+
+restart: stop start-fresh ## Restart with container rebuild (recommended for code/config changes)
 
 parse-questions: ## Parse markdown questions into database
 	@echo "$(BLUE)Parsing questions from markdown...$(NC)"
@@ -271,6 +282,14 @@ docker-down: ## Stop all services
 	@echo "$(BLUE)Stopping services...$(NC)"
 	docker compose down
 	@echo "$(GREEN)✓ Services stopped$(NC)"
+
+docker-rebuild: ## Rebuild and restart containers (for code changes)
+	@echo "$(BLUE)Rebuilding containers...$(NC)"
+	docker compose down
+	docker compose pull postgres
+	docker compose up -d postgres
+	@echo "$(GREEN)✓ Containers rebuilt and started$(NC)"
+	@echo "$(YELLOW)PostgreSQL: localhost:5433$(NC)"
 
 docker-logs: ## View container logs
 	docker compose logs -f
