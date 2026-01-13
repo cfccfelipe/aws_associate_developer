@@ -23,7 +23,7 @@
 
 **Purpose**: Ensure directory structure exists for new management command
 
-- [ ] T001 Create Django management command directory structure at `src/application/quiz/management/commands/` if not exists
+- [X] T001 Create Django management command directory structure at `src/application/quiz/management/commands/` if not exists
 
 ---
 
@@ -52,22 +52,22 @@
 
 ### Implementation for User Story 1
 
-- [ ] T008 [P] [US1] Create management command file `src/application/quiz/management/commands/seed_questions.py` with BaseCommand boilerplate and help text
-- [ ] T009 [P] [US1] Implement regex patterns for markdown parsing in seed_questions.py (question start: `^\d+\.`, options: `^[A-D]\.`, answer: `^Correct Answer: ([A-D])$`, explanation: `^[✔✖]`)
-- [ ] T010 [US1] Implement state machine parser with 5 states (SEEKING_QUESTION, IN_QUESTION, IN_OPTIONS, IN_ANSWER, COMPLETE) in seed_questions.py
-- [ ] T011 [US1] Implement parse_question_block() function that extracts question text, 4 options, correct answer, and explanation from markdown lines
-- [ ] T012 [US1] Implement generate_question_id() function that creates format `{Domain}_{number}` (e.g., "Development_001")
-- [ ] T013 [US1] Implement parse_markdown_file() function that reads file line-by-line, uses state machine, returns List[Question] domain objects
-- [ ] T014 [US1] Implement error handling for parsing errors (missing options, invalid answer, empty text) with logging to stderr
-- [ ] T015 [US1] Implement domain inference from filename (Development question.md → "Development", Optimization question.md → "Troubleshooting and Optimization")
-- [ ] T016 [US1] Implement Command.handle() method that processes all 4 markdown files: Development question.md (2050 lines), Security question.md (1258 lines), Deployment question.md (983 lines), Optimization question.md (882 lines)
-- [ ] T017 [US1] Add transaction.atomic() wrapper around repository.save_many() call for atomic bulk insert with upsert
-- [ ] T018 [US1] Add progress logging (stdout) showing processing status per file: questions found, parsed, skipped
-- [ ] T019 [US1] Add summary statistics output: total processed, successfully saved, skipped errors, time elapsed
-- [ ] T020 [US1] Implement exit code logic: 0 (success), 1 (partial with >10% errors), 2 (database error), 3 (file error)
-- [ ] T021 [US1] Test command by running: `cd src/application && python manage.py seed_questions` and verify database populated
-- [ ] T022 [US1] Verify upsert behavior by running command twice and confirming no duplicates: `SELECT id, COUNT(*) FROM questions GROUP BY id HAVING COUNT(*) > 1;`
-- [ ] T023 [US1] Verify question distribution matches spec: Development (450-550), Security (280-330), Deployment (230-280), Troubleshooting and Optimization (180-230)
+- [X] T008 [P] [US1] Create management command file `src/application/quiz/management/commands/seed_questions.py` with BaseCommand boilerplate and help text
+- [X] T009 [P] [US1] Implement regex patterns for markdown parsing in seed_questions.py (question start: `^\d+\.`, options: `^[A-D]\.`, answer: `^Correct Answer: ([A-D])$`, explanation: `^[✔✖]`)
+- [X] T010 [US1] Implement state machine parser with 5 states (SEEKING_QUESTION, IN_QUESTION, IN_OPTIONS, IN_ANSWER, COMPLETE) in seed_questions.py
+- [X] T011 [US1] Implement parse_question_block() function that extracts question text, 4 options, correct answer, and explanation from markdown lines
+- [X] T012 [US1] Implement generate_question_id() function that creates format `{Domain}_{number}` (e.g., "Development_001")
+- [X] T013 [US1] Implement parse_markdown_file() function that reads file line-by-line, uses state machine, returns List[Question] domain objects
+- [X] T014 [US1] Implement error handling for parsing errors (missing options, invalid answer, empty text) with logging to stderr
+- [X] T015 [US1] Implement domain inference from filename (Development question.md → "Development", Optimization question.md → "Troubleshooting and Optimization")
+- [X] T016 [US1] Implement Command.handle() method that processes all 4 markdown files: Development question.md (2050 lines), Security question.md (1258 lines), Deployment question.md (983 lines), Optimization question.md (882 lines)
+- [X] T017 [US1] Add transaction.atomic() wrapper around repository.save_many() call for atomic bulk insert with upsert
+- [X] T018 [US1] Add progress logging (stdout) showing processing status per file: questions found, parsed, skipped
+- [X] T019 [US1] Add summary statistics output: total processed, successfully saved, skipped errors, time elapsed
+- [X] T020 [US1] Implement exit code logic: 0 (success), 1 (partial with >10% errors), 2 (database error), 3 (file error)
+- [X] T021 [US1] Test command by running: `cd src/application && python manage.py seed_questions` and verify database populated
+- [X] T022 [US1] Verify upsert behavior by running command twice and confirming no duplicates: `SELECT id, COUNT(*) FROM questions GROUP BY id HAVING COUNT(*) > 1;`
+- [X] T023 [US1] Verify question distribution matches spec: Development (450-550), Security (280-330), Deployment (230-280), Troubleshooting and Optimization (180-230)
 
 **Checkpoint**: At this point, database should contain 1600+ questions from markdown files, command is idempotent
 
@@ -81,18 +81,18 @@
 
 ### Implementation for User Story 2
 
-- [ ] T024 [US2] Open `src/application/quiz/admin.py` and import necessary Django admin modules (admin.ModelAdmin, admin.site.register)
-- [ ] T025 [US2] Create QuestionAdmin class extending admin.ModelAdmin in admin.py
-- [ ] T026 [P] [US2] Configure list_display in QuestionAdmin: ('id', 'domain', 'truncated_text', 'difficulty', 'created_at')
-- [ ] T027 [P] [US2] Implement truncated_text() method in QuestionAdmin that returns first 80 characters of text with "..." suffix
-- [ ] T028 [P] [US2] Configure list_filter in QuestionAdmin: ('domain', 'difficulty') for sidebar filtering
-- [ ] T029 [P] [US2] Configure search_fields in QuestionAdmin: ('text', 'explanation') for text search functionality
-- [ ] T030 [P] [US2] Configure list_per_page = 50 in QuestionAdmin for pagination
-- [ ] T031 [P] [US2] Configure ordering = ('id',) in QuestionAdmin for default sort order
-- [ ] T032 [US2] Register Question model with QuestionAdmin using admin.site.register(Question, QuestionAdmin)
-- [ ] T033 [US2] Configure fieldsets in QuestionAdmin for detail view with 4 sections: Question Info, Options, Answer Details, Metadata
-- [ ] T034 [US2] Set readonly_fields = ('id', 'created_at') in QuestionAdmin
-- [ ] T035 [US2] Test admin list view by starting Django server and accessing /admin/quiz/question/
+- [X] T024 [US2] Open `src/application/quiz/admin.py` and import necessary Django admin modules (admin.ModelAdmin, admin.site.register)
+- [X] T025 [US2] Create QuestionAdmin class extending admin.ModelAdmin in admin.py
+- [X] T026 [P] [US2] Configure list_display in QuestionAdmin: ('id', 'domain', 'truncated_text', 'difficulty', 'created_at')
+- [X] T027 [P] [US2] Implement truncated_text() method in QuestionAdmin that returns first 80 characters of text with "..." suffix
+- [X] T028 [P] [US2] Configure list_filter in QuestionAdmin: ('domain', 'difficulty') for sidebar filtering
+- [X] T029 [P] [US2] Configure search_fields in QuestionAdmin: ('text', 'explanation') for text search functionality
+- [X] T030 [P] [US2] Configure list_per_page = 50 in QuestionAdmin for pagination
+- [X] T031 [P] [US2] Configure ordering = ('id',) in QuestionAdmin for default sort order
+- [X] T032 [US2] Register Question model with QuestionAdmin using admin.site.register(Question, QuestionAdmin)
+- [X] T033 [US2] Configure fieldsets in QuestionAdmin for detail view with 4 sections: Question Info, Options, Answer Details, Metadata
+- [X] T034 [US2] Set readonly_fields = ('id', 'created_at') in QuestionAdmin
+- [X] T035 [US2] Test admin list view by starting Django server and accessing /admin/quiz/question/
 - [ ] T036 [US2] Verify domain filter shows 4 options: Development, Security, Deployment, Troubleshooting and Optimization
 - [ ] T037 [US2] Verify difficulty filter shows 3 options: easy, medium, hard
 - [ ] T038 [US2] Verify search functionality returns relevant questions when searching text
