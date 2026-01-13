@@ -92,11 +92,11 @@ class QuizServiceImpl(QuizServicePort):
                 question_text=q["text"],
                 options=q["options"],
                 correct_answer=q["correct_answer"],
-                explanation=q.get("explanation"),
+                explanation=q.get("explanation", ""),
                 domain=q["domain"],
-                topics=q["topics"],
+                topic=q["topics"][0] if q.get("topics") else None,  # Use first topic
+                tags=q.get("topics", []),  # Store all topics as tags
                 difficulty=q.get("difficulty", "medium"),
-                source_file=q.get("source_file"),
             )
             for q in question_dicts
         ]
