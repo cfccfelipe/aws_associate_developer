@@ -7,6 +7,27 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
+### User Story 0 - Validate Question Content Against Official Exam Guide (Priority: P0)
+
+**CRITICAL PRE-REQUISITE**: Before implementing seeding, review AWS Certified Developer Associate official exam guide (https://docs.aws.amazon.com/pdfs/aws-certification/latest/examguides/aws-certification-exam-guides.pdf pages 50-68) to verify markdown questions align with official exam scope, domains, and service coverage.
+
+**Why this priority**: Ensures questions test correct AWS services and topics per official exam blueprint. Without this validation, seeded questions may not prepare users for actual exam.
+
+**Task**: 
+1. Download and review exam guide pages 50-68 (Developer Associate section)
+2. Document official exam domains and percentage breakdown
+3. Map official task statements to markdown file content
+4. Identify gaps or misalignments in existing questions
+5. Document any questions that need modification or removal
+
+**Acceptance Criteria**:
+- Document created listing official exam domains with % weight
+- Comparison table created: Official Topics vs Markdown File Coverage
+- List of required AWS services per exam guide documented
+- Recommendations documented for question modifications (if needed)
+
+---
+
 ### User Story 1 - Seed Database from Markdown Files (Priority: P1)
 
 Administrator runs a command to import AWS exam questions from existing markdown files into the PostgreSQL database. The system parses 2000+ questions from 4 domain files (Development, Security, Deployment, Troubleshooting), extracts question text, 4 multiple-choice options, correct answer, and explanation, then inserts them into the database.
@@ -71,6 +92,18 @@ Administrator creates a new AWS exam question through Django admin form by enter
 
 ### Functional Requirements
 
+#### Content Validation (P0)
+
+- **FR-000**: Team MUST review AWS Certified Developer Associate exam guide pages 50-68 from official PDF (https://docs.aws.amazon.com/pdfs/aws-certification/latest/examguides/aws-certification-exam-guides.pdf)
+- **FR-000.1**: Questions in markdown files MUST align with official exam domains:
+  - Domain 1: Development with AWS Services (32%)
+  - Domain 2: Security (26%)
+  - Domain 3: Deployment (24%)
+  - Domain 4: Troubleshooting and Optimization (18%)
+- **FR-000.2**: Questions MUST cover AWS services and topics listed in official exam guide task statements
+- **FR-000.3**: Question difficulty and distribution MUST match official exam scope and depth
+- **FR-000.4**: Documentation MUST be created comparing markdown content to official exam guide before seeding begins
+
 #### Markdown Parsing & Seeding (P1)
 
 - **FR-001**: System MUST provide Django management command `seed_questions`
@@ -125,16 +158,24 @@ Administrator creates a new AWS exam question through Django admin form by enter
 
 ## Assumptions *(mandatory)*
 
-1. Markdown format is consistent across all files
-2. PostgreSQL running at localhost:5433
-3. Django configured with quiz app and Question model
-4. Python has read access to resources/ directory
-5. Admin user creation is manual step
-6. Questions are text-only, no images
-7. Re-seeding entire database is acceptable
+1. Markdown questions have been validated against official AWS Developer Associate exam guide (pages 50-68)
+2. Markdown format is consistent across all files
+3. PostgreSQL running at localhost:5433
+4. Django configured with quiz app and Question model
+5. Python has read access to resources/ directory
+6. Admin user creation is manual step
+7. Questions are text-only, no images
+8. Re-seeding entire database is acceptable
+9. Official exam guide is accessible at: https://docs.aws.amazon.com/pdfs/aws-certification/latest/examguides/aws-certification-exam-guides.pdf
 
 ## Dependencies *(optional)*
 
+### Pre-Implementation Dependencies (P0)
+- **AWS Exam Guide Review**: Must review official exam guide pages 50-68 before seeding
+- **Content Validation Document**: Comparison of markdown questions to official exam scope
+- **Official Domain Mapping**: Verified mapping of 4 domains to exam guide percentages
+
+### Implementation Dependencies
 - Feature 002-architectural-cleanup (completed)
 - PostgreSQL database running
 - Python standard library `re` for parsing
@@ -143,13 +184,17 @@ Administrator creates a new AWS exam question through Django admin form by enter
 ## Scope Boundaries *(optional)*
 
 ### In Scope
-- Parse 4 markdown files
+- Review official AWS exam guide pages 50-68 for Developer Associate
+- Validate markdown content against official exam domains and task statements
+- Parse 4 markdown files aligning with official exam structure
 - Seed database via management command
 - Django admin CRUD interface
 - Basic validation
 - Error logging
+- Documentation comparing markdown questions to official exam guide
 
 ### Out of Scope
+- Creating new questions from scratch (use existing markdown)
 - Advanced markdown parsing (tables, images)
 - Bulk import from CSV/JSON
 - Question versioning
@@ -157,6 +202,8 @@ Administrator creates a new AWS exam question through Django admin form by enter
 - Multi-language support
 - Question analytics
 - API endpoints
+- Scraping questions from AWS documentation
+- Generating questions with AI/LLM
 
 ## Technical Constraints *(optional)*
 
@@ -164,6 +211,104 @@ Administrator creates a new AWS exam question through Django admin form by enter
 - Admin list load in < 3 seconds with pagination
 - Use Django ORM, no raw SQL in admin
 - Compatible with Python 3.12.3, Django 6.0.1, PostgreSQL 16
+
+## Pre-Implementation Task: Exam Guide Validation *(critical)*
+
+**MUST BE COMPLETED BEFORE CODING BEGINS**
+
+### Task Description
+Review official AWS Certified Developer Associate exam guide to ensure markdown questions align with actual exam scope and coverage.
+
+### Official Exam Guide Reference
+- **URL**: https://docs.aws.amazon.com/pdfs/aws-certification/latest/examguides/aws-certification-exam-guides.pdf
+- **Pages**: 50-68 (Developer Associate DVA-C02 section)
+- **Content**: Official exam domains, task statements, AWS services in scope
+
+### Validation Checklist
+
+1. **Domain Alignment**:
+   - [ ] Verify markdown files match official 4 domains with correct names
+   - [ ] Check domain percentage distribution matches official guide:
+     - Domain 1: Development with AWS Services (32%)
+     - Domain 2: Security (26%)
+     - Domain 3: Deployment (24%)
+     - Domain 4: Troubleshooting and Optimization (18%)
+
+2. **Task Statement Coverage**:
+   - [ ] Map each official task statement to markdown questions
+   - [ ] Identify task statements with insufficient question coverage
+   - [ ] Document task statements not covered at all
+
+3. **AWS Services Coverage**:
+   - [ ] List all AWS services mentioned in official exam guide
+   - [ ] Verify markdown questions cover all in-scope services
+   - [ ] Check service coverage depth matches exam guide expectations
+
+4. **Question Quality**:
+   - [ ] Verify questions test knowledge at appropriate depth (memorization vs application vs analysis)
+   - [ ] Check scenario-based questions match exam format
+   - [ ] Ensure questions don't cover out-of-scope services or features
+
+### Deliverable: Content Validation Document
+
+Create document: `specs/003-implement-database-seeding/exam-guide-validation.md` with:
+
+```markdown
+# AWS Developer Associate Exam Guide Validation
+
+**Exam Guide Version**: DVA-C02
+**Pages Reviewed**: 50-68
+**Review Date**: [DATE]
+**Reviewed By**: [NAME]
+
+## Official Exam Domains
+
+| Domain | Official % | Markdown Questions | Actual % | Status |
+|--------|-----------|-------------------|----------|--------|
+| Development | 32% | ~XXX questions | XX% | ✅/❌ |
+| Security | 26% | ~XXX questions | XX% | ✅/❌ |
+| Deployment | 24% | ~XXX questions | XX% | ✅/❌ |
+| Troubleshooting | 18% | ~XXX questions | XX% | ✅/❌ |
+
+## Task Statement Coverage
+
+### Domain 1: Development with AWS Services
+
+| Task Statement | Covered? | Question Count | Notes |
+|---------------|----------|----------------|-------|
+| 1.1 Develop code... | ✅/❌ | XX | |
+| 1.2 Develop code... | ✅/❌ | XX | |
+
+[Repeat for all task statements]
+
+## AWS Services In-Scope
+
+| Service | In Exam Guide? | In Markdown? | Coverage | Notes |
+|---------|---------------|--------------|----------|-------|
+| Lambda | ✅ | ✅ | Good | |
+| DynamoDB | ✅ | ✅ | Good | |
+| [Continue for all services] | | | | |
+
+## Recommendations
+
+1. [List actions needed to align questions with exam guide]
+2. [Identify questions that should be removed or modified]
+3. [Note gaps that need new questions]
+
+## Conclusion
+
+✅ Content is aligned, proceed with seeding
+❌ Content needs modification, address recommendations first
+```
+
+### Acceptance Criteria
+- [ ] Exam guide pages 50-68 reviewed
+- [ ] Content validation document created
+- [ ] Domain percentages verified
+- [ ] All task statements mapped
+- [ ] AWS service coverage validated
+- [ ] Recommendations documented
+- [ ] Approval to proceed with implementation received
 
 ## Open Questions *(optional)*
 
