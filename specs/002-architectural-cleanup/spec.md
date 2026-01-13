@@ -1,8 +1,8 @@
 # Feature Specification: Architectural Cleanup & Simplification
 
-**Feature ID**: 002-architectural-cleanup  
-**Priority**: P0 (Critical - Technical Debt)  
-**Status**: Planned  
+**Feature ID**: 002-architectural-cleanup
+**Priority**: P0 (Critical - Technical Debt)
+**Status**: Planned
 **Dependencies**: 001-complete-learning-entities (completed)
 
 ---
@@ -22,6 +22,133 @@ The current implementation has architectural drift and unnecessary complexity th
 - ❌ **Over-engineered**: Focus on architecture > focus on learning AWS
 
 **Core Issue**: We're building a complex framework instead of a simple learning tool.
+
+---
+
+## Code Review Findings
+
+### Root-Level Issues
+1. **conftest.py** (347 lines)
+   - ❌ Pytest fixtures for database setup in project root
+   - ❌ Should be in tests/ directory, not root
+   - Contains: test DB setup, session fixtures, repository fixtures
+   - **Action**: Move to `tests/conftest.py`
+
+2. **demo.py** (446 lines)
+   - ⚠️ In project root, should be in scripts/ or docs/
+   - **Action**: Move to `scripts/demo.py`
+
+### Application Layer Problems
+
+#### Empty Django Apps
+3. **src/application/flashcards/** - Unused Django app
+   - Empty models.py (3 lines: comments only)
+   - Empty admin.py (3 lines: comments only)
+   - 2 stub views that just render templates
+   - Empty migrations folder
+   - **Action**: DELETE entire app (flashcard logic is in core/services/)
+
+4. **src/application/load_config/** - Unnecessary app
+   - Only purpose: Load .env files via Django app
+   - Empty models.py (3 lines: comments only)
+   - Empty migrations folder
+   - **Action**: DELETE app, move .env loading to settings.py directly
+
+#### Duplication
+5. **Serializers.py exists but duplicates domain entities**
+   - `QuestionSerializer.to_dict()` → same as `Question.to_dict()`
+   - `StatsSerializer.to_dict()` → same as `UserStats.to_dict()`
+   - **Action**: DELETE serializers.py, use domain entities directly
+
+6. **Empty models.py files everywhere**
+   - `quiz/models.py` - 2 lines (comment only)
+   - `flashcards/models.py` - 3 lines (comment only)
+   - `load_config/models.py` - 3 lines (comment only)
+   - **Action**: DELETE all models.py files
+
+7. **Django migrations exist but conflict with init_db.sql**
+   - `quiz/migrations/0001_create_question_attempts_table.py`
+   - Duplicates table creation already in `scripts/init_db.sql`
+   - **Action**: DELETE all migration folders
+
+8. **Duplicate service layer**
+   - `src/application/quiz/services/quiz_service.py` - application services
+   - `src/core/services/` - domain services
+   - QuizApplicationService wraps QuizServiceImpl (extra layer)
+   - **Action**: Flatten - use core/services directly in views
+
+#### Management Commands
+9. **src/application/quiz/management/commands/**
+   - `load_questions.py` - Django command
+   - `seed_from_resources.py` - Django command
+   - **Issue**: We call these via Makefile anyway, don't need Django BaseCommand
+   - **Action**: Move to `scripts/` as plain Python scripts
+
+#### TODOs (3 found)
+10. **quiz/services/quiz_service.py**
+    - Line 102: `# TODO: Persist answer to database with user_id and session_id`
+    - Line 122: `# TODO: In production, retrieve session from database`
+    - Line 190: `# TODO: Add identify_strong_areas to stats service`
+    - **Action**: Implement or document as future work
+
+### Template Confusion
+11. **Multiple template directories**
+    - `src/application/templates/` (3 files: base.html, home.html, stats.html)
+    - `src/application/quiz/templates/quiz/` (6 files)
+    - `src/application/flashcards/templates/flashcards/` (2 files)
+    - **Total**: 11 template files
+    - **Action**: Audit which are actually used, delete unused
+
+### Makefile Issues
+12. **migrate command conflicts with architecture**
+    ```makefile
+    migrate: ## Run Django database migrations
+        cd src/application && uv run python manage.py makemigrations
+        cd src/application && uv run python manage.py migrate
+    ```
+    - ❌ We don't use Django migrations (we use init_db.sql)
+    - **Action**: DELETE migrate target
+
+13. **stop command uses pkill -9**
+    - Kills processes forcefully, may leave orphans
+    - **Action**: Improve graceful shutdown
+
+### Architecture Violations
+14. **Core layer is clean** ✅
+    - No imports of application/ or infrastructure/
+    - Good separation maintained
+
+15. **Application services duplicate core services**
+    - QuizApplicationService → wraps QuizServiceImpl
+    - QuizStatisticsService → wraps StatsServiceImpl
+    - **Action**: Simplify - views should call core services directly via DI
+
+---
+
+## File Deletion Checklist
+
+These files provide NO value and should be deleted:
+
+### Complete Directories to Delete
+- [ ] `src/application/flashcards/` (entire app - 9 files)
+- [ ] `src/application/load_config/` (entire app - 6 files)
+- [ ] `src/application/quiz/migrations/` (conflicts with init_db.sql)
+- [ ] `src/application/quiz/management/` (use plain scripts instead)
+
+### Individual Files to Delete
+- [ ] `src/application/quiz/models.py` (empty)
+- [ ] `src/application/quiz/serializers.py` (duplicates domain entities)
+- [ ] `src/application/quiz/services/quiz_service.py` (duplicates core/services)
+
+### Files to Move
+- [ ] `conftest.py` → `tests/conftest.py`
+- [ ] `demo.py` → `scripts/demo.py`
+- [ ] `management/commands/*.py` → `scripts/`
+
+### Makefile Targets to Remove
+- [ ] `migrate` target (we don't use Django migrations)
+
+**Estimated cleanup**: Remove ~30+ files, ~3000+ lines of unused code
 
 ---
 
@@ -114,7 +241,7 @@ The current implementation has architectural drift and unnecessary complexity th
 6. **Unused templates** - If we're pure API
 
 ### ⚠️ Decide
-1. **Templates vs Pure API**: 
+1. **Templates vs Pure API**:
    - Option A: Keep minimal templates for simple UI (dashboard, quiz page)
    - Option B: Remove all templates, pure REST API + separate frontend later
    - **Decision**: Option A (keep 3-4 essential templates for MVP)
