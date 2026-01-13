@@ -18,7 +18,7 @@
                 style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1em;">
                 <option value="">Select a domain...</option>
                 {% for domain in domains %}
-                <option value="{{ domain }}" {% if request.GET.domain==domain %}selected{% endif %}>
+                <option value="{{ domain }}" {% if request.GET.domain == domain %}selected{% endif %}>
                     {{ domain|title }}
                 </option>
                 {% endfor %}
