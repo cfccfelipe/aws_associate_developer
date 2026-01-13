@@ -94,17 +94,22 @@ class QuizApplicationService:
         Returns:
             AnswerValidationResponse with validation result
         """
-        # Get question and validate
-        question = self.repository.get_by_id(request_dto.question_id)
-        is_correct = self.quiz_service.validate_answer(question, request_dto.answer)
+        # Get the session
+        session = self.quiz_service.get_session(request_dto.session_id)
+        if not session:
+            raise ValueError(f"Session not found: {request_dto.session_id}")
 
-        # Record answer in session (in production, persist to database)
-        # TODO: Persist answer to database with user_id and session_id
+        # Submit answer through domain service
+        result = self.quiz_service.submit_answer(
+            session=session,
+            question_id=request_dto.question_id,
+            answer_given=request_dto.answer,
+        )
 
         return AnswerValidationResponse(
-            is_correct=is_correct,
-            correct_answer=question.correct_answer,
-            explanation=question.explanation,
+            is_correct=result["is_correct"],
+            correct_answer=result["correct_answer"],
+            explanation=result.get("explanation", ""),
             user_answer=request_dto.answer,
         )
 

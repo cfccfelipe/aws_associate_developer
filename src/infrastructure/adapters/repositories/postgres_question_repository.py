@@ -35,7 +35,7 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         else:
             # Create connection with environment variables
             import os
-            
+
             self.connection = psycopg2.connect(
                 host=os.getenv("POSTGRES_HOST", "localhost"),
                 port=int(os.getenv("POSTGRES_PORT", "5433")),
