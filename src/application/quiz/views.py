@@ -11,7 +11,6 @@ MVC Architecture:
 - Templates: quiz/templates/ - presentation layer
 """
 
-from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
@@ -66,15 +65,21 @@ def quiz_question(request, question_num):
         return redirect("quiz:start")
 
     if question_num > len(session_data["questions"]):
-        return redirect("quiz:results")
+        return redirect("quiz:results", session_id=session_data["session_id"])
 
     question = session_data["questions"][question_num - 1]
+
+    # Initialize score tracking if not present
+    if "score" not in session_data:
+        session_data["score"] = 0
+        request.session["quiz_session"] = session_data
 
     context = {
         "question": question,
         "question_num": question_num,
         "total_questions": session_data["total_questions"],
         "session_id": session_data["session_id"],
+        "current_score": session_data.get("score", 0),
     }
     return render(request, "quiz/question.html", context)
 
@@ -91,21 +96,80 @@ def submit_answer(request):
     # Delegate to service
     response_dto = quiz_service.submit_answer(request_dto)
 
+    # Update score in session if correct
+    if response_dto.is_correct:
+        session_data = request.session.get("quiz_session", {})
+        session_data["score"] = session_data.get("score", 0) + 1
+        request.session["quiz_session"] = session_data
+
     # Return JSON response
     return JsonResponse(response_dto.to_dict())
 
 
-@login_required
 def quiz_results(request, session_id):
     """Display quiz results"""
-    # Delegate to service
-    response_dto = quiz_service.get_quiz_results(user_id=request.user.id, session_id=session_id)
+    # Get quiz data from session
+    session_data = request.session.get("quiz_session", {})
 
-    # Render template with DTO data
+    if not session_data or session_data.get("session_id") != session_id:
+        return redirect("quiz:index")
+
+    total_questions = session_data.get("total_questions", 0)
+    score = session_data.get("score", 0)
+    percentage = round((score / total_questions * 100) if total_questions > 0 else 0, 1)
+
+    # Build results context
     context = {
-        "results": response_dto.to_dict(),
+        "results": {
+            "score": score,
+            "total": total_questions,
+            "correct": score,
+            "incorrect": total_questions - score,
+            "percentage": percentage,
+            "domain": session_data.get("domain"),
+            "topics": session_data.get("topics", []),
+            "time_taken": None,
+            "performance_message": f"You scored {percentage}%! "
+            + ("Excellent work!" if percentage >= 80 else "Good job!" if percentage >= 60 else "Keep practicing!"),
+        },
         "session_id": session_id,
     }
+
+    # Persist quiz session to database before clearing
+    try:
+        from datetime import datetime
+
+        from core.commons.enums import QuizStatus
+        from core.domains.session import QuizSession
+        from infrastructure.dependencies import get_session_repository
+
+        user_id = request.user.id if request.user.is_authenticated else 1
+        session_repo = get_session_repository()
+
+        # Create QuizSession domain object
+        quiz_session = QuizSession(
+            session_id=session_id,
+            user_id=user_id,
+            domain=session_data.get("domain"),
+            topics=session_data.get("topics", []),
+            difficulty=session_data.get("difficulty"),
+            total_questions=total_questions,
+            correct_answers=score,
+            status=QuizStatus.COMPLETED,
+            questions_attempted=[q["id"] for q in session_data.get("questions", [])],
+            end_time=datetime.now().isoformat(),
+        )
+
+        # Save to database
+        session_repo.create_session(quiz_session)
+    except Exception as e:
+        # Log error but don't fail the request
+        print(f"Error persisting quiz session: {e}")
+
+    # Clear the session
+    if "quiz_session" in request.session:
+        del request.session["quiz_session"]
+
     return render(request, "quiz/results.html", context)
 
 

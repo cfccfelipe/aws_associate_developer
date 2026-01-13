@@ -77,13 +77,41 @@ class QuizServiceImpl(QuizServicePort):
         if difficulty is not None and difficulty not in ["easy", "medium", "hard"]:
             raise ValidationError("difficulty", difficulty, "Must be 'easy', 'medium', or 'hard'")
 
-        # Get filtered questions from repository (returns dicts)
+        # Try to get filtered questions with fallback strategy
+        # 1. Try with all specified filters
         question_dicts = self.repository.get_with_filters(
             domain=domain,
             topics=[topic] if topic else None,
             difficulty=difficulty,
             shuffle=random_order,
         )
+
+        # 2. If not enough questions and difficulty was specified, try without difficulty filter
+        if len(question_dicts) < count and difficulty is not None:
+            question_dicts = self.repository.get_with_filters(
+                domain=domain,
+                topics=[topic] if topic else None,
+                difficulty=None,  # Remove difficulty filter
+                shuffle=random_order,
+            )
+
+        # 3. If still not enough and topic was specified, try without topic filter
+        if len(question_dicts) < count and topic is not None:
+            question_dicts = self.repository.get_with_filters(
+                domain=domain,
+                topics=None,  # Remove topic filter
+                difficulty=None,  # Keep difficulty filter removed
+                shuffle=random_order,
+            )
+
+        # 4. If still not enough and domain was specified, try with no filters
+        if len(question_dicts) < count and domain is not None:
+            question_dicts = self.repository.get_with_filters(
+                domain=None,  # Remove domain filter
+                topics=None,
+                difficulty=None,
+                shuffle=random_order,
+            )
 
         # Convert dicts to Question domain objects
         questions = [
@@ -101,7 +129,7 @@ class QuizServiceImpl(QuizServicePort):
             for q in question_dicts
         ]
 
-        # Validate we have enough questions
+        # Validate we have enough questions after all fallback attempts
         if len(questions) == 0:
             raise InsufficientDataError(
                 "create_quiz_session",
@@ -169,7 +197,7 @@ class QuizServiceImpl(QuizServicePort):
             "correct": correct,
             "total": total,
             "percentage": round(percentage, 1),
-            "remaining": len(session.questions) - session.current_index,
+            "remaining": len(session.questions) - len(session.questions_attempted),
         }
 
     def get_session_results(self, session_id: str) -> dict[str, any]:

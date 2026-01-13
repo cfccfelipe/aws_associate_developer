@@ -34,19 +34,50 @@ setup: install parse-questions migrate ## Complete setup (install, parse questio
 
 start: ## Start the complete application (database + web server in containers)
 	@echo "$(BLUE)Starting AWS Exam application in containers...$(NC)"
-	@docker compose up -d postgres web
+	@docker compose up -d postgres pgadmin web
 	@echo "$(GREEN)✓ Application started$(NC)"
-	@echo "$(YELLOW)Access: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)Web App: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)pgAdmin: http://localhost:5050$(NC)"
 	@echo "$(YELLOW)Logs: docker compose logs -f web$(NC)"
 
 start-console: ## Start with logs in console (foreground)
 	@echo "$(BLUE)Starting AWS Exam application with console logs...$(NC)"
-	@docker compose up postgres web
+	@docker compose up postgres pgadmin web
 
 stop: ## Stop the application and database
 	@echo "$(BLUE)Stopping AWS Exam application...$(NC)"
 	@docker compose down
 	@echo "$(GREEN)✓ Application stopped$(NC)"
+
+start-db: ## Start only PostgreSQL database
+	@echo "$(BLUE)Starting PostgreSQL...$(NC)"
+	@docker compose up -d postgres
+	@echo "$(GREEN)✓ PostgreSQL started on port 5433$(NC)"
+
+stop-db: ## Stop only PostgreSQL database
+	@echo "$(BLUE)Stopping PostgreSQL...$(NC)"
+	@docker compose stop postgres
+	@echo "$(GREEN)✓ PostgreSQL stopped$(NC)"
+
+start-pgadmin: ## Start only pgAdmin
+	@echo "$(BLUE)Starting pgAdmin...$(NC)"
+	@docker compose up -d postgres pgadmin
+	@echo "$(GREEN)✓ pgAdmin started at http://localhost:5050$(NC)"
+
+stop-pgadmin: ## Stop only pgAdmin
+	@echo "$(BLUE)Stopping pgAdmin...$(NC)"
+	@docker compose stop pgadmin
+	@echo "$(GREEN)✓ pgAdmin stopped$(NC)"
+
+start-web: ## Start only web application (requires DB to be running)
+	@echo "$(BLUE)Starting web application...$(NC)"
+	@docker compose up -d web
+	@echo "$(GREEN)✓ Web started at http://localhost:8000$(NC)"
+
+stop-web: ## Stop only web application
+	@echo "$(BLUE)Stopping web application...$(NC)"
+	@docker compose stop web
+	@echo "$(GREEN)✓ Web stopped$(NC)"
 
 restart: ## Restart application (rebuild containers and start fresh)
 	@echo "$(BLUE)Restarting AWS Exam application...$(NC)"

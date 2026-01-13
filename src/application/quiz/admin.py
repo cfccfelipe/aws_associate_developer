@@ -228,3 +228,8 @@ class QuestionAdmin(admin.ModelAdmin):
 
 # Register the model with custom admin
 admin.site.register(QuestionModel, QuestionAdmin)
+
+# Customize admin site
+admin.site.site_header = "AWS Developer Associate Exam Prep - Admin"
+admin.site.site_title = "AWS Exam Admin"
+admin.site.index_title = "Question Management"

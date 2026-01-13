@@ -6,7 +6,7 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
     <h2>Question {{ question_num }} of {{ total_questions }}</h2>
     <div style="background: #667eea; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 600;">
-        Score: <span id="score">0</span> / <span id="total">{{ question_num|add:"-1" }}</span>
+        Score: <span id="score">{{ current_score|default:0 }}</span> / <span id="total">{{ total_questions }}</span>
     </div>
 </div>
 
@@ -39,7 +39,7 @@
             <label class="option-label" style="cursor: pointer;">
                 <input type="radio" name="answer" value="{{ key }}" required
                     style="margin-right: 10px; transform: scale(1.2);">
-                <span style="font-size: 1.05em;">
+                <span style="font-size: 1.05em; color: #212529;">
                     <strong>{{ key }}.</strong> {{ value }}
                 </span>
             </label>
@@ -52,8 +52,7 @@
             <button type="submit" id="submitBtn" class="btn" style="flex: 1;">
                 ✓ Submit Answer
             </button>
-            <button type="button" id="nextBtn" class="btn" style="flex: 1; display: none;"
-                onclick="window.location.href='{% url 'quiz:question' question_num=question_num|add:1 %}'">
+            <button type="button" id="nextBtn" class="btn" style="flex: 1; display: none;">
                 Next Question →
             </button>
         </div>
@@ -188,22 +187,25 @@
 
             // Show next button or finish
             submitBtn.style.display = 'none';
-            if ({{ question_num }
-        } < {{ total_questions }
-    }) {
-        nextBtn.style.display = 'block';
-    } else {
-        nextBtn.textContent = '🎉 View Results';
-        nextBtn.onclick = function () {
-            window.location.href = '{% url "quiz:results" session_id=session_id %}';
-        };
-        nextBtn.style.display = 'block';
-    }
+            const currentQuestionNum = parseInt('{{ question_num }}');
+            const totalQuestions = parseInt('{{ total_questions }}');
+            if (currentQuestionNum < totalQuestions) {
+                nextBtn.onclick = function () {
+                    window.location.href = '{% url "quiz:question" question_num=question_num|add:1 %}';
+                };
+                nextBtn.style.display = 'block';
+            } else {
+                nextBtn.textContent = '🎉 View Results';
+                nextBtn.onclick = function () {
+                    window.location.href = '{% url "quiz:results" session_id=session_id %}';
+                };
+                nextBtn.style.display = 'block';
+            }
 
         } catch (error) {
-        console.error('Error:', error);
-        alert('Error submitting answer. Please try again.');
-    }
+            console.error('Error:', error);
+            alert('Error submitting answer. Please try again.');
+        }
     });
 </script>
 {% endblock %}

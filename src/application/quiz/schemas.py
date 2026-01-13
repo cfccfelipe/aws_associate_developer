@@ -22,9 +22,11 @@ class StartQuizRequest:
     @classmethod
     def from_request(cls, request, user_id: int) -> "StartQuizRequest":
         """Create from Django request"""
+        # Support both 'count' and 'num_questions' field names
+        count = request.POST.get("count") or request.POST.get("num_questions") or "20"
         return cls(
             user_id=user_id,
-            count=int(request.POST.get("count", 20)),
+            count=int(count),
             domain=request.POST.get("domain") or None,
             topic=request.POST.get("topic") or None,
             difficulty=request.POST.get("difficulty") or None,
@@ -148,6 +150,7 @@ class DashboardStatsResponse:
     total_quizzes: int
     total_questions_answered: int
     average_score: float
+    best_score: float
     domain_performance: dict[str, dict[str, Any]]
     recent_sessions: list[dict[str, Any]]
     weak_areas: list[str]
@@ -159,6 +162,7 @@ class DashboardStatsResponse:
             "total_quizzes": self.total_quizzes,
             "total_questions_answered": self.total_questions_answered,
             "average_score": self.average_score,
+            "best_score": self.best_score,
             "domain_performance": self.domain_performance,
             "recent_sessions": self.recent_sessions,
             "weak_areas": self.weak_areas,

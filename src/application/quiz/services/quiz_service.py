@@ -174,11 +174,13 @@ class QuizStatisticsService:
         """Initialize with infrastructure dependencies"""
         from infrastructure.dependencies import (
             get_flashcard_service,
+            get_session_repository,
             get_stats_service,
         )
 
         self.flashcard_service = get_flashcard_service()
         self.stats_service = get_stats_service()
+        self.session_repository = get_session_repository()
 
     def get_dashboard_data(self, user_id: int) -> DashboardStatsResponse:
         """
@@ -190,23 +192,43 @@ class QuizStatisticsService:
         Returns:
             DashboardStatsResponse with dashboard statistics
         """
-        user_stats = self.stats_service.get_user_stats(user_id)
+        # Get user's quiz sessions from database
+        sessions = self.session_repository.get_all(user_id=user_id)
+
+        # Calculate statistics from sessions
+        total_quizzes = len(sessions)
+        total_questions = sum(s.total_questions for s in sessions)
+        total_correct = sum(s.correct_answers for s in sessions)
+        average_score = (total_correct / total_questions * 100) if total_questions > 0 else 0
+        best_score = max((s.score_percentage for s in sessions), default=0)
 
         # Build domain performance data
         domain_performance = {}
-        for domain, (accuracy, count) in user_stats.domain_accuracy.items():
-            domain_performance[domain] = {
-                "accuracy": round(accuracy, 2),
-                "total_questions": count,
-                "correct": int(count * accuracy / 100),
-            }
+        for session in sessions:
+            if session.domain:
+                if session.domain not in domain_performance:
+                    domain_performance[session.domain] = {
+                        "total": 0,
+                        "correct": 0,
+                        "attempts": 0,
+                    }
+                domain_performance[session.domain]["total"] += session.total_questions
+                domain_performance[session.domain]["correct"] += session.correct_answers
+                domain_performance[session.domain]["attempts"] += 1
+
+        # Calculate score percentage and quiz count for each domain
+        for domain in domain_performance:
+            perf = domain_performance[domain]
+            perf["score"] = round((perf["correct"] / perf["total"] * 100) if perf["total"] > 0 else 0, 1)
+            perf["quizzes"] = perf["attempts"]
 
         return DashboardStatsResponse(
-            total_quizzes=user_stats.sessions_completed,
-            total_questions_answered=user_stats.total_questions_attempted,
-            average_score=round(user_stats.overall_accuracy, 2),
+            total_quizzes=total_quizzes,
+            total_questions_answered=total_questions,
+            average_score=round(average_score, 1),
+            best_score=round(best_score, 1),
             domain_performance=domain_performance,
-            recent_sessions=self.stats_service.get_recent_sessions(user_id, limit=5),
-            weak_areas=self.stats_service.identify_weak_areas(user_id),
-            strong_areas=[],  # TODO: Add identify_strong_areas to stats service
+            recent_sessions=[],
+            weak_areas=[],
+            strong_areas=[],
         )

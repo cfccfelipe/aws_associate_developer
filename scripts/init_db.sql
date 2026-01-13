@@ -8,27 +8,33 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 -- Create tables for quiz sessions
 CREATE TABLE IF NOT EXISTS quiz_sessions (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    session_id VARCHAR(255) UNIQUE NOT NULL,
-    mode VARCHAR(50) NOT NULL,
+    id VARCHAR(255) PRIMARY KEY,
+    user_id INTEGER NOT NULL DEFAULT 0,
     domain VARCHAR(100),
-    topic VARCHAR(100),
+    topics TEXT[],
+    difficulty VARCHAR(20),
+    total_questions INTEGER NOT NULL,
+    current_question INTEGER DEFAULT 0,
+    correct_answers INTEGER DEFAULT 0,
+    question_ids TEXT[],
+    answers JSONB DEFAULT '[]'::jsonb,
+    status VARCHAR(20) DEFAULT 'active',
     started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     completed_at TIMESTAMP,
-    total_questions INTEGER,
-    correct_answers INTEGER,
-    score_percentage DECIMAL(5,2),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Create index on session_id for faster lookups
-CREATE INDEX IF NOT EXISTS idx_quiz_sessions_session_id ON quiz_sessions(session_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON quiz_sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_status ON quiz_sessions(user_id, status);
+CREATE INDEX IF NOT EXISTS idx_sessions_domain ON quiz_sessions(user_id, domain);
 CREATE INDEX IF NOT EXISTS idx_quiz_sessions_started_at ON quiz_sessions(started_at);
 
 -- Create table for quiz answers
 CREATE TABLE IF NOT EXISTS quiz_answers (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    session_id VARCHAR(255) REFERENCES quiz_sessions(session_id) ON DELETE CASCADE,
+    session_id VARCHAR(255) REFERENCES quiz_sessions(id) ON DELETE CASCADE,
     question_id VARCHAR(255) NOT NULL,
     user_answer VARCHAR(10),
     correct_answer VARCHAR(10),

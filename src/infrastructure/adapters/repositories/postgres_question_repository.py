@@ -572,6 +572,16 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         """
         cursor = self.connection.cursor()
         try:
+            # Convert topic string to array, or use tags if topic is None
+            topics_array = []
+            if question.topic:
+                topics_array = [question.topic]
+            elif question.tags:
+                topics_array = question.tags
+
+            # Get service or use None
+            source_file = getattr(question, "service", None)
+
             cursor.execute(
                 """
                 INSERT INTO questions (
@@ -596,9 +606,9 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
                     question.correct_answer,
                     question.explanation,
                     question.domain,
-                    question.topics,
+                    topics_array,
                     question.difficulty,
-                    question.source_file,
+                    source_file,
                 ),
             )
             self.connection.commit()

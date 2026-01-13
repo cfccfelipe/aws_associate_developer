@@ -25,6 +25,9 @@ from infrastructure.adapters.repositories.postgres_flashcard_repository import (
 from infrastructure.adapters.repositories.postgres_question_repository import (
     PostgreSQLQuestionRepository,
 )
+from infrastructure.adapters.repositories.postgres_session_repository import (
+    PostgreSQLSessionRepository,
+)
 from infrastructure.database.database_session_manager import DatabaseSessionManager
 
 # ============================================================================
@@ -79,6 +82,17 @@ def get_flashcard_repository():
     return PostgreSQLFlashcardRepository(db_manager)
 
 
+@lru_cache
+def get_session_repository():
+    """
+    Get quiz session repository.
+
+    Always uses PostgreSQL for persistence.
+    """
+    db_manager = get_database_session_manager()
+    return PostgreSQLSessionRepository(db_manager)
+
+
 # ============================================================================
 # Domain Service Layer
 # ============================================================================
@@ -123,6 +137,7 @@ def reset_dependencies():
     get_question_repository.cache_clear()
     get_question_attempt_repository.cache_clear()
     get_flashcard_repository.cache_clear()
+    get_session_repository.cache_clear()
     get_quiz_service.cache_clear()
     get_flashcard_service.cache_clear()
     get_stats_service.cache_clear()

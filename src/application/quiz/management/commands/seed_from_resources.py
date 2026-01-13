@@ -14,11 +14,11 @@ Usage:
 from pathlib import Path
 
 from django.core.management.base import BaseCommand
+
+from core.domains.question import Question
 from infrastructure.adapters.repositories.postgres_question_repository import (
     PostgreSQLQuestionRepository,
 )
-
-from core.domains.question import Question
 from infrastructure.parsers.question_parser import QuestionParser
 
 
@@ -154,10 +154,7 @@ class Command(BaseCommand):
                     question = Question(
                         id=question_data["id"],
                         question_text=question_data["text"],
-                        option_a=question_data["options"].get("A", ""),
-                        option_b=question_data["options"].get("B", ""),
-                        option_c=question_data["options"].get("C", ""),
-                        option_d=question_data["options"].get("D", ""),
+                        options=question_data["options"],  # Already a dict from parser
                         correct_answer=question_data["correct_answer"],
                         explanation=question_data["explanation"],
                         domain=question_data["domain"],

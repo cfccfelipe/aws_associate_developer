@@ -12,10 +12,15 @@
 
 <div class="grid">
     {% for domain in domains %}
-    <div class="domain-card" onclick="window.location.href='/quiz/start/?domain={{ domain }}'">
-        <h3>{{ domain|title }}</h3>
-        <p>Practice questions for {{ domain }}</p>
-    </div>
+    <form method="POST" action="{% url 'quiz:start' %}" class="domain-card-form">
+        {% csrf_token %}
+        <input type="hidden" name="domain" value="{{ domain }}">
+        <input type="hidden" name="num_questions" value="20">
+        <div class="domain-card" onclick="this.closest('form').submit()">
+            <h3>{{ domain|title }}</h3>
+            <p>20 questions • Start immediately</p>
+        </div>
+    </form>
     {% empty %}
     <div class="card">
         <p>No domains available. Please load questions into the database.</p>
@@ -43,6 +48,10 @@
         margin: 20px 0;
     }
 
+    .domain-card-form {
+        margin: 0;
+    }
+
     .domain-card {
         background: white;
         padding: 25px;
@@ -50,6 +59,7 @@
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         cursor: pointer;
         transition: all 0.3s ease;
+        color: #333;
     }
 
     .domain-card:hover {
@@ -62,11 +72,13 @@
     .domain-card h3 {
         margin: 0 0 10px 0;
         font-size: 1.4em;
+        color: inherit;
     }
 
     .domain-card p {
         margin: 5px 0;
         opacity: 0.9;
+        color: inherit;
     }
 
     .button {
