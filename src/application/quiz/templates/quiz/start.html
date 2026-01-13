@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Start Quiz - AWS Developer Associate{% endblock %}
+
+{% block content %}
+<h2>🚀 Start a New Quiz</h2>
+
+<div class="card">
+    <h3>Configure Your Quiz</h3>
+    <form method="post" action="{% url 'quiz:start' %}" id="quizForm">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label for="domain" style="display: block; margin-bottom: 8px; font-weight: 600;">
+                📚 Domain:
+            </label>
+            <select name="domain" id="domain" required
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1em;">
+                <option value="">Select a domain...</option>
+                {% for domain in domains %}
+                <option value="{{ domain }}" {% if request.GET.domain==domain %}selected{% endif %}>
+                    {{ domain|title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="topics" style="display: block; margin-bottom: 8px; font-weight: 600;">
+                🎯 Topics (Optional):
+            </label>
+            <select name="topics" id="topics" multiple size="5"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1em;">
+                <option value="">All topics</option>
+            </select>
+            <small style="color: #6c757d; display: block; margin-top: 5px;">
+                Hold Ctrl/Cmd to select multiple topics
+            </small>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="difficulty" style="display: block; margin-bottom: 8px; font-weight: 600;">
+                ⚡ Difficulty:
+            </label>
+            <select name="difficulty" id="difficulty"
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1em;">
+                <option value="">All difficulties</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="num_questions" style="display: block; margin-bottom: 8px; font-weight: 600;">
+                🔢 Number of Questions:
+            </label>
+            <input type="number" name="num_questions" id="num_questions" value="10" min="1" max="100" required
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1em;">
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-top: 30px;">
+            <button type="submit" class="btn" style="flex: 1;">
+                🎯 Start Quiz
+            </button>
+            <a href="{% url 'quiz:home' %}" class="btn btn-secondary"
+                style="flex: 1; text-align: center; text-decoration: none;">
+                ← Back
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="card" style="background: #e7f3ff; border-left-color: #0066cc;">
+    <h4>💡 Tips:</h4>
+    <ul style="margin-left: 20px; margin-top: 10px;">
+        <li>Select a specific domain to focus on one AWS service area</li>
+        <li>Choose topics to narrow down to specific concepts</li>
+        <li>Start with 10-15 questions for a quick practice session</li>
+        <li>Try different difficulty levels to challenge yourself</li>
+    </ul>
+</div>
+
+<script>
+    // Load topics when domain is selected
+    document.getElementById('domain').addEventListener('change', async function () {
+        const domain = this.value;
+        const topicsSelect = document.getElementById('topics');
+
+        if (!domain) {
+            topicsSelect.innerHTML = '<option value="">All topics</option>';
+            return;
+        }
+
+        try {
+            const response = await fetch(`/quiz/api/topics/?domain=${domain}`);
+            const data = await response.json();
+
+            topicsSelect.innerHTML = '<option value="">All topics</option>';
+            data.topics.forEach(topic => {
+                const option = document.createElement('option');
+                option.value = topic;
+                option.textContent = topic;
+                topicsSelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error('Error loading topics:', error);
+        }
+    });
+
+    // Trigger topic load if domain is pre-selected
+    if (document.getElementById('domain').value) {
+        document.getElementById('domain').dispatchEvent(new Event('change'));
+    }
+</script>
+{% endblock %}

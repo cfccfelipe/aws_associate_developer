@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Flashcards - AWS Developer Associate{% endblock %}
+
+{% block content %}
+<h2>🎴 Flashcards Study</h2>
+
+<div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <h3>📚 Spaced Repetition Learning</h3>
+    <p style="opacity: 0.9; line-height: 1.6;">
+        Master AWS concepts with flashcards powered by spaced repetition.
+        Review cards at optimal intervals to maximize retention and long-term memory.
+    </p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 30px 0;">
+    <div class="card">
+        <h3>🚀 Quick Start</h3>
+        <p>Jump right into studying with all available flashcards.</p>
+        <a href="{% url 'flashcards:study' %}" class="btn" style="margin-top: 15px; text-decoration: none;">
+            Start Studying
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>📊 Your Progress</h3>
+        <div style="margin: 15px 0;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span>Cards Mastered:</span>
+                <strong>0 / 0</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span>Review Today:</span>
+                <strong>0</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Study Streak:</span>
+                <strong>0 days</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>⚙️ Study Settings</h3>
+        <p>Customize your study session and review preferences.</p>
+        <button class="btn btn-secondary" style="margin-top: 15px;" disabled>
+            Coming Soon
+        </button>
+    </div>
+</div>
+
+<div class="card" style="background: #e7f3ff; border-left-color: #0066cc;">
+    <h3 style="color: #0066cc;">💡 How It Works</h3>
+    <ul style="margin-left: 20px; margin-top: 15px; line-height: 1.8;">
+        <li><strong>Learn:</strong> Review new flashcards and memorize key AWS concepts</li>
+        <li><strong>Rate:</strong> Mark how well you know each card (Easy, Medium, Hard)</li>
+        <li><strong>Review:</strong> Cards automatically come back at optimal intervals</li>
+        <li><strong>Master:</strong> Well-known cards appear less frequently</li>
+    </ul>
+</div>
+
+<div class="card" style="background: #fff3cd; border-left-color: #ffc107;">
+    <h3 style="color: #856404;">🏗️ Feature Status</h3>
+    <p style="color: #856404; line-height: 1.6;">
+        <strong>Note:</strong> The flashcard feature is currently under development.
+        The study interface and spaced repetition algorithm are being implemented.
+        Check back soon for updates!
+    </p>
+</div>
+
+<div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center;">
+    <a href="{% url 'quiz:home' %}" class="btn btn-secondary" style="text-decoration: none;">
+        🎯 Try Quizzes Instead
+    </a>
+    <a href="{% url 'home' %}" class="btn btn-secondary" style="text-decoration: none;">
+        🏠 Home
+    </a>
+</div>
+{% endblock %}

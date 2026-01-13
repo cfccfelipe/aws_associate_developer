@@ -1,0 +1,132 @@
+---
+tags:
+  - "#moc"
+created_date: 2025-08-31
+created_time: 16:05
+created_file: AWS Security, Identity and Governance
+last_review: 2025-09-08
+---
+%% Begin Waypoint %%
+- **[[AWS Governance and Multi-Account]]**
+	- [[Account Factory AWS]]
+	- [[AWS Config Organization Aggregator]]
+	- [[AWS Control Tower]]
+	- [[Centralized Logging AWS]]
+	- [[Compliance Frameworks AWS]]
+	- [[Cost Governance AWS]]
+	- [[Cross-Account Roles AWS]]
+	- [[Delegated Administrator AWS]]
+	- [[Detective Guardrails AWS]]
+	- [[Governance OU Design]]
+	- [[Landing Zone Blueprint]]
+	- [[Organizational Units AWS]]
+	- [[Preventive Guardrails AWS]]
+	- [[Security Services Integration AWS]]
+	- [[Service Control Policies AWS]]
+- [[AWS Governance and Multi-Account]]
+- **[[AWS Identity and Access]]**
+	- [[Access Control Principles]]
+	- **[[AWS Permanent Access Control]]**
+		- [[AWS Access Key Management]]
+		- [[AWS MFA]]
+		- [[IAM AWS]]
+		- [[IAM Groups AWS]]
+		- [[IAM Users AWS]]
+	- **[[AWS Temporary Access Control]]**
+		- [[AWS Cognito]]
+		- [[AWS IAM Identity Center]]
+		- **[[AWS Identity Federation]]**
+			- [[OIDC Federation AWS]]
+			- [[SAML Federation AWS]]
+		- [[IAM Roles AWS]]
+		- [[Manage Role Sessions AWS]]
+		- [[Session Tagging AWS]]
+		- [[STS Temporary Credentials]]
+	- [[IAM Best Practices AWS]]
+	- **[[IAM Policies AWS]]**
+		- [[ABAC in AWS IAM]]
+		- [[Global Condition Keys AWS]]
+		- [[IAM Access Analyzer AWS]]
+		- [[IAM Condition Keys AWS]]
+		- [[IAM Policy Evaluation Logic AWS]]
+- **[[AWS Security]]**
+	- **[[AWS Cloud Security Principle]]**
+		- [[Audit Readiness]]
+		- [[Audit Trail Optimization]]
+		- [[Automated Compliance Remediation]]
+		- [[Automated Governance Deployment]]
+		- [[AWS Access Governance]]
+		- [[AWS Compliance Automation]]
+		- [[AWS Identity Management]]
+		- [[Compliance Evidence Management]]
+		- [[Continuous Compliance Monitoring]]
+		- [[Continuous Policy Validation]]
+		- [[Evidence Disposal Procedures]]
+		- [[Evidence Retention Strategy]]
+		- [[Governance as Code]]
+		- [[Immutable Storage Implementation]]
+		- [[Infrastructure as Code Security Testing]]
+		- [[Infrastructure as Code Security]]
+		- [[Infrastructure Compliance Testing]]
+		- [[Policy Drift Detection]]
+		- [[Policy Enforcement Automation]]
+		- [[Policy-as-Code Frameworks]]
+		- [[Real-Time Compliance Alerts]]
+	- **[[AWS Security Data and Monitoring]]**
+		- **[[AWS Security Data Managment]]**
+			- [[AWS Security Data Management]]
+			- [[AWS Security Hub]]
+			- [[AWS Security Lake]]
+			- [[Security Hub Integration]]
+		- **[[Encryption and Key Managment]]**
+			- [[Application-Level Encryption AWS]]
+			- [[AWS Secrets Manager]]
+			- **[[Certificate Management]]**
+				- [[AWS Certificate Manager]]
+				- [[Public Key Infrastructure]]
+			- [[Encryption and Key Management]]
+			- **Encryption Fundamentals**
+				- [[Asymmetric Encryption AWS]]
+				- [[Digital Signatures AWS]]
+				- [[Envelope Encryption AWS]]
+				- [[Hash Functions AWS]]
+				- [[Symmetric Encryption AWS]]
+			- **Hardware Security Modules**
+				- [[AWS CloudHSM]]
+			- **Key Management Services**
+				- [[AWS KMS]]
+				- [[KMS Key Policies]]
+		- **[[Security Orchestration]]**
+			- [[Audit Evidence Management]]
+			- [[Automated Incident Management]]
+			- [[Cloud Data Lifecycle Management]]
+			- [[CloudTrail Log Management]]
+			- [[Compliance Reporting]]
+			- [[Continuous Security Improvement]]
+			- [[Data Classification Standards]]
+			- [[Data Governance Frameworks]]
+			- [[Evidence Retention Policies]]
+			- [[Executive Security Dashboards]]
+			- [[Log Analysis and Correlation]]
+			- [[Security Metrics and KPIs]]
+			- [[Security Posture Reporting]]
+			- [[SIEM Integration]]
+			- [[SOAR Integration]]
+		- **[[Threat Detection Services]]**
+			- [[Amazon Detective]]
+			- [[Amazon GuardDuty]]
+			- [[Amazon Inspector]]
+			- [[Amazon Macie]]
+			- [[Automated Threat Response]]
+			- [[AWS CloudTrail]]
+			- [[GuardDuty Integration]]
+			- [[Incident Response Playbooks]]
+		- **[[Threat Intelligence Automation]]**
+			- [[GuardDuty Custom Threat Lists]]
+			- [[Threat Intelligence Feeds]]
+			- [[WAF IP Set Management]]
+			- [[WAF Rule Automation]]
+	- [[AWS Shared Responsibility Model]]
+
+%% End Waypoint %%
+

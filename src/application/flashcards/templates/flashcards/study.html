@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Study Session - Flashcards{% endblock %}
+
+{% block content %}
+<h2>📖 Study Session</h2>
+
+<div class="card" style="text-align: center; padding: 60px 30px; background: #f8f9fa;">
+    <div style="font-size: 3em; margin-bottom: 20px;">🏗️</div>
+    <h3>Feature Coming Soon</h3>
+    <p style="max-width: 600px; margin: 20px auto; line-height: 1.6;">
+        The flashcard study interface is currently being developed.
+        Soon you'll be able to review cards with spaced repetition,
+        track your progress, and master AWS concepts efficiently.
+    </p>
+
+    <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <a href="{% url 'flashcards:home' %}" class="btn" style="text-decoration: none;">
+            ← Back to Flashcards
+        </a>
+        <a href="{% url 'quiz:start' %}" class="btn" style="text-decoration: none;">
+            Try a Quiz Instead
+        </a>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 30px;">
+    <h3>🎯 What's Being Built</h3>
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <strong style="color: #0066cc;">📇 Card Display</strong>
+            <p style="font-size: 0.9em; margin-top: 8px;">Interactive flashcard interface with flip animations</p>
+        </div>
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <strong style="color: #0066cc;">🧠 Spaced Repetition</strong>
+            <p style="font-size: 0.9em; margin-top: 8px;">Smart algorithm to optimize learning intervals</p>
+        </div>
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <strong style="color: #0066cc;">📊 Progress Tracking</strong>
+            <p style="font-size: 0.9em; margin-top: 8px;">Monitor your mastery and review schedule</p>
+        </div>
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <strong style="color: #0066cc;">🎨 Custom Decks</strong>
+            <p style="font-size: 0.9em; margin-top: 8px;">Create and organize flashcard collections</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

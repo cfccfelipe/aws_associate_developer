@@ -1,0 +1,111 @@
+# AWS Developer Associate Exam Study System
+
+## Multi-container setup with PostgreSQL and Django
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: aws_exam_postgres
+    environment:
+      POSTGRES_DB: aws_exam
+      POSTGRES_USER: aws_exam_user
+      POSTGRES_PASSWORD: aws_exam_pass_2026
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5433:5432" # Changed to 5433 to avoid conflict with system postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aws_exam_user -d aws_exam"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aws_exam_network
+
+  # pgAdmin - Database Management UI
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: aws_exam_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@awsexam.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aws_exam_network
+    restart: unless-stopped
+
+  # Django Web Application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aws_exam_web
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             gunicorn aws_exam_web.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120"
+    volumes:
+      - ./web:/app/web
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./resources:/app/resources
+      - static_volume:/app/static
+      - media_volume:/app/media
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+      - DATABASE_URL=postgresql://aws_exam_user:aws_exam_pass_2026@postgres:5432/aws_exam
+      - POSTGRES_HOST=postgres
+      - POSTGRES_DB=aws_exam
+      - POSTGRES_USER=aws_exam_user
+      - POSTGRES_PASSWORD=aws_exam_pass_2026
+      - PYTHONUNBUFFERED=1
+      - DJANGO_SETTINGS_MODULE=aws_exam_web.settings
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aws_exam_network
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy (Optional - for production)
+  nginx:
+    image: nginx:alpine
+    container_name: aws_exam_nginx
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - static_volume:/static:ro
+      - media_volume:/media:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - web
+    networks:
+      - aws_exam_network
+    restart: unless-stopped
+    profiles:
+      - production
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+  static_volume:
+  media_volume:
+
+networks:
+  aws_exam_network:
+    driver: bridge

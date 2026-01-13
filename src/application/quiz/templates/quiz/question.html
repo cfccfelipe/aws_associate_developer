@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Question {{ question_num }} of {{ total_questions }}{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Question {{ question_num }} of {{ total_questions }}</h2>
+    <div style="background: #667eea; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 600;">
+        Score: <span id="score">0</span> / <span id="total">{{ question_num|add:"-1" }}</span>
+    </div>
+</div>
+
+<div class="card" style="background: white; border-left: 4px solid #667eea;">
+    <div style="margin-bottom: 15px;">
+        <span style="background: #e7f3ff; padding: 4px 12px; border-radius: 15px; font-size: 0.9em; color: #0066cc;">
+            📚 {{ question.domain|title }}
+        </span>
+        {% if question.difficulty %}
+        <span
+            style="background: {% if question.difficulty == 'easy' %}#d4edda{% elif question.difficulty == 'hard' %}#f8d7da{% else %}#fff3cd{% endif %};
+                     padding: 4px 12px; border-radius: 15px; font-size: 0.9em; margin-left: 10px;
+                     color: {% if question.difficulty == 'easy' %}#155724{% elif question.difficulty == 'hard' %}#721c24{% else %}#856404{% endif %};">
+            {{ question.difficulty|title }}
+        </span>
+        {% endif %}
+    </div>
+
+    <h3 style="margin-bottom: 20px; line-height: 1.6;">
+        {{ question.text }}
+    </h3>
+
+    <form id="answerForm">
+        {% csrf_token %}
+        <input type="hidden" name="session_id" value="{{ session_id }}">
+        <input type="hidden" name="question_id" value="{{ question.id }}">
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            {% for key, value in question.options.items %}
+            <label class="option-label" style="cursor: pointer;">
+                <input type="radio" name="answer" value="{{ key }}" required
+                    style="margin-right: 10px; transform: scale(1.2);">
+                <span style="font-size: 1.05em;">
+                    <strong>{{ key }}.</strong> {{ value }}
+                </span>
+            </label>
+            {% endfor %}
+        </div>
+
+        <div id="feedback" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px;"></div>
+
+        <div style="display: flex; gap: 15px; margin-top: 30px;">
+            <button type="submit" id="submitBtn" class="btn" style="flex: 1;">
+                ✓ Submit Answer
+            </button>
+            <button type="button" id="nextBtn" class="btn" style="flex: 1; display: none;"
+                onclick="window.location.href='{% url 'quiz:question' question_num=question_num|add:1 %}'">
+                Next Question →
+            </button>
+        </div>
+    </form>
+</div>
+
+{% if question.topics %}
+<div class="card" style="background: #f8f9fa; margin-top: 20px;">
+    <strong>📌 Topics:</strong>
+    {% for topic in question.topics %}
+    <span style="background: white; padding: 3px 10px; border-radius: 12px; margin-left: 5px; font-size: 0.9em;">
+        {{ topic }}
+    </span>
+    {% endfor %}
+</div>
+{% endif %}
+
+<style>
+    .option-label {
+        display: block;
+        padding: 15px;
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        transition: all 0.2s;
+    }
+
+    .option-label:hover {
+        background: #e9ecef;
+        border-color: #667eea;
+    }
+
+    .option-label input[type="radio"]:checked+span {
+        color: #667eea;
+        font-weight: 600;
+    }
+
+    .option-label.correct {
+        background: #d4edda;
+        border-color: #28a745;
+    }
+
+    .option-label.incorrect {
+        background: #f8d7da;
+        border-color: #dc3545;
+    }
+</style>
+
+<script>
+    const form = document.getElementById('answerForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const feedback = document.getElementById('feedback');
+    let answered = false;
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        if (answered) return;
+
+        const formData = new FormData(form);
+        const selectedAnswer = formData.get('answer');
+
+        try {
+            const response = await fetch('{% url "quiz:submit" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams(formData)
+            });
+
+            const data = await response.json();
+            answered = true;
+
+            // Show feedback
+            feedback.style.display = 'block';
+
+            if (data.correct) {
+                feedback.style.background = '#d4edda';
+                feedback.style.borderLeft = '4px solid #28a745';
+                feedback.style.color = '#155724';
+                feedback.innerHTML = `
+                    <div style="font-size: 1.1em; margin-bottom: 10px;">
+                        ✓ <strong>Correct!</strong>
+                    </div>
+                    ${data.explanation ? `<div>${data.explanation}</div>` : ''}
+                `;
+
+                // Update score
+                const currentScore = parseInt(document.getElementById('score').textContent);
+                document.getElementById('score').textContent = currentScore + 1;
+
+                // Highlight correct answer
+                const labels = document.querySelectorAll('.option-label');
+                labels.forEach(label => {
+                    const radio = label.querySelector('input[type="radio"]');
+                    if (radio.value === selectedAnswer) {
+                        label.classList.add('correct');
+                    }
+                });
+            } else {
+                feedback.style.background = '#f8d7da';
+                feedback.style.borderLeft = '4px solid #dc3545';
+                feedback.style.color = '#721c24';
+                feedback.innerHTML = `
+                    <div style="font-size: 1.1em; margin-bottom: 10px;">
+                        ✗ <strong>Incorrect</strong>
+                    </div>
+                    <div>The correct answer is: <strong>${data.correct_answer}</strong></div>
+                    ${data.explanation ? `<div style="margin-top: 10px;">${data.explanation}</div>` : ''}
+                `;
+
+                // Highlight answers
+                const labels = document.querySelectorAll('.option-label');
+                labels.forEach(label => {
+                    const radio = label.querySelector('input[type="radio"]');
+                    if (radio.value === selectedAnswer) {
+                        label.classList.add('incorrect');
+                    }
+                    if (radio.value === data.correct_answer) {
+                        label.classList.add('correct');
+                    }
+                });
+            }
+
+            // Disable all radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+
+            // Show next button or finish
+            submitBtn.style.display = 'none';
+            if ({{ question_num }
+        } < {{ total_questions }
+    }) {
+        nextBtn.style.display = 'block';
+    } else {
+        nextBtn.textContent = '🎉 View Results';
+        nextBtn.onclick = function () {
+            window.location.href = '{% url "quiz:results" session_id=session_id %}';
+        };
+        nextBtn.style.display = 'block';
+    }
+
+        } catch (error) {
+        console.error('Error:', error);
+        alert('Error submitting answer. Please try again.');
+    }
+    });
+</script>
+{% endblock %}
