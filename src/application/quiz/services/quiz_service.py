@@ -98,14 +98,15 @@ class QuizApplicationService:
         # We need to reconstruct the session from the stored session_id
         # For now, we'll call submit_answer directly without the full session object
         # and just validate the answer
-        
+
         # Get question from repository
         question_dict = self.repository.get_by_id(request_dto.question_id)
         if not question_dict:
             raise ValueError(f"Question not found: {request_dto.question_id}")
-        
+
         # Convert to Question domain object
         from core.domains.question import Question
+
         question = Question(
             id=question_dict["id"],
             question_text=question_dict["text"],
@@ -117,7 +118,7 @@ class QuizApplicationService:
             tags=question_dict.get("topics", []),
             difficulty=question_dict.get("difficulty", "medium"),
         )
-        
+
         # Validate answer
         is_correct = question.correct_answer == request_dto.answer
 
