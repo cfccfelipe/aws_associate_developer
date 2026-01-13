@@ -395,9 +395,22 @@ class QuizServiceImpl(QuizServicePort):
             )
 
         # Retrieve question
-        question = self.repository.get_by_id(question_id)
-        if not question:
+        question_dict = self.repository.get_by_id(question_id)
+        if not question_dict:
             raise EntityNotFoundError("Question", question_id)
+
+        # Convert dict to Question object (repository returns dicts)
+        question = Question(
+            id=question_dict["id"],
+            question_text=question_dict["text"],
+            options=question_dict["options"],
+            correct_answer=question_dict["correct_answer"],
+            explanation=question_dict.get("explanation", ""),
+            domain=question_dict["domain"],
+            topic=question_dict["topics"][0] if question_dict.get("topics") else None,
+            tags=question_dict.get("topics", []),
+            difficulty=question_dict.get("difficulty", "medium"),
+        )
 
         # Check if correct
         is_correct = question.correct_answer == answer_given
