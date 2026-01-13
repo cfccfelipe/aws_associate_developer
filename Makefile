@@ -41,15 +41,6 @@ start: docker-up ## Start the complete application (database + web server)
 	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)View logs: tail -f /tmp/django.log$(NC)"
 
-start-fresh: docker-rebuild ## Stop, rebuild containers, and start fresh (use after code changes)
-	@echo "$(BLUE)Starting AWS Exam application fresh...$(NC)"
-	@sleep 3
-	@echo "$(YELLOW)Starting Django in background...$(NC)"
-	@cd src/application && ~/.local/bin/uv run python manage.py runserver > /tmp/django.log 2>&1 &
-	@echo "$(GREEN)✓ Application started fresh$(NC)"
-	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
-	@echo "$(YELLOW)View logs: tail -f /tmp/django.log$(NC)"
-
 start-console: docker-up ## Start with logs in console (foreground)
 	@echo "$(BLUE)Starting AWS Exam application with console logs...$(NC)"
 	@sleep 3
@@ -58,13 +49,20 @@ start-console: docker-up ## Start with logs in console (foreground)
 
 stop: ## Stop the application and database
 	@echo "$(BLUE)Stopping AWS Exam application...$(NC)"
-	@pkill -9 -f "manage.py runserver" || true
-	@pkill -9 -f "uv run python manage.py" || true
-	@sleep 1
-	@$(MAKE) docker-down
+	@-pkill -f "manage.py runserver" 2>/dev/null || true
+	@docker compose down
 	@echo "$(GREEN)✓ Application stopped$(NC)"
 
-restart: stop start-fresh ## Restart with container rebuild (recommended for code/config changes)
+restart: ## Restart application (stops, rebuilds containers, starts fresh)
+	@echo "$(BLUE)Restarting AWS Exam application...$(NC)"
+	@-pkill -f "manage.py runserver" 2>/dev/null || true
+	@docker compose down
+	@docker compose pull postgres
+	@docker compose up -d postgres
+	@sleep 3
+	@cd src/application && ~/.local/bin/uv run python manage.py runserver > /tmp/django.log 2>&1 &
+	@echo "$(GREEN)✓ Application restarted$(NC)"
+	@echo "$(YELLOW)Access: http://localhost:8000 | Logs: tail -f /tmp/django.log$(NC)"
 
 parse-questions: ## Parse markdown questions into database
 	@echo "$(BLUE)Parsing questions from markdown...$(NC)"
@@ -143,16 +141,6 @@ format: ## Format code with ruff
 format-check: ## Check code formatting without changes
 	@echo "$(BLUE)Checking code formatting...$(NC)"
 	~/.local/bin/uv run ruff format --check src/
-
-lint-types: ## Check type errors with pyright (Pylance CLI)
-	@echo "$(BLUE)Running pyright type checker...$(NC)"
-	@if command -v pyright >/dev/null 2>&1; then \
-		pyright src/; \
-	else \
-		echo "$(YELLOW)pyright not installed. Install with: npm install -g pyright$(NC)"; \
-		echo "$(YELLOW)Or check types in VS Code with Pylance extension$(NC)"; \
-	fi
-	@echo "$(GREEN)✓ Type checking complete$(NC)"
 
 lint-types: ## Check type errors with pyright (Pylance CLI)
 	@echo "$(BLUE)Running pyright type checker...$(NC)"
@@ -282,14 +270,6 @@ docker-down: ## Stop all services
 	@echo "$(BLUE)Stopping services...$(NC)"
 	docker compose down
 	@echo "$(GREEN)✓ Services stopped$(NC)"
-
-docker-rebuild: ## Rebuild and restart containers (for code changes)
-	@echo "$(BLUE)Rebuilding containers...$(NC)"
-	docker compose down
-	docker compose pull postgres
-	docker compose up -d postgres
-	@echo "$(GREEN)✓ Containers rebuilt and started$(NC)"
-	@echo "$(YELLOW)PostgreSQL: localhost:5433$(NC)"
 
 docker-logs: ## View container logs
 	docker compose logs -f
