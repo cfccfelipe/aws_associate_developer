@@ -16,7 +16,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
-      - "5432:5432"
+      - "5433:5432" # Changed to 5433 to avoid conflict with system postgres
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U aws_exam_user -d aws_exam"]
       interval: 10s
@@ -24,6 +24,26 @@ services:
       retries: 5
     networks:
       - aws_exam_network
+
+  # pgAdmin - Database Management UI
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: aws_exam_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@awsexam.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aws_exam_network
+    restart: unless-stopped
 
   # Django Web Application
   web:
@@ -80,6 +100,8 @@ services:
 
 volumes:
   postgres_data:
+    driver: local
+  pgadmin_data:
     driver: local
   static_volume:
   media_volume:

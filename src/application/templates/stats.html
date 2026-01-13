@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Statistics - AWS Developer Associate{% endblock %}
+
+{% block content %}
+<h2>📊 Your Performance Statistics</h2>
+
+<div class="card" style="text-align: center; padding: 40px;">
+    <h3>🏗️ Feature Coming Soon</h3>
+    <p style="color: #6c757d; margin: 20px 0;">
+        The statistics dashboard is currently being developed. Soon you'll be able to:
+    </p>
+    <ul style="text-align: left; max-width: 600px; margin: 20px auto; color: #6c757d;">
+        <li>View your overall performance metrics</li>
+        <li>Track accuracy by domain and topic</li>
+        <li>Identify weak areas that need practice</li>
+        <li>Monitor your exam readiness score</li>
+        <li>See detailed session history</li>
+        <li>Get personalized study recommendations</li>
+    </ul>
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'quiz:start' %}" class="button" style="margin-right: 10px;">
+            📝 Start Quiz
+        </a>
+        <a href="{% url 'home' %}" class="button" style="background: #6c757d;">
+            🏠 Back to Home
+        </a>
+    </div>
+</div>
+
+<style>
+    .button {
+        display: inline-block;
+        padding: 12px 24px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .button:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+</style>
+{% endblock %}

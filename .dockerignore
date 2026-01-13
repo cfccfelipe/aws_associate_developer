@@ -3,6 +3,40 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Development files
+.git/
+.gitignore
+.ruff_cache/
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Documentation and metadata
+*.md
+docs/
+LICENSE
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project specific
+CLEANUP_SUMMARY.md
+.github/
 .Python
 
 # Virtual environment

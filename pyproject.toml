@@ -6,8 +6,10 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "django>=6.0.1",
+    "django-cors-headers>=4.9.0",
     "djangorestframework>=3.16.1",
     "psycopg2-binary>=2.9.9",
+    "python-dotenv>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +26,9 @@ packages = ["src"]
 
 [dependency-groups]
 dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "pytest-django>=4.11.1",
     "ruff>=0.8.0",
 ]
 
@@ -56,3 +61,24 @@ known-first-party = ["src", "web"]
 "__init__.py" = ["F401"]  # Allow unused imports in __init__.py
 "*/migrations/*" = ["E501", "N806"]  # Ignore line length and naming in migrations
 "src/adapters/database_session_manager.py" = ["N812"]  # Allow PgConnection type alias
+
+[tool.pytest.ini_options]
+pythonpath = ["src/application", "src"]
+DJANGO_SETTINGS_MODULE = "aws_exam_web.settings"
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+testpaths = ["tests"]
+addopts = [
+    "--verbose",
+    "--strict-markers",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+]
+markers = [
+    "unit: Unit tests (fast, no external dependencies)",
+    "integration: Integration tests (use real database)",
+    "api: API/view tests (test HTTP endpoints)",
+    "slow: Slow tests",
+]

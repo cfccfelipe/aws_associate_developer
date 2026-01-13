@@ -45,3 +45,9 @@ Thumbs.db
 
 # Logs
 *.log
+htmlcov
+config_files/.env
+.ruff_cache
+.pytest_cache/
+.coverage
+.pytest_cache/

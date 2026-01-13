@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Quiz Home - AWS Developer Associate{% endblock %}
+
+{% block content %}
+<h2>🎯 AWS Developer Associate Practice Quizzes</h2>
+
+<div class="card">
+    <h3>Start Your Practice Session</h3>
+    <p>Choose from available domains or create a custom quiz tailored to your study needs.</p>
+</div>
+
+<div class="grid">
+    {% for domain in domains %}
+    <div class="domain-card" onclick="window.location.href='/quiz/start/?domain={{ domain }}'">
+        <h3>{{ domain|title }}</h3>
+        <p>Practice questions for {{ domain }}</p>
+    </div>
+    {% empty %}
+    <div class="card">
+        <p>No domains available. Please load questions into the database.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card" style="margin-top: 30px;">
+    <h3>Quick Actions</h3>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <a href="/quiz/start/" class="button" style="text-decoration: none;">
+            📝 Custom Quiz
+        </a>
+        <a href="/admin/" class="button" style="text-decoration: none; background: #6c757d;">
+            ⚙️ Admin Panel
+        </a>
+    </div>
+</div>
+
+<style>
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .domain-card {
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .domain-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .domain-card h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.4em;
+    }
+
+    .domain-card p {
+        margin: 5px 0;
+        opacity: 0.9;
+    }
+
+    .button {
+        display: inline-block;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: opacity 0.3s;
+    }
+
+    .button:hover {
+        opacity: 0.9;
+    }
+</style>
+{% endblock %}

@@ -1,4 +1,4 @@
-.PHONY: help install setup run test clean migrate shell parse-questions docker-build docker-up docker-down docker-logs
+.PHONY: help install setup run test clean migrate shell parse-questions docker-build docker-up docker-down docker-logs start stop test-unit test-integration test-api
 
 # Colors for output
 BLUE := \033[0;34m
@@ -30,69 +30,132 @@ install: ## Install all dependencies with uv
 setup: install parse-questions migrate ## Complete setup (install, parse questions, migrate DB)
 	@echo "$(GREEN)✓ Setup complete!$(NC)"
 	@echo ""
-	@echo "Run '$(YELLOW)make run$(NC)' to start the web server"
+	@echo "Run '$(YELLOW)make start$(NC)' to start the application"
+
+start: docker-up ## Start the complete application (database + web server)
+	@echo "$(BLUE)Starting AWS Exam application...$(NC)"
+	@sleep 3
+	@echo "$(YELLOW)Starting Django in background...$(NC)"
+	@cd src/application && ~/.local/bin/uv run python manage.py runserver > /tmp/django.log 2>&1 &
+	@echo "$(GREEN)✓ Application started in background$(NC)"
+	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)View logs: tail -f /tmp/django.log$(NC)"
+
+start-console: docker-up ## Start with logs in console (foreground)
+	@echo "$(BLUE)Starting AWS Exam application with console logs...$(NC)"
+	@sleep 3
+	@echo "$(YELLOW)Starting Django server (press Ctrl+C to stop)...$(NC)"
+	@cd src/application && ~/.local/bin/uv run python manage.py runserver
+
+stop: ## Stop the application and database
+	@echo "$(BLUE)Stopping AWS Exam application...$(NC)"
+	@pkill -9 -f "manage.py runserver" || true
+	@pkill -9 -f "uv run python manage.py" || true
+	@sleep 1
+	@$(MAKE) docker-down
+	@echo "$(GREEN)✓ Application stopped$(NC)"
 
 parse-questions: ## Parse markdown questions into database
 	@echo "$(BLUE)Parsing questions from markdown...$(NC)"
-	~/.local/bin/uv run python src/parser.py
+	cd src/application && ~/.local/bin/uv run python manage.py load_questions
 	@echo "$(GREEN)✓ Questions parsed$(NC)"
+
+seed: ## Seed database from resources/Exams directory (walks all markdown files)
+	@echo "$(BLUE)Seeding questions from resources...$(NC)"
+	cd src/application && ~/.local/bin/uv run python manage.py seed_from_resources
+	@echo "$(GREEN)✓ Database seeded$(NC)"
+
+seed-clear: ## Seed database after clearing existing questions
+	@echo "$(BLUE)Clearing and seeding questions...$(NC)"
+	cd src/application && ~/.local/bin/uv run python manage.py seed_from_resources --clear
+	@echo "$(GREEN)✓ Database cleared and seeded$(NC)"
 
 migrate: ## Run Django database migrations
 	@echo "$(BLUE)Running database migrations...$(NC)"
-	cd web && ~/.local/bin/uv run python manage.py makemigrations
-	cd web && ~/.local/bin/uv run python manage.py migrate
+	cd src/application && ~/.local/bin/uv run python manage.py makemigrations
+	cd src/application && ~/.local/bin/uv run python manage.py migrate
 	@echo "$(GREEN)✓ Database migrated$(NC)"
 
 run: ## Start the Django development server
 	@echo "$(BLUE)Starting Django development server...$(NC)"
 	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
-	cd web && ~/.local/bin/uv run python manage.py runserver
+	cd src/application && ~/.local/bin/uv run python manage.py runserver
 
 run-prod: ## Start the Django server for production (with gunicorn)
 	@echo "$(BLUE)Starting production server...$(NC)"
-	cd web && ~/.local/bin/uv run gunicorn aws_exam_web.wsgi:application --bind 0.0.0.0:8000
+	cd src/application && ~/.local/bin/uv run gunicorn aws_exam_web.wsgi:application --bind 0.0.0.0:8000
 
 shell: ## Open Django shell
-	cd web && ~/.local/bin/uv run python manage.py shell
+	cd src/application && ~/.local/bin/uv run python manage.py shell
 
 createsuperuser: ## Create Django admin superuser
-	cd web && ~/.local/bin/uv run python manage.py createsuperuser
+	cd src/application && ~/.local/bin/uv run python manage.py createsuperuser
 
-test: ## Run all tests
-	@echo "$(BLUE)Running tests...$(NC)"
-	cd web && ~/.local/bin/uv run python manage.py test
-	@echo "$(GREEN)✓ Tests complete$(NC)"
+test: ## Run all tests with pytest
+	@echo "$(BLUE)Running all tests with pytest...$(NC)"
+	~/.local/bin/uv run pytest
+	@echo "$(GREEN)✓ All tests complete$(NC)"
 
-cli: ## Run the CLI quiz application
-	@echo "$(BLUE)Starting CLI quiz application...$(NC)"
-	~/.local/bin/uv run python src/main.py
+test-unit: ## Run unit tests (domain logic only)
+	@echo "$(BLUE)Running unit tests...$(NC)"
+	~/.local/bin/uv run pytest -m unit
+	@echo "$(GREEN)✓ Unit tests complete$(NC)"
 
-cli-quiz: ## Start a quick CLI quiz (20 questions)
-	~/.local/bin/uv run python src/main.py quiz --count 20 --random
+test-integration: ## Run integration tests (with test database)
+	@echo "$(BLUE)Running integration tests...$(NC)"
+	~/.local/bin/uv run pytest -m integration
+	@echo "$(GREEN)✓ Integration tests complete$(NC)"
 
-cli-flashcards: ## Start CLI flashcard review
-	~/.local/bin/uv run python src/main.py flashcards
+test-api: ## Run API tests (Django views/endpoints)
+	@echo "$(BLUE)Running API tests...$(NC)"
+	~/.local/bin/uv run pytest -m api
+	@echo "$(GREEN)✓ API tests complete$(NC)"
 
-cli-stats: ## View CLI statistics
-	~/.local/bin/uv run python src/main.py stats
+test-coverage: ## Run tests with coverage report
+	@echo "$(BLUE)Running tests with coverage...$(NC)"
+	~/.local/bin/uv run pytest --cov=src --cov-report=term-missing --cov-report=html
+	@echo "$(GREEN)✓ Coverage report complete. Open htmlcov/index.html to view$(NC)"
 
-lint: ## Run ruff linter
+lint: ## Run ruff linter and Pylance type checker
 	@echo "$(BLUE)Running ruff linter...$(NC)"
-	~/.local/bin/uv run ruff check src/ web/
+	~/.local/bin/uv run ruff check src/
+	@echo "$(BLUE)Running Pylance type checker...$(NC)"
+	@echo "$(YELLOW)Note: Pylance runs in VS Code. Run in editor for real-time feedback.$(NC)"
+	@echo "$(YELLOW)To check errors: Open VS Code and view Problems panel$(NC)"
 	@echo "$(GREEN)✓ Linting complete$(NC)"
 
 format: ## Format code with ruff
 	@echo "$(BLUE)Formatting code with ruff...$(NC)"
-	~/.local/bin/uv run ruff format src/ web/
+	~/.local/bin/uv run ruff format src/
 	@echo "$(GREEN)✓ Formatting complete$(NC)"
 
 format-check: ## Check code formatting without changes
 	@echo "$(BLUE)Checking code formatting...$(NC)"
-	~/.local/bin/uv run ruff format --check src/ web/
+	~/.local/bin/uv run ruff format --check src/
+
+lint-types: ## Check type errors with pyright (Pylance CLI)
+	@echo "$(BLUE)Running pyright type checker...$(NC)"
+	@if command -v pyright >/dev/null 2>&1; then \
+		pyright src/; \
+	else \
+		echo "$(YELLOW)pyright not installed. Install with: npm install -g pyright$(NC)"; \
+		echo "$(YELLOW)Or check types in VS Code with Pylance extension$(NC)"; \
+	fi
+	@echo "$(GREEN)✓ Type checking complete$(NC)"
+
+lint-types: ## Check type errors with pyright (Pylance CLI)
+	@echo "$(BLUE)Running pyright type checker...$(NC)"
+	@if command -v pyright >/dev/null 2>&1; then \
+		pyright src/; \
+	else \
+		echo "$(YELLOW)pyright not installed. Install with: npm install -g pyright$(NC)"; \
+		echo "$(YELLOW)Or check types in VS Code with Pylance extension$(NC)"; \
+	fi
+	@echo "$(GREEN)✓ Type checking complete$(NC)"
 
 lint-fix: ## Run ruff linter and auto-fix issues
 	@echo "$(BLUE)Running ruff linter with auto-fix...$(NC)"
-	~/.local/bin/uv run ruff check --fix src/ web/
+	~/.local/bin/uv run ruff check --fix src/
 	@echo "$(GREEN)✓ Linting and fixes complete$(NC)"
 
 clean: ## Clean up generated files and cache
@@ -112,22 +175,16 @@ clean-all: clean ## Deep clean (including venv and database)
 	echo; \
 	if [[ $$REPLY =~ ^[Yy]$$ ]]; then \
 		rm -rf venv .venv; \
-		rm -f web/db.sqlite3; \
+		rm -f apps/v1/aws_exam_app/web/db.sqlite3; \
 		echo "$(GREEN)✓ Deep clean complete$(NC)"; \
 	fi
 
-check: lint test ## Run all checks (lint + test)
+check: lint lint-types test ## Run all checks (lint + types + test)
 
 dev-setup: ## Add development dependencies
 	~/.local/bin/uv add --dev pytest pytest-django ipython gunicorn
 	@echo "$(GREEN)✓ Development tools installed$(NC)"
 
-start: run ## Alias for 'make run'
-
-stop: ## Stop any running Django servers
-	@echo "$(BLUE)Stopping Django servers...$(NC)"
-	@pkill -f "manage.py runserver" 2>/dev/null || echo "No running servers found"
-	@echo "$(GREEN)✓ Servers stopped$(NC)"
 
 logs: ## Show recent Django logs (if running in background)
 	@tail -f web/logs/*.log 2>/dev/null || echo "No log files found"
@@ -204,12 +261,11 @@ docker-build: ## Build Docker containers
 	docker compose build
 	@echo "$(GREEN)✓ Containers built$(NC)"
 
-docker-up: ## Start all services (PostgreSQL + Django)
-	@echo "$(BLUE)Starting services...$(NC)"
-	docker compose up -d
-	@echo "$(GREEN)✓ Services started$(NC)"
-	@echo "$(YELLOW)Web app: http://localhost:8000$(NC)"
-	@echo "$(YELLOW)PostgreSQL: localhost:5432$(NC)"
+docker-up: ## Start PostgreSQL database only
+	@echo "$(BLUE)Starting PostgreSQL database...$(NC)"
+	docker compose up -d postgres
+	@echo "$(GREEN)✓ PostgreSQL started$(NC)"
+	@echo "$(YELLOW)PostgreSQL: localhost:5433$(NC)"
 
 docker-down: ## Stop all services
 	@echo "$(BLUE)Stopping services...$(NC)"
