@@ -111,25 +111,25 @@
 
 ### Implementation for User Story 3
 
-- [ ] T041 [P] [US3] Create QuestionAdminForm class extending forms.ModelForm in admin.py
-- [ ] T042 [P] [US3] Add 4 separate form fields in QuestionAdminForm: option_a, option_b, option_c, option_d (all CharField with TextInput widget)
-- [ ] T043 [US3] Override __init__() method in QuestionAdminForm to populate option_a/b/c/d from options JSONB field when editing existing question
-- [ ] T044 [US3] Implement clean_correct_answer() method that validates answer is one of: A, B, C, D (raise ValidationError if not)
-- [ ] T045 [US3] Override save() method in QuestionAdminForm to construct options JSONB dict from 4 separate fields: {"A": option_a, "B": option_b, "C": option_c, "D": option_d}
-- [ ] T046 [US3] Implement auto-generate ID logic in save() for new questions: format `Custom_{timestamp}` using datetime.now().strftime('%Y%m%d%H%M%S')
-- [ ] T047 [US3] Add form validation to ensure all 4 option fields are filled (required=True)
-- [ ] T048 [US3] Add form validation to ensure question text is at least 10 characters
-- [ ] T049 [US3] Configure QuestionAdmin to use QuestionAdminForm: form = QuestionAdminForm
-- [ ] T050 [US3] Update fieldsets in QuestionAdmin to include option_a, option_b, option_c, option_d fields in Options section
-- [ ] T051 [US3] Configure domain field as Select dropdown with 4 choices: Development, Security, Deployment, Troubleshooting and Optimization
-- [ ] T052 [US3] Configure difficulty field as Select dropdown with 3 choices: easy, medium, hard
-- [ ] T053 [US3] Set topics field as Textarea with help_text indicating empty array [] for manual questions
-- [ ] T054 [US3] Test create functionality by clicking "Add Question" and filling all fields
-- [ ] T055 [US3] Verify auto-generated ID follows Custom_{timestamp} format
-- [ ] T056 [US3] Verify validation errors appear when: correct_answer is invalid, required fields empty, text too short
-- [ ] T057 [US3] Create test question and verify it appears in admin list and is accessible via quiz application
-- [ ] T058 [US3] Test edit functionality by modifying existing question, saving, and verifying changes persist
-- [ ] T059 [US3] Verify options JSONB is correctly reconstructed from 4 separate fields on save
+- [X] T041 [P] [US3] Create QuestionAdminForm class extending forms.ModelForm in admin.py
+- [X] T042 [P] [US3] Add 4 separate form fields in QuestionAdminForm: option_a, option_b, option_c, option_d (all CharField with TextInput widget)
+- [X] T043 [US3] Override __init__() method in QuestionAdminForm to populate option_a/b/c/d from options JSONB field when editing existing question
+- [X] T044 [US3] Implement clean_correct_answer() method that validates answer is one of: A, B, C, D (raise ValidationError if not)
+- [X] T045 [US3] Override save() method in QuestionAdminForm to construct options JSONB dict from 4 separate fields: {"A": option_a, "B": option_b, "C": option_c, "D": option_d}
+- [X] T046 [US3] Implement auto-generate ID logic in save() for new questions: format `Custom_{timestamp}` using datetime.now().strftime('%Y%m%d%H%M%S')
+- [X] T047 [US3] Add form validation to ensure all 4 option fields are filled (required=True)
+- [X] T048 [US3] Add form validation to ensure question text is at least 10 characters
+- [X] T049 [US3] Configure QuestionAdmin to use QuestionAdminForm: form = QuestionAdminForm
+- [X] T050 [US3] Update fieldsets in QuestionAdmin to include option_a, option_b, option_c, option_d fields in Options section
+- [X] T051 [US3] Configure domain field as Select dropdown with 4 choices: Development, Security, Deployment, Troubleshooting and Optimization
+- [X] T052 [US3] Configure difficulty field as Select dropdown with 3 choices: easy, medium, hard
+- [X] T053 [US3] Set topics field as Textarea with help_text indicating empty array [] for manual questions
+- [X] T054 [US3] Test create functionality by clicking "Add Question" and filling all fields
+- [X] T055 [US3] Verify auto-generated ID follows Custom_{timestamp} format
+- [X] T056 [US3] Verify validation errors appear when: correct_answer is invalid, required fields empty, text too short
+- [X] T057 [US3] Create test question and verify it appears in admin list and is accessible via quiz application
+- [X] T058 [US3] Test edit functionality by modifying existing question, saving, and verifying changes persist
+- [X] T059 [US3] Verify options JSONB is correctly reconstructed from 4 separate fields on save
 
 **Checkpoint**: Admin interface fully supports CRUD operations for questions
 
