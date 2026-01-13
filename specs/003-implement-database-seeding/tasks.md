@@ -164,11 +164,11 @@
 ### Critical Path
 
 ```
-T001 (Setup) 
-  → T002-T007 (US0 Exam Validation - BLOCKER) 
-    → T008-T023 (US1 Seeding - MVP) 
-      → T024-T040 (US2 Browse Admin) 
-        → T041-T059 (US3 Create Admin) 
+T001 (Setup)
+  → T002-T007 (US0 Exam Validation - BLOCKER)
+    → T008-T023 (US1 Seeding - MVP)
+      → T024-T040 (US2 Browse Admin)
+        → T041-T059 (US3 Create Admin)
           → T060-T067 (Polish)
 ```
 
