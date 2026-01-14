@@ -27,7 +27,7 @@ test:
     - pip install uv
     - uv sync
     - export UV=uv
-    - cd src/application && uv run python manage.py migrate --noinput
+    - cd src/application && uv run python manage.py migrate --noinput && cd ../..
   script:
     - make test
     - uv run pytest --cov=src --cov-report=xml --cov-report=html
