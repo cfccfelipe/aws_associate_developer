@@ -23,7 +23,7 @@ test:
   services:
     - postgres:16-alpine
   before_script:
-    - apt-get update && apt-get install -y postgresql-client
+    - apt-get update && apt-get install -y postgresql-client make
     - pip install uv
     - uv sync
   script:
@@ -50,6 +50,7 @@ lint:
   stage: lint
   image: python:3.12-slim
   before_script:
+    - apt-get update && apt-get install -y make
     - pip install uv
     - uv sync
   script:
@@ -65,6 +66,7 @@ format-check:
   stage: lint
   image: python:3.12-slim
   before_script:
+    - apt-get update && apt-get install -y make
     - pip install uv
     - uv sync
   script:
