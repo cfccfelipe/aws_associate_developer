@@ -27,6 +27,8 @@ test:
     - pip install uv
     - uv sync
     - export UV=uv
+    - export PGPASSWORD=$POSTGRES_PASSWORD
+    - psql -h postgres -U $POSTGRES_USER -d $POSTGRES_DB -f scripts/init_db.sql
     - cd src/application && uv run python manage.py migrate --noinput && cd ../..
   script:
     - make test
