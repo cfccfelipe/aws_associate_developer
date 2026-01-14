@@ -13,23 +13,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Smart scheduling based on performance (Struggling → Learning → Progressing → Mastered)
   - Progress tracking with visual status indicators
   - Browse flashcards by domain with statistics
-  
+
 - **Practice Quiz System** with 349 questions
   - 4 exam domains: Development (229), Security (52), Deployment (32), Optimization (36)
   - Real-time answer validation with detailed explanations
   - Session management and progress tracking
-  
+
 - **Hexagonal Architecture Implementation**
   - Clean separation of domain, application, and infrastructure layers
   - Repository pattern for data persistence
   - Domain-driven design with clear boundaries
-  
+
 - **Database & Infrastructure**
   - PostgreSQL 16 with automatic seeding
   - Docker Compose setup for local development
   - pgAdmin for database management
   - Makefile with common tasks (start, stop, clean, migrate, lint)
-  
+
 - **Development Tools**
   - Python 3.12 with uv package manager
   - Django 6.0 web framework
