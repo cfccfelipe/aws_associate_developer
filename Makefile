@@ -88,29 +88,27 @@ restart: ## Restart application (rebuild containers and start fresh)
 	@echo "$(YELLOW)Access: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)Logs: docker compose logs -f web$(NC)"
 
-seed-questions: ## Load 337 questions from SQL fixture
-	@echo "$(BLUE)Loading questions from fixture...$(NC)"
-	docker cp src/application/quiz/fixtures/questions.sql aws_exam_postgres:/tmp/
-	docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -f /tmp/questions.sql -q
-	@docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM questions;" | xargs -I {} echo "$(GREEN)✓ {} questions in database$(NC)"
+seed-questions: ## Load 398 questions from final backup
+	@echo "$(BLUE)Loading questions from backup...$(NC)"
+	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam < backups/final/questions_final.sql
+	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM questions;" | xargs -I {} echo "$(GREEN)✓ {} questions in database$(NC)"
 
-seed-flashcards: ## Load 447 flashcards from SQL fixture
-	@echo "$(BLUE)Loading flashcards from fixture...$(NC)"
-	docker cp src/application/flashcards/fixtures/flashcards.sql aws_exam_postgres:/tmp/
-	docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -f /tmp/flashcards.sql -q
-	@docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM flashcards;" | xargs -I {} echo "$(GREEN)✓ {} flashcards in database$(NC)"
+seed-flashcards: ## Load 447 flashcards from final backup
+	@echo "$(BLUE)Loading flashcards from backup...$(NC)"
+	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam < backups/final/flashcards_final.sql
+	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM flashcards;" | xargs -I {} echo "$(GREEN)✓ {} flashcards in database$(NC)"
 
-seed-db: seed-questions seed-flashcards ## Load all data (questions + flashcards)
+seed-db: seed-questions seed-flashcards ## Load all data (398 questions + 447 flashcards)
 	@echo "$(GREEN)✓ Database fully seeded$(NC)"
 
 reset-db: ## Reset database (clear all tables and reseed)
-	@echo "$(YELLOW)⚠️  Warning: This will delete all data and reseed from fixtures$(NC)"
+	@echo "$(YELLOW)⚠️  Warning: This will delete all data and reseed from backups$(NC)"
 	@printf "Are you sure? [y/N] "; \
 	read answer; \
 	if [ "$$answer" = "y" ] || [ "$$answer" = "Y" ]; then \
 		echo "$(BLUE)Clearing database...$(NC)"; \
-		docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -c "DELETE FROM questions;"; \
-		docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -c "DELETE FROM flashcards;"; \
+		docker compose exec -T postgres psql -U aws_exam_user -d aws_exam -c "TRUNCATE questions CASCADE;"; \
+		docker compose exec -T postgres psql -U aws_exam_user -d aws_exam -c "TRUNCATE flashcards CASCADE;"; \
 		$(MAKE) seed-db; \
 		echo "$(GREEN)✓ Database reset complete$(NC)"; \
 	else \
