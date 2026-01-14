@@ -198,8 +198,14 @@ class ProgressDashboardResponse:
     questions_due: int = 0
     total_questions: int = 0
     questions_reviewed: int = 0
+    cards_studied_percent: float = 0
+    avg_cards_per_day: float = 0
+    questions_answered_percent: float = 0
+    avg_questions_per_day: float = 0
     questions_due_today: int = 0
     question_progress: dict[str, int] = field(default_factory=dict)
+    quiz_accuracy_today: float = 0
+    correct_quiz_answers_today: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to dictionary for JSON serialization"""
@@ -223,4 +229,10 @@ class ProgressDashboardResponse:
             "questions_reviewed": self.questions_reviewed,
             "questions_due_today": self.questions_due_today,
             "question_progress": self.question_progress,
+            "cards_studied_percent": self.cards_studied_percent,
+            "avg_cards_per_day": self.avg_cards_per_day,
+            "questions_answered_percent": self.questions_answered_percent,
+            "avg_questions_per_day": self.avg_questions_per_day,
+            "quiz_accuracy_today": self.quiz_accuracy_today,
+            "correct_quiz_answers_today": self.correct_quiz_answers_today,
         }

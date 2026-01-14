@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict RkUdC0AGs7urliMULKhAoefzlxpLOjLhgRVCeMqJyBuvlYpEe09entT7FfIIj8s
+\restrict yuFocPzVzyUbuzT6oFkYG0yVKP2rUfaSCGQtvNMw5lV8caLJRVYU70yDLHxThkL
 
 -- Dumped from database version 16.11
 -- Dumped by pg_dump version 16.11
@@ -210,9 +210,12 @@ Cross-account pipelines enforce isolation while enabling federated deployments. 
 • "S3/KMS policies - Artifact encryption."
 • "Environment isolation - Segregate workloads."
 • "Tagging strategies - Controlled releases."', 'Deployment', '{}', 2.18, 1, 1, '2026-01-14 01:48:59.205254', '2026-01-15 01:48:59.205254', '2026-01-13 22:44:52.04215', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('b6ebfcad-1067-4f69-b117-6d8a37e7e50d', 'fc_resources_observability_ssm_aws_systems_manager_automation_md', 'fc_resources_observability_ssm_aws_systems_manager_automation_md', '**Aws Systems Manager Automation**
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('eeab4d73-187d-488c-88c9-fd661db331c1', 'fc_aws_exam_resources_containers_container_security_isolation_md', 'fc_aws_exam_resources_containers_container_security_isolation_md', '**Container Security Isolation**
 
-- step-name:: Select or create SSM document - step-description:: Use AWS-managed runbooks or develop custom automation documents. - step-importance:: Provides the blueprint for automation. - step-result:: Document ready for execution. - step-pitfalls:: Syntax errors or unsupported actions. - step-traceability:: Document version control. - step-example:: Using `AWS-StopEC2Instance` managed document.', '- step-name:: Select or create SSM document - step-description:: Use AWS-managed runbooks or develop custom automation documents. - step-importance:: Provides the blueprint for automation. - step-result:: Document ready for execution. - step-pitfalls:: Syntax errors or unsupported actions. - step-traceability:: Document version control. - step-example:: Using `AWS-StopEC2Instance` managed document.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:21.006202', 0);
+summary:: Container security isolation is the invisible armor that protects workloads from each other and the outside world. It defines how processes, networks, and filesystems are segmented to prevent unauthorized access and resource contention. Like a submarine with sealed compartments, each container must be isolated to survive breaches without sinking the whole system. Are your containers truly isolated, or just loosely packed?', 'summary:: Container security isolation is the invisible armor that protects workloads from each other and the outside world. It defines how processes, networks, and filesystems are segmented to prevent unauthorized access and resource contention. Like a submarine with sealed compartments, each container must be isolated to survive breaches without sinking the whole system. Are your containers truly isolated, or just loosely packed?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:21.868934', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('1f143a27-c452-4a11-9962-c7d5dfa09040', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', '**Amazon Eventbridge Archives And Replays**
+
+- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', '- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', 'Troubleshooting and Optimization', '{}', 2.18, 1, 1, '2026-01-14 05:59:51.002634', '2026-01-15 05:59:51.002634', '2026-01-14 00:06:20.797895', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('93fc0fd9-cd60-462c-9a19-89a09643cd3d', 'fc_aws_exam_resources_serverless_dynamodb_design_rules_md', 'fc_aws_exam_resources_serverless_dynamodb_design_rules_md', '**DynamoDB design rules**
 
 "DynamoDB design rules ensure scalable, efficient NoSQL data models. Think of it like city planning: partition keys are roads, indexes are intersections, and queries are traffic. Reflect: are your DynamoDB tables designed for smooth traffic flow, or do they suffer from bottlenecks and hot spots?"', '**Key Insight:**
@@ -223,29 +226,7 @@ INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, to
   - Streams enable event-driven architectures.
 
 **Use Case:**
-A gaming platform must handle millions of concurrent players with real-time leaderboards and session data. How can DynamoDB design rules ensure performance and scalability?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:22.120163', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('6771336b-51cf-4b7a-beaf-f2a94b234e7d', 'fc_developer_associate_1_development_apps_api_gateway_integrations_md', 'fc_developer_associate_1_development_apps_api_gateway_integrations_md', '**API gateway integrations**
-
-API Gateway integrations define how APIs connect to backends—whether directly, through Lambda, or via mock responses. Like a translator between two languages, it ensures requests and responses are understood correctly. Reflect: do your APIs use the right integration type for their workload?', '**Best Practices:**
-• Use AWS_PROXY for Lambda flexibility.
-• Apply stage variables for environment routing.
-• Enforce validation with mapping templates.
-
-**Key Insights:**
-• Integration types define backend communication.
-• Stage variables simplify environment management.
-
-**Common Pitfalls:**
-• Avoid hardcoding environment configs; use stage variables.
-• Do not skip validation; invalid inputs cause failures.
-• Avoid ignoring throttling; APIs risk overload.
-
-**AWS Services/Tools:**
-• "AWS_PROXY integration;; - Passes full event object to Lambda."
-• "HTTP_PROXY integration;; - Direct backend forwarding."
-• "Mock integration;; - Simulates responses for testing."
-• "Stage variables - Route to environment-specific resources."
-• "Mapping templates - Transform requests/responses."', 'Development', '{}', 2.50, 1, 1, '2026-01-13 23:42:34.326995', '2026-01-14 00:06:59.738064', '2026-01-13 22:44:51.632024', 0);
+A gaming platform must handle millions of concurrent players with real-time leaderboards and session data. How can DynamoDB design rules ensure performance and scalability?', 'Development', '{}', 2.36, 1, 1, '2026-01-14 15:08:20.567979', '2026-01-15 15:08:20.567979', '2026-01-14 00:06:22.120163', 1);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('64b13360-2515-4b82-82b6-7d296374e182', 'fc_developer_associate_1_development_apps_retries_backoff_with_jitter_md', 'fc_developer_associate_1_development_apps_retries_backoff_with_jitter_md', '**Retries backoff with jitter**
 
 Exponential backoff with jitter: spreads retries randomly to avoid synchronized storms. Like cars leaving a parking lot at staggered times, it prevents traffic jams. Reflect: do your retry strategies reduce contention or amplify failures?', '**Best Practices:**
@@ -266,13 +247,7 @@ Exponential backoff with jitter: spreads retries randomly to avoid synchronized 
 • "AWS SDK retry logic ;;- Built-in exponential backoff with jitter."
 • "Step Functions retry policies - Control retries and errors."
 • "DLQs;; - Capture failed messages."
-• "CloudWatch metrics - Monitor retry patterns."', 'Development', '{}', 2.36, 1, 1, '2026-01-13 23:55:29.155593', '2026-01-14 00:06:59.738064', '2026-01-13 22:44:51.728025', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('eeab4d73-187d-488c-88c9-fd661db331c1', 'fc_aws_exam_resources_containers_container_security_isolation_md', 'fc_aws_exam_resources_containers_container_security_isolation_md', '**Container Security Isolation**
-
-summary:: Container security isolation is the invisible armor that protects workloads from each other and the outside world. It defines how processes, networks, and filesystems are segmented to prevent unauthorized access and resource contention. Like a submarine with sealed compartments, each container must be isolated to survive breaches without sinking the whole system. Are your containers truly isolated, or just loosely packed?', 'summary:: Container security isolation is the invisible armor that protects workloads from each other and the outside world. It defines how processes, networks, and filesystems are segmented to prevent unauthorized access and resource contention. Like a submarine with sealed compartments, each container must be isolated to survive breaches without sinking the whole system. Are your containers truly isolated, or just loosely packed?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:21.868934', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('1f143a27-c452-4a11-9962-c7d5dfa09040', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', '**Amazon Eventbridge Archives And Replays**
-
-- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', '- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', 'Troubleshooting and Optimization', '{}', 2.18, 1, 1, '2026-01-14 05:59:51.002634', '2026-01-15 05:59:51.002634', '2026-01-14 00:06:20.797895', 0);
+• "CloudWatch metrics - Monitor retry patterns."', 'Development', '{}', 2.22, 6, 2, '2026-01-14 15:08:54.394223', '2026-01-20 15:08:54.394223', '2026-01-13 22:44:51.728025', 2);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('620deb2f-4775-4459-b36b-ada6d0d1710b', 'fc_developer_associate_1_development_data_stores_caching_strategies_dev_md', 'fc_developer_associate_1_development_data_stores_caching_strategies_dev_md', '**Caching strategies**
 
 Caching strategies accelerate performance by reducing repeated data fetches. Like keeping a water bottle at your desk instead of walking to the kitchen each time, caching saves time and resources. Reflect: do your current workloads avoid stale data while maximizing speed?', '**Best Practices:**
@@ -3796,715 +3771,15 @@ The development team can now deploy both stateful and stateless applications on 
 • "PersistentVolumeClaim (PVC) - A request for storage by a user. It is similar to a pod. Pods consume node resources, and PVCs consume PV resources."
 • ''StorageClass - Provides a way for administrators to describe the "classes" of storage they offer. Different classes might map to different quality-of-service levels, backup policies, or arbitrary policies determined by the cluster administrators.''
 • "AWS EBS & EFS CSI Drivers - The specific controllers that allow EKS to manage the lifecyc', 'Development', '{}', 2.36, 1, 1, '2026-01-14 03:52:09.15168', '2026-01-15 03:52:09.15168', '2026-01-14 00:06:21.960096', 1);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('ad37f04c-7a6a-4c59-ada0-59752e1470de', 'fc_resources_networking_application_networking_aws_app_mesh_md', 'fc_resources_networking_application_networking_aws_app_mesh_md', '**Aws App Mesh**
-
-AWS App Mesh helps microservices talk to each other reliably and securely. It gives you tools to control traffic, see what’s happening between services, and enforce security—without changing your application code.', '**Best Practices:**
-• Use mTLS for all service-to-service communication.
-• Define clear routing rules for canary and blue/green deployments.
-• Integrate with CloudWatch, X-Ray, and Prometheus for observability.
-
-**Key Insight:**
-- App Mesh decouples service communication logic from application code.
-  - It enables fine-grained traffic shaping and zero-trust networking.
-
-**Use Case:**
-- Implementing canary or blue/green deployments for microservices.
-  - Enforcing mTLS encryption between services.
-  - Gaining visibility into service-to-service latency and errors.
-
-**Results:**
-- Reliable, secure, and observable service-to-service communication.
-  - Easier troubleshooting and controlled deployments.
-
-**AWS Services:**
-- "Virtual Service – Logical abstraction of a service."
-• "Virtual Node – Represents a specific task group or service instance."
-• "Virtual Router – Routes traffic between virtual services."
-• "Routes – Define traffic matching and forwarding rules."
-• "Envoy Proxy – Sidecar proxy that handles communication."
-• "Observability – Metrics, logs, and traces for service interactions."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.846167', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('04a2ef26-780c-4f8c-9ce6-77b0d45f204e', 'fc_resources_networking_application_networking_aws_cloud_map_md', 'fc_resources_networking_application_networking_aws_cloud_map_md', '**Aws Cloud Map**
-
-AWS Cloud Map keeps track of where your application’s resources are and how to reach them. It lets services find each other automatically, even if their locations change.', '**Best Practices:**
-• Use meaningful namespace and service names for clarity.
-• Leverage attributes for advanced routing logic.
-• Integrate health checks to remove unhealthy instances automatically.
-
-**Key Insight:**
-- Cloud Map reduces operational overhead by automating service discovery.
-  - It supports both DNS-based and API-based lookups.
-
-**Use Case:**
-- Service discovery for microservices in ECS or EKS.
-  - Dynamic endpoint resolution for multi-region deployments.
-  - Tracking metadata for resources to enable intelligent routing.
-
-**Results:**
-- Applications adapt automatically to infrastructure changes.
-  - Reduced downtime from manual endpoint updates.
-
-**AWS Services:**
-- "Namespace – Logical grouping of service names."
-• "Service – Logical representation of a resource or endpoint."
-• "Service Instance – Specific resource registered under a service."
-• "Attributes – Metadata describing service instances."
-• "Health Checks – Monitor instance availability."
-• "Integration – Works with ECS, EKS, EC2, and on-premises resources."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.858211', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('918aa213-93c8-4da3-a112-64d14bfd0e75', 'fc_resources_networking_application_networking_amazon_api_gateway_md', 'fc_resources_networking_application_networking_amazon_api_gateway_md', '**Amazon Api Gateway**
-
-API Gateway acts as the front door for your applications to access data, business logic, or functionality from your backend services. It handles traffic management, authorization, and monitoring, letting you focus on your APIs instead of infrastructure.', '**Best Practices:**
-• Use throttling and caching to improve performance and protect backends.
-• Implement least-privilege access with IAM and authorizers.
-• Use stages for dev, test, and prod with separate configurations.
-
-**Key Insight:**
-- API Gateway abstracts API management, scaling, and security.
-  - It supports multiple protocols and integration patterns.
-
-**Use Case:**
-- Exposing microservices securely to external clients.
-  - Providing a unified API layer for multiple backend systems.
-  - Enabling real-time chat or IoT communication with WebSockets.
-
-**Results:**
-- Secure, scalable API endpoints with minimal operational overhead.
-  - Improved developer productivity and API governance.
-
-**AWS Services:**
-- "REST API – Traditional request/response API model."
-• "HTTP API – Lower-latency, cost-effective API option for HTTP workloads."
-• "WebSocket API – Real-time, bidirectional communication."
-• "Integration Types – AWS Lambda, HTTP endpoints, AWS services."
-• "Stages and Deployments – Versioning and environment separation."
-• "Security – IAM, Cognito, Lambda authorizers, API keys."
-• "Monitoring – CloudWatch metrics, execution logs, X-Ray tracing."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.868998', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('77592a0d-5023-4dfb-b944-6f51cf9358aa', 'fc_resources_networking_application_networking_elastic_load_balancer_selection_md', 'fc_resources_networking_application_networking_elastic_load_balancer_selection_md', '**Elastic Load Balancer Selection**
-
-ELB selection is about matching the right load balancer type to your application’s traffic patterns, protocols, and performance goals.', '**Best Practices:**
-• Match ELB type to workload protocol and routing needs.
-• Enable cross-zone load balancing for even traffic distribution.
-• Monitor ELB metrics in CloudWatch.
-• Use HTTPS listeners with TLS termination for security.
-
-**Key Insight:**
-- Each ELB type is optimized for specific traffic patterns and protocols.
-  - Target group health checks are critical for availability.
-
-**Use Case:**
-- Using ALB for microservices with path-based routing.
-  - Using NLB for high-throughput TCP workloads.
-  - Using GLB to insert security appliances into traffic flow.
-
-**Results:**
-- Improved application availability and scalability.
-  - Optimized routing and performance for each workload type.
-
-**AWS Services:**
-- "Application Load Balancer (ALB) – Layer 7, HTTP/HTTPS, advanced routing, WebSockets, HTTP/2."
-• "Network Load Balancer (NLB) – Layer 4, TCP/UDP, ultra-low latency, static IPs."
-• "Gateway Load Balancer (GLB) – Layer 3, deploys and scales virtual appliances inline."
-• "Classic Load Balancer (CLB) – Legacy, supports Layer 4 and Layer 7, limited features."
-• "Target Groups – Logical grouping of endpoints for routing."
-• "Listeners – Define protocol and port for incoming traffic."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.87915', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2397fcb7-fa44-4a17-ba0a-9cc521a90a78', 'fc_resources_networking_network_foundations_cidr_planning_md', 'fc_resources_networking_network_foundations_cidr_planning_md', '**Cidr Planning**
-
-CIDR planning is the process of choosing non-overlapping IP ranges that allow for future growth, efficient routing, and integration with other networks.', '**Best Practices:**
-• Reserve larger blocks for future expansion.
-• Use IPAM for centralized tracking.
-• Document CIDR allocations in a shared repository.
-• Avoid using public IP ranges internally.
-
-**Key Insight:**
-- Overlapping CIDRs block VPC peering and complicate routing.
-  - IPAM simplifies multi-account, multi-region IP management.
-
-**Use Case:**
-- Designing a multi-VPC architecture with Transit Gateway.
-  - Integrating AWS VPCs with on-premises networks via Direct Connect or VPN.
-
-**Results:**
-- Conflict-free, scalable network addressing plan.
-  - Simplified routing and integration.
-
-**AWS Services:**
-- "VPC CIDR Block – Primary IP range for a VPC."
-• "Secondary CIDR Block – Additional IP ranges for expansion."
-• "Subnet CIDR – Subdivisions of the VPC CIDR for workload segmentation."
-• "IP Address Management (IPAM) – AWS service for centralized IP planning."
-• "Overlapping CIDR Detection – Prevents peering and TGW conflicts."
-• "Route Table Design – Aligns with CIDR segmentation."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.023821', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('634daba6-e65a-4a7e-ad21-c16ec69e693b', 'fc_resources_networking_application_networking_elastic_load_balancer_types_md', 'fc_resources_networking_application_networking_elastic_load_balancer_types_md', '**Elastic Load Balancer Types**
-
-"AWS ELB spreads traffic across resources to improve availability and scalability. There are different types for different needs: ALB for HTTP/HTTPS, NLB for TCP/UDP, GLB for Layer 3, and CLB as a legacy option."', '**Best Practices:**
-• Use the right ELB type for the protocol and performance needs.
-• Enable cross-zone load balancing for even traffic distribution.
-• Monitor ELB metrics in CloudWatch.
-
-**Key Insight:**
-- Each ELB type is optimized for specific OSI layers and use cases.
-  - Target group health checks are critical for availability.
-
-**Use Case:**
-- Using ALB to route API requests based on URL paths.
-  - Using NLB for ultra-low latency TCP traffic.
-  - Using GLB to insert security appliances into traffic flow.
-
-**Results:**
-- Improved application availability and scalability.
-  - Optimized routing and performance for specific workloads.
-
-**AWS Services:**
-- "Application Load Balancer (ALB) – Operates at Layer 7 (HTTP/HTTPS), supports advanced routing, WebSockets, and HTTP/2."
-• "Network Load Balancer (NLB) – Operates at Layer 4 (TCP/UDP), optimized for high performance and static IPs."
-• "Gateway Load Balancer (GLB) – Operates at Layer 3, designed for deploying, scaling, and managing virtual appliances."
-• "Classic Load Balancer (CLB) – Legacy option supporting Layer 4 and Layer 7, limited features."
-• "Target Groups – Logical groupings of targets for routing."
-• "Listeners – Define protocol and port for incoming connections."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.889822', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('a7bfac29-e78e-4fbb-ba95-5070f6f7852d', 'fc_resources_observability_eventbridge_amazon_eventbridge_schema_code_bindings_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_schema_code_bindings_md', '**Amazon Eventbridge Schema Code Bindings**
 
 context:: EventBridge Schema Code Bindings allow developers to generate strongly-typed classes or types from event schemas stored in the Schema Registry, enabling safer, faster, and more consistent event handling in applications.', 'context:: EventBridge Schema Code Bindings allow developers to generate strongly-typed classes or types from event schemas stored in the Schema Registry, enabling safer, faster, and more consistent event handling in applications.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.8822', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('4189496a-674b-4f35-97e3-8b9c83c68861', 'fc_resources_networking_application_networking_service_discovery_with_cloud_map_md', 'fc_resources_networking_application_networking_service_discovery_with_cloud_map_md', '**Service Discovery With Cloud Map**
-
-Service Discovery with Cloud Map lets your applications find each other automatically, even when IPs or endpoints change, by using DNS or API lookups.', '**Best Practices:**
-• Use meaningful namespace and service names.
-• Leverage attributes for advanced routing logic.
-• Integrate health checks to remove unhealthy instances automatically.
-• Combine with App Mesh for service-to-service security and observability.
-
-**Key Insight:**
-- Cloud Map reduces operational overhead by automating endpoint updates.
-  - It supports both DNS-based and API-based lookups for flexibility.
-
-**Use Case:**
-- Dynamic service discovery for ECS or EKS workloads.
-  - Multi-region endpoint resolution for global applications.
-  - Metadata-driven routing for microservices.
-
-**Results:**
-- Applications adapt automatically to infrastructure changes.
-  - Reduced downtime from manual endpoint updates.
-
-**AWS Services:**
-- "Namespace – Logical grouping of service names."
-• "Service – Logical representation of a resource or endpoint."
-• "Service Instance – Specific resource registered under a service."
-• "Attributes – Metadata describing service instances."
-• "Health Checks – Monitor instance availability."
-• "Integration – Works with ECS, EKS, EC2, and on-premises resources."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.900048', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('3f581c94-99c2-4bd8-8394-b7361e8b1c12', 'fc_resources_networking_edge_networking_services_aws_global_accelerator_md', 'fc_resources_networking_edge_networking_services_aws_global_accelerator_md', '**Aws Global Accelerator**
-
-AWS Global Accelerator speeds up global application access by using AWS’s private network. It gives you fixed IPs, checks endpoint health, and routes users to the best-performing region.', '**Best Practices:**
-• Deploy endpoints in multiple regions for resilience.
-• Use health checks with low thresholds for quick failover.
-• Adjust traffic dials gradually to shift load.
-
-**Key Insight:**
-- Global Accelerator is protocol-agnostic and works for both HTTP and non-HTTP workloads.
-  - It improves availability by automatically routing around unhealthy endpoints.
-
-**Use Case:**
-- Improving latency for a multi-region web application.
-  - Providing static IPs for clients while distributing traffic globally.
-  - Failing over between regions during outages.
-
-**Results:**
-- Lower latency and higher availability for global users.
-  - Simplified client configuration with static IPs.
-
-**AWS Services:**
-- "Static IP Addresses – Two fixed IPs for global entry points."
-• "Accelerator – The resource that directs traffic to endpoint groups."
-• "Endpoint Groups – Regional targets for traffic distribution."
-• "Traffic Dials – Control percentage of traffic sent to each region."
-• "Health Checks – Monitor endpoint availability and performance."
-• "AWS Global Network – Private backbone for optimized routing."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.91072', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('4d68c3e1-2b9a-46fb-b42d-c04af757168c', 'fc_resources_networking_edge_networking_services_amazon_route_53_md', 'fc_resources_networking_edge_networking_services_amazon_route_53_md', '**Amazon Route 53**
-
-Route 53 translates human-friendly domain names into IP addresses and routes traffic based on rules you define. It can register domains, route traffic to AWS or external resources, and check endpoint health.', '**Best Practices:**
-• Use health checks with failover routing for high availability.
-• Leverage alias records to avoid hardcoding IPs.
-• Combine latency-based routing with CloudFront for global performance.
-
-**Key Insight:**
-- Route 53 integrates tightly with AWS services like CloudFront, ELB, and S3.
-  - It supports advanced routing strategies for performance and resilience.
-
-**Use Case:**
-- Directing users to the nearest AWS region for low latency.
-  - Failing over to a backup site during outages.
-  - Distributing traffic between multiple environments.
-
-**Results:**
-- Reliable, performant DNS resolution with intelligent routing.
-  - Reduced downtime through automated failover.
-
-**AWS Services:**
-- "Hosted Zone – Container for DNS records for a domain."
-• "Record Set – DNS entry mapping a name to an IP or resource."
-• "Routing Policies – Latency-based, weighted, failover, geolocation, geoproximity, and multivalue answer."
-• "Health Checks – Monitor endpoint health for routing decisions."
-• "Domain Registration – Purchase and manage domain names."
-• "Alias Records – AWS-specific DNS entries pointing to AWS resources."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.920612', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('9f1b1c71-b513-4079-af5e-ba45d7bd8c4a', 'fc_resources_networking_edge_networking_services_cloudfront_md', 'fc_resources_networking_edge_networking_services_cloudfront_md', '**Cloudfront**
-
-CloudFront speeds up content delivery by storing copies closer to users. It works for websites, videos, APIs, and more, while adding security features like DDoS protection.', '**Best Practices:**
-• Use origin failover for high availability.
-• Configure cache policies to balance freshness and performance.
-• Enable HTTPS with ACM certificates.
-
-**Key Insight:**
-- CloudFront reduces latency and offloads origin servers.
-  - It supports both static and dynamic content with fine-grained caching control.
-
-**Use Case:**
-- Delivering a global website with low latency.
-  - Streaming video content to worldwide audiences.
-  - Accelerating API responses for mobile applications.
-
-**Results:**
-- Faster content delivery and improved user experience.
-  - Reduced load on origin infrastructure.
-
-**AWS Services:**
-- "Edge Locations – Global network points for caching and delivery."
-• "Origin – Source of content (e.g., S3 bucket, HTTP server, ALB)."
-• "Distribution – Configuration that defines how CloudFront delivers content."
-• "Cache Behavior – Rules for caching and request handling."
-• "Invalidation – Process to remove cached objects before expiration."
-• "Security Integrations – AWS WAF, Shield, and ACM for HTTPS."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.93037', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('47fe91a8-70ad-43c2-bc5d-2aea6d58ab55', 'fc_resources_networking_hybrid_connectivity_services_aws_cloud_wan_md', 'fc_resources_networking_hybrid_connectivity_services_aws_cloud_wan_md', '**Aws Cloud Wan**
-
-AWS Cloud WAN links your cloud and on-premises networks into one global system. It uses software-defined networking to manage routing, apply security rules, and monitor performance from a single place.', '**Best Practices:**
-• Use network segments to isolate workloads (e.g., dev, prod, compliance).
-• Define routing policies based on business and security requirements.
-• Monitor attachments and segment health via CloudWatch.
-
-**Key Insight:**
-- Cloud WAN simplifies global network operations with centralized control.
-  - It supports segmentation, policy enforcement, and visibility across regions.
-
-**Use Case:**
-- Connecting multiple VPCs across regions with unified routing and security.
-  - Integrating on-premises data centers into a global AWS network fabric.
-
-**Results:**
-- Unified global network with simplified routing and policy control.
-  - Improved operational efficiency and security posture.
-
-**AWS Services:**
-- "Core Network – Logical container for global routing and policy control."
-• "Network Segments – Isolated routing domains for separation of environments."
-• "Attachments – Connections to VPCs, TGWs, or VPNs."
-• "Routing Policies – Define allowed traffic flows between segments."
-• "Cloud WAN Dashboard – Centralized management interface."
-• "CloudWatch Metrics – Monitor performance and routing health."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.9401', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('725ec425-eef0-435e-8624-918dd9190221', 'fc_resources_networking_hybrid_connectivity_services_aws_direct_connect_md', 'fc_resources_networking_hybrid_connectivity_services_aws_direct_connect_md', '**Aws Direct Connect**
-
-AWS Direct Connect is a private line between your data center and AWS. It avoids the internet, giving you faster, safer, and more reliable access to cloud resources. It’s great for big data, sensitive info, and hybrid systems.', '**Best Practices:**
-• Use redundant connections or LAG for high availability.
-• Monitor BGP sessions and CloudWatch metrics.
-• Tag interfaces and connections for cost tracking.
-
-**Key Insight:**
-- Direct Connect improves performance and security for hybrid architectures.
-  - It supports both public and private routing via virtual interfaces.
-
-**Use Case:**
-- Connecting a financial institution’s data center to AWS for secure transaction processing.
-  - Supporting hybrid analytics workloads with high-volume data transfer.
-
-**Results:**
-- Reliable, low-latency connectivity to AWS.
-  - Enhanced security posture and reduced internet exposure.
-
-**AWS Services:**
-- "Direct Connect Location – AWS facility where the connection terminates."
-• "Customer Router – On-premises device initiating the connection."
-• "Virtual Interface (VIF) – Logical interface for public or private routing."
-• "Link Aggregation Group (LAG) – Combines multiple connections for higher bandwidth."
-• "Border Gateway Protocol (BGP) – Routing protocol used for path selection."
-• "CloudWatch Metrics – Monitor connection health and throughput."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.949746', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('c5bcd691-e1f5-4c19-a320-cc842c3a1fae', 'fc_resources_networking_hybrid_connectivity_services_aws_site_to_site_vpn_md', 'fc_resources_networking_hybrid_connectivity_services_aws_site_to_site_vpn_md', '**Aws Site To Site Vpn**
-
-AWS Site-to-Site VPN is a secure tunnel that connects your office or data center to AWS. It uses encryption to protect your data and works over the internet. It’s a fast way to set up hybrid cloud access.', '**Best Practices:**
-• Use dual tunnels for high availability.
-• Monitor tunnel status and latency with CloudWatch.
-• Rotate pre-shared keys periodically.
-
-**Key Insight:**
-- VPN is cost-effective and fast to deploy for hybrid access.
-  - AWS supports both static and dynamic routing for flexibility.
-
-**Use Case:**
-- Connecting a branch office to AWS for secure access to cloud-hosted applications.
-  - Enabling encrypted communication between legacy systems and AWS services.
-
-**Results:**
-- Secure, encrypted communication between AWS and on-premises.
-  - Flexible hybrid access without dedicated infrastructure.
-
-**AWS Services:**
-- "Virtual Private Gateway (VGW) – AWS endpoint for VPN termination."
-• "Customer Gateway (CGW) – On-premises device initiating the VPN."
-• "IPsec Tunnel – Encrypted communication channel."
-• "Routing Options – Static or dynamic (BGP) routing."
-• "CloudWatch Metrics – Monitor tunnel health and performance."
-• "High Availability – Dual tunnels for redundancy."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.960069', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('51dcc65b-31e5-4f54-82e4-691a7d8cd9b2', 'fc_resources_networking_hybrid_connectivity_services_cloud_wan_architecture_md', 'fc_resources_networking_hybrid_connectivity_services_cloud_wan_architecture_md', '**Cloud Wan Architecture**
-
-Cloud WAN lets you design and operate a global SD-WAN with AWS as the backbone, combining multiple connectivity types into a single, centrally managed network.', '**Best Practices:**
-• Plan segments and routing policies before deployment.
-• Use tags and naming conventions for attachments.
-• Integrate with Direct Connect for predictable performance.
-• Monitor traffic patterns to optimize routing.
-
-**Key Insight:**
-- Cloud WAN abstracts complex routing into a single policy-driven model.
-  - Segmentation allows secure multi-tenant or multi-environment designs.
-
-**Use Case:**
-- Connecting multiple regional VPCs and on-premises sites into a unified network.
-  - Enforcing consistent routing and security policies globally.
-  - Simplifying hybrid connectivity for multinational enterprises.
-
-**Results:**
-- Simplified global network operations.
-  - Consistent security and routing across all locations.
-
-**AWS Services:**
-- "Core Network – Logical representation of the global network."
-• "Core Network Policy – Defines routing, segmentation, and security rules."
-• "Attachments – Connections from VPCs, VPNs, or Direct Connect to the core network."
-• "Segments – Isolated routing domains for separating environments or tenants."
-• "Transit Gateway Integration – Connects existing TGWs into the Cloud WAN fabric."
-• "Monitoring and Logging – CloudWatch and VPC Flow Logs for visibility."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.969287', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('c1a6da4f-b847-4011-917f-24dc2a961d95', 'fc_resources_networking_network_foundations_cidr_and_subnetting_md', 'fc_resources_networking_network_foundations_cidr_and_subnetting_md', '**Cidr And Subnetting**
-
-CIDR is a way to define IP ranges using a slash and number. It replaces old IP classes and lets you control how many addresses you use. Subnetting breaks a network into smaller parts to organize devices and improve routing.', '**Best Practices:**
-• Use /24 subnets for clear segmentation and compatibility.
-• Reserve IP ranges for future growth and peering.
-• Document subnet purpose and routing rules.
-
-**Key Insight:**
-- CIDR enables flexible IP planning beyond legacy classes.
-  - Subnetting improves routing efficiency and security isolation.
-
-**Use Case:**
-- Creating public and private subnets in a VPC for tiered architecture.
-  - Allocating CIDR blocks across multiple VPCs to avoid overlap.
-
-**Results:**
-- Organized, scalable IP structure with clear routing paths.
-  - Improved security and performance through subnet isolation.
-
-**AWS Services:**
-- "CIDR Notation – Format like 10.0.0.0/16 that defines IP block size."
-• "Subnet – Logical division of a network for grouping hosts."
-• "Subnet Mask – Determines which part of IP is network vs host."
-• "Routing Table – Directs traffic between subnets and networks."
-• "VPC – AWS container for subnets and CIDR blocks."
-• "IP Address Manager (IPAM) – AWS service for tracking IP allocations."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.03243', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('12e7d26a-f700-4b2d-b2b5-feb1ffe23f69', 'fc_resources_networking_network_foundations_ip_addressing_models_md', 'fc_resources_networking_network_foundations_ip_addressing_models_md', '**Ip Addressing Models**
-
-IP addressing is how devices get unique numbers to communicate. IPv4 uses 32-bit numbers, often in dotted format. IPv6 uses longer 128-bit hexadecimal numbers. AWS uses private IP ranges to keep traffic secure and organized.', '**Best Practices:**
-• Use non-overlapping private ranges across VPCs.
-• Document IP plans and CIDR blocks for auditability.
-• Enable IPv6 only where needed to reduce complexity.
-
-**Key Insight:**
-- IP models affect routing, security, and scalability.
-  - AWS supports dual-stack deployments with both IPv4 and IPv6.
-
-**Use Case:**
-- Assigning private IPs to EC2 instances in a VPC for internal communication.
-  - Using IPv6 for scalable, internet-facing workloads with global reach.
-
-**Results:**
-- Clear, scalable IP plan supporting secure communication.
-  - Reduced routing errors and improved audit traceability.
-
-**AWS Services:**
-- "IPv4 – 32-bit address format using dotted decimal notation."
-• "IPv6 – 128-bit address format using hexadecimal and colons."
-• "RFC 1918 Private Ranges – Reserved IPv4 blocks for internal use."
-• "Public IP – Routable on the internet."
-• "Private IP – Used within internal networks."
-• "CIDR Notation – Format for defining IP blocks and subnet masks."
-• "IP Classes – Legacy classification (A, B, C) based on range."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.041571', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('1c6ae936-354b-4ad7-9c4c-d0f77ec5299a', 'fc_resources_networking_hybrid_connectivity_services_hybrid_network_md', 'fc_resources_networking_hybrid_connectivity_services_hybrid_network_md', '**Hybrid Network**
-
-A hybrid network links your local systems to the cloud. It lets you run some parts of your app on-premises and others in AWS. This setup helps with latency, security, and using existing infrastructure while expanding to the cloud.', '**Best Practices:**
-• Use redundant VPN tunnels or Direct Connect links for failover.
-• Monitor hybrid traffic with CloudWatch and Flow Logs.
-• Encrypt data in transit using IPsec or TLS.
-
-**Key Insight:**
-- Hybrid networks allow gradual cloud adoption without full migration.
-  - AWS offers multiple options to match bandwidth, security, and routing needs.
-
-**Use Case:**
-- Connecting a corporate data center to AWS for hybrid analytics workloads.
-  - Providing secure remote access to AWS-hosted applications for field teams.
-
-**Results:**
-- Seamless integration between cloud and on-premises systems.
-  - Improved flexibility and control over workload placement.
-
-**AWS Services:**
-- "AWS Direct Connect – Dedicated private link between on-premises and AWS."
-• "Site-to-Site VPN – Encrypted IPsec tunnel for secure connectivity."
-• "Client VPN – Secure remote access for users."
-• "Transit Gateway – Central hub for hybrid and multi-VPC routing."
-• "Cloud WAN – Global SD-WAN orchestration across AWS and data centers."
-• "Route Tables – Define traffic paths between cloud and on-premises."
-• "Virtual Private Gateway – VPN termination point in AWS."
-• "Customer Gateway – On-premises VPN endpoint."
-• "PrivateLink – Secure service access without internet exposure."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.982406', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('8fdd1ac5-2b1a-40fd-80a3-7449d50df384', 'fc_resources_networking_network_design_patterns_multi_tier_architecture_md', 'fc_resources_networking_network_design_patterns_multi_tier_architecture_md', '**Multi Tier Architecture**
-
-Multi-Tier Architecture is a way of organizing an application into separate layers, each with its own role. The presentation layer handles user interaction, the logic layer processes data and rules, and the data layer stores information. This separation improves security and makes systems easier to manage.', '**Best Practices:**
-• Use separate security groups for each tier with least privilege rules.
-• Place data tier in private subnets with no direct internet access.
-• Use NACLs to add an extra layer of subnet-level security.
-
-**Key Insight:**
-- Layer separation reduces attack surface and improves fault isolation.
-  - AWS networking features map naturally to tier boundaries.
-
-**Use Case:**
-- Deploying a web application with a public-facing ALB in the presentation tier, EC2 instances in a private logic tier, and RDS in a private data tier.
-  - Isolating sensitive data in a private subnet accessible only from the application tier.
-
-**Results:**
-- Improved security posture and easier scaling of individual tiers.
-  - Clear separation of responsibilities for development and operations teams.
-
-**AWS Services:**
-- "Presentation Layer – User interface and client-facing components."
-• "Logic Layer – Application servers, APIs, and business rules."
-• "Data Layer – Databases and storage systems."
-• "Security Groups – Control inbound/outbound traffic per tier."
-• "Subnets – Network segmentation for each layer."
-• "Load Balancers – Distribute traffic to presentation or logic tiers."
-• "Routing Tables – Define allowed communication paths between tiers."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.994611', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('17f041cd-eb75-4935-bc63-75a00491075e', 'fc_resources_networking_network_design_patterns_multi_vpc_architecture_md', 'fc_resources_networking_network_design_patterns_multi_vpc_architecture_md', '**Multi Vpc Architecture**
-
-Multi-VPC Architecture is a way to split your cloud network into separate, isolated sections. Each VPC can host its own resources and security settings. This helps protect applications, control traffic, and meet compliance needs.', '**Best Practices:**
-• Use non-overlapping CIDR blocks to avoid routing conflicts.
-• Centralize shared services in a dedicated VPC.
-• Monitor inter-VPC traffic with VPC Flow Logs.
-
-**Key Insight:**
-- Multi-VPC design reduces risk of lateral movement in case of compromise.
-  - AWS offers multiple connectivity options to link VPCs securely.
-
-**Use Case:**
-- Isolating development, staging, and production environments into separate VPCs.
-  - Hosting workloads for different business units in separate VPCs with controlled interconnectivity.
-
-**Results:**
-- Improved security isolation and compliance alignment.
-  - Flexible scaling and independent lifecycle management per VPC.
-
-**AWS Services:**
-- "VPC – Isolated virtual network in AWS."
-• "VPC Peering – Direct private connection between two VPCs."
-• "AWS Transit Gateway – Central hub for connecting multiple VPCs."
-• "PrivateLink – Secure service access between VPCs without internet."
-• "Route Tables – Define allowed traffic paths between VPCs."
-• "Security Groups and NACLs – Control inbound/outbound traffic at instance and subnet levels."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.005005', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5a43f156-32eb-46c1-87ad-040730af744f', 'fc_resources_networking_network_design_patterns_network_topologies_md', 'fc_resources_networking_network_design_patterns_network_topologies_md', '**Network Topologies**
-
-A network topology is the layout of how devices connect and communicate. It affects how data moves, how failures are handled, and how scalable the system is. AWS uses virtual topologies to manage cloud networks.', '**Best Practices:**
-• Document topology diagrams with clear node roles and links.
-• Align topology with workload type and failure domains.
-• Use logical segmentation to simplify routing and security.
-
-**Key Insight:**
-- Topology impacts routing complexity, fault isolation, and scalability.
-  - AWS services like Transit Gateway and Cloud WAN align with hub-and-spoke.
-
-**Use Case:**
-- Using hub-and-spoke with AWS Transit Gateway to connect multiple VPCs.
-  - Implementing full mesh VPN between critical regions for high availability.
-
-**Results:**
-- Predictable routing behavior and fault isolation.
-  - Scalable and auditable network design.
-
-**AWS Services:**
-- "Hub and Spoke – Central hub connects to multiple spokes; preferred for AWS Transit Gateway."
-• "Full Mesh – Every node connects to every other; high redundancy, high complexity."
-• "Partial Mesh – Selected nodes interconnect; balances resilience and cost."
-• "Ring – Nodes form a closed loop; predictable paths, vulnerable to single breaks."
-• "Tree – Hierarchical branching; scalable, but root-dependent."
-• "Bus – Single backbone; simple but prone to collisions."
-• "Point to Point – Direct link between two nodes; low latency, limited scope."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.014149', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('11d8716e-e576-466d-80ce-2e3c61e8d166', 'fc_aws_exam_resources_observability_aws_maintenance_windows_md', 'fc_aws_exam_resources_observability_aws_maintenance_windows_md', '**Aws Maintenance Windows**
 
 - step-name:: Select targets - step-description:: Choose instances by ID, tag, or resource group. - step-importance:: Ensures correct scope for tasks. - step-result:: Accurate targeting of maintenance operations. - step-pitfalls:: Incorrect targeting causing unintended changes. - step-traceability:: Target selection logs. - step-example:: Tag `Environment=Prod`.', '- step-name:: Select targets - step-description:: Choose instances by ID, tag, or resource group. - step-importance:: Ensures correct scope for tasks. - step-result:: Accurate targeting of maintenance operations. - step-pitfalls:: Incorrect targeting causing unintended changes. - step-traceability:: Target selection logs. - step-example:: Tag `Environment=Prod`.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.641337', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('44f22d9d-b51b-40be-997a-861e11ebe6ab', 'fc_resources_networking_network_foundations_osi_and_tcp_and_ip_models_md', 'fc_resources_networking_network_foundations_osi_and_tcp_and_ip_models_md', '**Osi And Tcp And Ip Models**
-
-The OSI model has seven layers that describe how data moves from one device to another. The TCP/IP model is simpler with four layers and is used in real networks. AWS uses these ideas in its virtual networking services.', '**Best Practices:**
-• Map AWS services to OSI/TCP-IP layers for better troubleshooting.
-• Use consistent terminology across teams.
-• Train staff on both models for shared understanding.
-
-**Key Insight:**
-- OSI is a teaching and design tool; TCP/IP is the operational standard.
-  - AWS services span multiple layers, often abstracting lower ones.
-
-**Use Case:**
-- Troubleshooting latency by identifying the affected layer.
-  - Designing AWS architectures with clear separation of concerns.
-
-**Results:**
-- Improved troubleshooting and design clarity.
-  - Better communication between technical teams.
-
-**AWS Services:**
-- "OSI Model – Seven layers: Physical, Data Link, Network, Transport, Session, Presentation, Application."
-• "TCP/IP Model – Four layers: Link, Internet, Transport, Application."
-• "Layer Mapping – OSI layers 1–2 map to TCP/IP Link; OSI 3 to Internet; OSI 4 to Transport; OSI 5–7 to Application."
-• "Protocols – Examples: HTTP, TCP, UDP, IP, Ethernet."
-• "AWS Services Mapping – ELB (Transport/Application), VPC routing (Network), Direct Connect (Link)."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.053981', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('304091f0-ab16-484e-aec4-bbe0262a695b', 'fc_resources_networking_network_foundations_route_table_design_md', 'fc_resources_networking_network_foundations_route_table_design_md', '**Route Table Design**
-
-A route table is like a map for your network. It tells data where to go based on its destination address. Good design ensures that data takes the right path quickly and securely.', '**Best Practices:**
-• Document all routes and their purpose.
-• Avoid overly broad 0.0.0.0/0 routes unless necessary.
-• Test routing changes in a staging environment before production.
-• Use explicit subnet associations to avoid accidental routing changes.
-
-**Key Insight:**
-- Clear route segmentation improves security and simplifies troubleshooting.
-  - Overlapping CIDRs can cause routing conflicts and unpredictable behavior.
-
-**Use Case:**
-- Isolating public and private subnets by associating them with different route tables.
-  - Directing inter-VPC traffic through a [[Transit Gateway]] for centralized control.
-
-**Results:**
-- Predictable and secure traffic flows.
-  - Easier troubleshooting and change management.
-  - Scalable routing architecture that supports growth.
-
-**AWS Services:**
-- "Main Route Table – The default routing table for a VPC; automatically associated with subnets unless overridden."
-• "Custom Route Tables – User-defined tables for specific subnet routing needs."
-• "Routes – Destination CIDR blocks mapped to targets."
-• "Targets – Gateways, peering connections, NAT devices, or network interfaces that handle traffic."
-• "Route Propagation – Automatic route updates from VPN or Transit Gateway."
-• "Blackhole Routes – Routes with invalid targets, indicating unreachable destinations."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.063277', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('cf69e8ba-3db5-47bb-8185-b92cd0a76393', 'fc_resources_networking_network_security_services_aws_firewall_manager_md', 'fc_resources_networking_network_security_services_aws_firewall_manager_md', '**Aws Firewall Manager**
-
-AWS Firewall Manager lets you set and enforce firewall rules across all your AWS accounts from one place. It works with WAF, Shield Advanced, Network Firewall, and security groups to keep policies consistent.', '**Best Practices:**
-• Define clear policy scopes to avoid unintended enforcement.
-• Regularly review compliance reports.
-• Combine Firewall Manager with tagging strategies for targeted enforcement.
-
-**Key Insight:**
-- Firewall Manager reduces operational overhead and enforces security consistency.
-  - It integrates with AWS Organizations for multi-account governance.
-
-**Use Case:**
-- Enforcing WAF rules across all CloudFront distributions in an organization.
-  - Applying Network Firewall policies to all VPCs in specific accounts.
-  - Ensuring Shield Advanced protection on all internet-facing resources.
-
-**Results:**
-- Consistent firewall policy enforcement across AWS environments.
-  - Reduced configuration drift and improved compliance posture.
-
-**AWS Services:**
-- "Security Policy – Defines the firewall rules and scope of enforcement."
-• "Policy Scope – Determines which accounts, resources, and regions are covered."
-• "Resource Compliance – Monitors resources for adherence to policies."
-• "Integration Services – WAF, Shield Advanced, Network Firewall, Security Groups."
-• "AWS Organizations – Enables multi-account policy management."
-• "Compliance Dashboard – Centralized view of policy status."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.073136', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('ea1d0bb1-f338-4a5c-98b8-b511aa1e82ab', 'fc_aws_exam_resources_observability_aws_patch_manager_md', 'fc_aws_exam_resources_observability_aws_patch_manager_md', '**Aws Patch Manager**
 
 - step-name:: Assign patch groups - step-description:: Tag instances to associate them with a patch baseline. - step-importance:: Enables targeted patching. - step-result:: Instances grouped for patch operations. - step-pitfalls:: Missing tags causing unpatched systems. - step-traceability:: Tagging audit logs. - step-example:: Tagging prod instances with `PatchGroup=Prod`.', '- step-name:: Assign patch groups - step-description:: Tag instances to associate them with a patch baseline. - step-importance:: Enables targeted patching. - step-result:: Instances grouped for patch operations. - step-pitfalls:: Missing tags causing unpatched systems. - step-traceability:: Tagging audit logs. - step-example:: Tagging prod instances with `PatchGroup=Prod`.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.653769', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('989c6ddc-d622-4bc1-b013-5f775c8107aa', 'fc_resources_networking_network_security_services_aws_network_firewall_md', 'fc_resources_networking_network_security_services_aws_network_firewall_md', '**Aws Network Firewall**
-
-AWS Network Firewall protects your VPC at the network level. It can block, allow, or inspect traffic based on rules, helping secure workloads from unwanted or malicious network activity.', '**Best Practices:**
-• Use centralized rule groups for consistency across VPCs.
-• Enable logging for audit and incident response.
-• Test rules in staging before production deployment.
-
-**Key Insight:**
-- Network Firewall complements WAF by operating at lower network layers.
-  - It supports both stateless and stateful inspection for flexible control.
-
-**Use Case:**
-- Enforcing outbound traffic restrictions for compliance.
-  - Blocking known malicious IP ranges at the VPC perimeter.
-  - Inspecting traffic for intrusion detection/prevention.
-
-**Results:**
-- Enhanced VPC security posture with controlled traffic flows.
-  - Improved compliance with regulatory requirements.
-
-**AWS Services:**
-- "Firewall Policy – Defines rule groups and default actions."
-• "Rule Groups – Sets of rules for stateless or stateful inspection."
-• "Stateless Rules – Evaluate individual packets without connection context."
-• "Stateful Rules – Track connection state for deeper inspection."
-• "Logging Configuration – Sends traffic logs to CloudWatch, S3, or Kinesis."
-• "Endpoint – VPC attachment point for firewall traffic inspection."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.084198', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('0446ef2c-f5aa-48c3-9a91-d54d7a220169', 'fc_resources_networking_network_security_services_aws_shield_md', 'fc_resources_networking_network_security_services_aws_shield_md', '**Aws Shield**
-
-AWS Shield protects AWS applications from DDoS attacks. The Standard tier is always on and free, while Advanced adds more detection, mitigation, and 24/7 response support.', '**Best Practices:**
-• Combine Shield with AWS WAF for multi-layer defense.
-• Enable CloudWatch alarms for DDoS metrics.
-• Use Shield Advanced for workloads with strict uptime SLAs.
-
-**Key Insight:**
-- Shield Standard is sufficient for many workloads, but Advanced is valuable for high-risk, high-visibility applications.
-  - Integration with AWS WAF enhances Layer 7 protection.
-
-**Use Case:**
-- Protecting a public-facing API from volumetric DDoS attacks.
-  - Safeguarding a global e-commerce site during peak sales events.
-
-**Results:**
-- Reduced downtime and impact from DDoS events.
-  - Improved resilience for internet-facing applications.
-
-**AWS Services:**
-- "Shield Standard – Automatic protection against common network and transport layer DDoS attacks."
-• "Shield Advanced – Enhanced detection, mitigation, cost protection, and DDoS Response Team (DRT) access."
-• "Integration Points – Works with CloudFront, Route 53, ALB/NLB, and Global Accelerator."
-• "Attack Vectors – SYN/ACK floods, UDP reflection, HTTP floods."
-• "Metrics and Reports – CloudWatch metrics and detailed attack diagnostics."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.095327', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('90c02652-efcc-4418-a539-e7adc723ce32', 'fc_resources_networking_network_security_services_aws_waf_md', 'fc_resources_networking_network_security_services_aws_waf_md', '**Aws Waf**
-
-AWS WAF is a firewall for your web apps. It blocks malicious requests, filters traffic, and protects against attacks like SQL injection or cross-site scripting.', '**Best Practices:**
-• Start with AWS Managed Rules and refine with custom rules.
-• Use rate-based rules to mitigate brute-force attacks.
-• Regularly review logs to adjust filtering.
-
-**Key Insight:**
-- WAF provides fine-grained control over HTTP/S traffic.
-  - Managed rules accelerate deployment and reduce maintenance.
-
-**Use Case:**
-- Blocking SQL injection attempts on a public API.
-  - Limiting requests from abusive IP addresses.
-  - Filtering traffic by geographic location.
-
-**Results:**
-- Reduced exposure to web exploits.
-  - Improved application availability and security posture.
-
-**AWS Services:**
-- "Web ACL – Collection of rules applied to a resource."
-• "Rules and Rule Groups – Define conditions for allowing, blocking, or counting requests."
-• "Managed Rule Groups – Preconfigured rules from AWS or partners."
-• "Custom Rules – User-defined conditions for filtering."
-• "Rate-Based Rules – Limit requests from specific IPs."
-• "Integration Points – CloudFront, ALB, API Gateway, AppSync."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.105869', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('bf8ff23d-b900-49ed-937e-87a75d88d45b', 'fc_resources_networking_network_security_services_nacl_best_practices_md', 'fc_resources_networking_network_security_services_nacl_best_practices_md', '**Nacl Best Practices**
 
 A NACL is like a security gate at the entrance of a subnet. It checks every packet going in or out and decides whether to let it pass, based on a list of rules.', '**Best Practices:**
@@ -4532,737 +3807,19 @@ A NACL is like a security gate at the entrance of a subnet. It checks every pack
 • "Rule Numbering – Determines the order in which rules are evaluated."
 • "Default NACL – Initially allows all inbound and outbound traffic."
 • "Custom NACLs – User-defined for specific subnet security needs."
-• "Stateless Behavior – Return traffic must be explicitly allowed."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.115649', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('6d200d01-2c07-47a6-8e85-a838d830106b', 'fc_resources_networking_network_security_services_security_group_design_patterns_md', 'fc_resources_networking_network_security_services_security_group_design_patterns_md', '**Security Group Design Patterns**
-
-A Security Group is like a virtual firewall for your cloud resources. It decides what kind of traffic can come in or go out, based on rules you set.', '**Best Practices:**
-• Apply least privilege—only open required ports and protocols.
-• Use descriptive names and tags for SGs.
-• Regularly audit and remove unused rules.
-• Group rules logically by function or tier.
-
-**Key Insight:**
-- SGs are stateful, so return traffic is automatically allowed.
-  - Using SG references improves maintainability in dynamic scaling environments.
-
-**Use Case:**
-- Isolating database servers so they only accept traffic from application servers.
-  - Allowing SSH access only from a bastion host SG.
-
-**Results:**
-- Clear, maintainable, and secure network access control.
-  - Reduced attack surface and easier audits.
-
-**AWS Services:**
-- "Inbound Rules – Define allowed incoming traffic by protocol, port, and source."
-• "Outbound Rules – Define allowed outgoing traffic by protocol, port, and destination."
-• "Self-Referencing SGs – Allow communication between resources using the same SG."
-• "Referenced SGs – Allow traffic from resources in another SG."
-• "Rule Evaluation – All rules are evaluated with an implicit deny for anything not explicitly allowed."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.126382', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('4257ac42-e58d-4498-8f95-bdbdfd720d8f', 'fc_resources_networking_network_security_services_traffic_inspection_strategies_md', 'fc_resources_networking_network_security_services_traffic_inspection_strategies_md', '**Traffic Inspection Strategies**
-
-Traffic inspection is about looking inside network flows—at the packet or session level—to detect malicious activity, troubleshoot issues, and enforce security policies.', '**Best Practices:**
-• Scope inspection to critical workloads to reduce overhead.
-• Use Gateway Load Balancer for scalable appliance deployment.
-• Encrypt mirrored traffic in transit.
-• Regularly review inspection rules and signatures.
-
-**Key Insight:**
-- Deep inspection provides richer security data but can impact performance.
-  - Combining metadata and packet-level inspection offers a balanced approach.
-
-**Use Case:**
-- Detecting data exfiltration attempts.
-  - Troubleshooting application latency caused by network issues.
-  - Enforcing compliance with industry-specific traffic policies.
-
-**Results:**
-- Enhanced threat detection and compliance visibility.
-  - Faster troubleshooting of network issues.
-
-**AWS Services:**
-- "Traffic Mirroring – Captures and forwards network traffic for analysis."
-• "AWS Network Firewall – Stateful inspection and intrusion prevention."
-• "IDS/IPS Appliances – Detect and block malicious traffic patterns."
-• "Gateway Load Balancer – Deploys and scales virtual appliances inline."
-• "VPC Flow Logs – Provides metadata for traffic analysis."
-• "TLS Inspection – Decrypts and inspects encrypted traffic where permitted."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.137426', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('70db1e3b-2325-4a18-8ccf-7a2d2af04f7f', 'fc_resources_networking_network_security_services_traffic_mirroring_md', 'fc_resources_networking_network_security_services_traffic_mirroring_md', '**Traffic Mirroring**
-
-Traffic Mirroring copies network traffic from AWS resources so you can analyze it with security or monitoring tools. It helps detect threats, troubleshoot issues, and meet compliance requirements.', '**Best Practices:**
-• Apply filters to capture only relevant traffic.
-• Use dedicated monitoring appliances to avoid impacting production workloads.
-• Encrypt mirrored traffic in transit.
-
-**Key Insight:**
-- Traffic Mirroring provides packet-level visibility, unlike Flow Logs.
-  - It can impact performance and incur costs for high-volume traffic.
-
-**Use Case:**
-- Capturing suspicious traffic for forensic analysis.
-  - Monitoring application performance at the packet level.
-  - Meeting compliance requirements for network visibility.
-
-**Results:**
-- Enhanced network visibility for security and troubleshooting.
-  - Improved detection of anomalies and threats.
-
-**AWS Services:**
-- "Mirror Source – ENI from which traffic is captured."
-• "Mirror Target – ENI or Network Load Balancer that receives mirrored traffic."
-• "Mirror Filter – Rules defining which traffic to capture."
-• "Traffic Mirror Session – Configuration linking source, target, and filter."
-• "Monitoring Appliance – Tool or service analyzing mirrored traffic."
-• "VPC – Network environment where mirroring is configured."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.148611', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('af4a44be-95bf-4cf4-b509-66c00d85a9ae', 'fc_resources_networking_network_security_services_zero_trust_networking_md', 'fc_resources_networking_network_security_services_zero_trust_networking_md', '**Zero Trust Networking**
-
-Zero Trust Networking eliminates the idea of a trusted internal network. It enforces identity-based access controls, encryption, and continuous verification for all connections.', '**Best Practices:**
-• Enforce least privilege with IAM policies and SG rules.
-• Use encryption in transit for all connections.
-• Integrate monitoring tools like GuardDuty and Security Hub.
-• Apply microsegmentation to limit lateral movement.
-• Regularly review and rotate credentials.
-
-**Key Insight:**
-- Zero Trust shifts security from network location to identity and context.
-  - Continuous verification is essential—authentication is not a one-time event.
-
-**Use Case:**
-- Protecting sensitive APIs from unauthorized internal access.
-  - Enforcing strict access controls for multi-account architectures.
-  - Securing hybrid connectivity with identity-based policies.
-
-**Results:**
-- Reduced attack surface and minimized impact of breaches.
-  - Stronger compliance posture for regulated workloads.
-
-**AWS Services:**
-- "Identity and Access Management (IAM) – Central to enforcing least privilege."
-• "Security Groups (SG) and NACLs – Restrict traffic to explicitly allowed flows."
-• "PrivateLink – Provides private connectivity without exposing services to the internet."
-• "AWS WAF – Protects applications from malicious HTTP/S traffic."
-• "mTLS – Ensures mutual authentication between services."
-• "Continuous Monitoring – Detects anomalies and enforces adaptive policies."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.160405', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('440efdb2-c604-4601-a107-7c5343caf6a4', 'fc_resources_networking_operational_excellence_change_management_in_networking_md', 'fc_resources_networking_operational_excellence_change_management_in_networking_md', '**Change Management In Networking**
-
-Change management is the process of controlling how and when network changes happen, so they are safe, documented, and reversible if needed.', '**Best Practices:**
-• Use version control for all network configuration files.
-• Test changes in staging before production rollout.
-• Maintain clear rollback procedures.
-• Automate change validation where possible.
-
-**Key Insight:**
-- Structured change processes reduce outages and security incidents.
-  - Rollback readiness is critical for high-availability environments.
-
-**Use Case:**
-- Updating VPC route tables to integrate a new Transit Gateway.
-  - Modifying Security Group rules for a production workload under compliance constraints.
-
-**Results:**
-- Reduced risk of service disruption.
-  - Improved compliance and audit readiness.
-  - Faster recovery from failed changes.
-
-**AWS Services:**
-- "Change Request (CR) – Formal proposal describing the change, rationale, and scope."
-• "Impact Analysis – Assessment of potential effects on services, security, and compliance."
-• "Approval Workflow – Stakeholder review and sign-off before implementation."
-• "Change Window – Scheduled time for applying changes to minimize disruption."
-• "Rollback Plan – Predefined steps to revert changes if issues occur."
-• "Post-Change Review – Evaluation of outcomes and lessons learned."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.171966', 0);
+• "Stateless Behavior – Return traffic must be explicitly allowed."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.115649', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('47fb9ee1-add3-4c78-863f-a4456d200dcd', 'fc_resources_observability_aws_messaging_amazon_sns_architecture_md', 'fc_resources_observability_aws_messaging_amazon_sns_architecture_md', '**Amazon SNS Architecture**
 
 summary:: Amazon SNS is the heartbeat of event-driven systems—broadcasting messages to multiple subscribers in real time. It decouples producers from consumers, enabling scalable, fault-tolerant communication. Like a radio tower, SNS transmits signals to all tuned-in receivers. Are your systems tightly coupled or ready to fan out?', 'summary:: Amazon SNS is the heartbeat of event-driven systems—broadcasting messages to multiple subscribers in real time. It decouples producers from consumers, enabling scalable, fault-tolerant communication. Like a radio tower, SNS transmits signals to all tuned-in receivers. Are your systems tightly coupled or ready to fan out?', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.665466', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('728a6edc-7add-47e5-af65-84486aaafd61', 'fc_resources_networking_operational_excellence_cloud_financial_management_md', 'fc_resources_networking_operational_excellence_cloud_financial_management_md', '**Cloud Financial Management**
-
-CFM ensures that every dollar spent on AWS networking supports business goals, using monitoring, governance, and optimization to control costs and improve ROI.', '**Best Practices:**
-• Tag all network resources with cost center and environment.
-• Review Cost Explorer monthly for anomalies.
-• Set budgets and alerts for high-cost services like NAT Gateways.
-• Integrate CFM with architecture reviews.
-
-**Key Insight:**
-- Visibility is the first step—optimization follows.
-  - Tagging and governance are essential for accurate cost attribution.
-
-**Use Case:**
-- Tracking network spend for a multi-account AWS Organization.
-  - Setting budgets for data transfer and NAT Gateway usage.
-  - Forecasting costs for a new multi-region architecture.
-
-**Results:**
-- Predictable and controlled network spending.
-  - Improved accountability for cost drivers.
-
-**AWS Services:**
-- "Cost Allocation Tags – Assign ownership and purpose to resources."
-• "Budgets and Alerts – Monitor spend against thresholds."
-• "Cost Explorer – Analyze historical and current spend patterns."
-• "Forecasting – Predict future costs based on usage trends."
-• "Optimization Initiatives – Identify and implement savings opportunities."
-• "Chargeback/Showback Models – Attribute costs to teams or projects."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.181727', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('b461f72b-6ffa-44c2-9832-19a2757a4f6a', 'fc_resources_networking_operational_excellence_cost_optimization_md', 'fc_resources_networking_operational_excellence_cost_optimization_md', '**Cost Optimization**
-
-Cost optimization is about making your AWS network efficient—removing waste, using the right services, and tracking spend to align with business goals.', '**Best Practices:**
-• Regularly audit network resources for unused or underutilized assets.
-• Use gateway endpoints for AWS service access where possible.
-• Tag all resources for cost allocation and governance.
-• Set budgets and alerts to detect anomalies early.
-
-**Key Insight:**
-- Small configuration changes can yield significant savings.
-  - Continuous monitoring is essential to sustain cost efficiency.
-
-**Use Case:**
-- Reducing NAT Gateway charges by replacing with gateway endpoints.
-  - Decommissioning unused VPC peering connections.
-  - Consolidating traffic through a Transit Gateway for efficiency.
-
-**Results:**
-- Lower AWS networking costs without sacrificing service quality.
-  - Improved visibility into cost drivers.
-
-**AWS Services:**
-- "Idle Resource Cleanup – Identify and remove unused Elastic IPs, NAT Gateways, and load balancers."
-• "Gateway Endpoints – Use for S3 and DynamoDB to avoid NAT Gateway data processing charges."
-• "Traffic Flow Optimization – Minimize cross-region and internet-bound traffic."
-• "Tagging for Cost Allocation – Assign cost center tags to track usage."
-• "Monitoring and Alerts – Use budgets and cost anomaly detection."
-• "Service Selection – Choose the most cost-effective connectivity option (e.g., TGW vs. peering)."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.193013', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('36295501-9d7a-4ab5-8491-094e44ccd1a5', 'fc_resources_networking_operational_excellence_governance_and_monitoring_md', 'fc_resources_networking_operational_excellence_governance_and_monitoring_md', '**Governance And Monitoring**
-
-Governance sets the rules; monitoring checks that they’re followed. Together, they keep AWS networking environments secure, compliant, and efficient.', '**Best Practices:**
-• Define clear governance policies aligned with compliance frameworks.
-• Automate compliance checks with AWS Config rules.
-• Centralize monitoring dashboards for cross-account visibility.
-• Integrate alerts with incident response workflows.
-• Regularly review governance policies for relevance.
-
-**Key Insight:**
-- Governance without monitoring is blind; monitoring without governance is aimless.
-  - Automation improves both enforcement and detection.
-
-**Use Case:**
-- Enforcing compliance with network security policies.
-  - Detecting unauthorized changes to VPC configurations.
-  - Monitoring network performance and availability.
-
-**Results:**
-- Consistent compliance and security posture.
-  - Faster detection and resolution of issues.
-
-**AWS Services:**
-- "AWS Config – Tracks configuration changes and compliance against rules."
-• "CloudWatch – Monitors metrics, logs, and events for operational health."
-• "CloudTrail – Records API calls for auditing and forensics."
-• "Security Hub – Aggregates security findings across AWS accounts."
-• "Trusted Advisor – Provides best practice checks for cost, performance, and security."
-• "AWS Organizations – Centralizes governance across multiple accounts."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.203814', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('af59f9a2-8633-4cb4-8d98-294a8ab22584', 'fc_resources_networking_operational_excellence_latency_reduction_strategies_md', 'fc_resources_networking_operational_excellence_latency_reduction_strategies_md', '**Latency Reduction Strategies**
-
-Reducing latency means making your applications respond faster by optimizing network paths, caching data closer to users, and minimizing processing delays.', '**Best Practices:**
-• Deploy workloads in multiple regions close to users.
-• Use caching to reduce repeated data fetches.
-• Optimize DNS resolution with Route 53 latency-based routing.
-• Minimize cross-region calls in latency-sensitive paths.
-• Monitor latency metrics continuously.
-
-**Key Insight:**
-- Latency reduction often requires both network and application-level optimizations.
-  - AWS edge services can significantly reduce round-trip times.
-
-**Use Case:**
-- Improving response times for a global SaaS platform.
-  - Reducing lag in multiplayer gaming.
-  - Accelerating API calls for mobile applications.
-
-**Results:**
-- Faster response times and improved user experience.
-  - Increased application adoption and retention.
-
-**AWS Services:**
-- "Edge Locations – Deploy workloads closer to users via CloudFront or Local Zones."
-• "Global Accelerator – Route traffic over AWS’s private backbone for faster delivery."
-• "Caching Layers – Use CloudFront, ElastiCache, or API Gateway caching."
-• "Direct Connect – Provide dedicated, low-latency links to AWS."
-• "Placement groups – Keep tightly coupled instances physically close."
-• "Multi-Region Deployment – Serve users from the nearest AWS Region."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.214104', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('0c9015bc-004b-443a-acb8-a8c66463b858', 'fc_resources_observability_aws_messaging_sns_pricing_and_patterns_md', 'fc_resources_observability_aws_messaging_sns_pricing_and_patterns_md', '**SNS Pricing and Patterns**
 
 summary:: SNS pricing and integration patterns shape how you scale messaging across apps, users, and systems. Like choosing between broadcast and direct mail, each pattern has cost and delivery implications. Are your SNS workflows optimized for reach, reliability, and budget?', 'summary:: SNS pricing and integration patterns shape how you scale messaging across apps, users, and systems. Like choosing between broadcast and direct mail, each pattern has cost and delivery implications. Are your SNS workflows optimized for reach, reliability, and budget?', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.677494', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('9a1f4bab-f9c5-4155-9056-90bf354e4f87', 'fc_resources_networking_operational_excellence_network_automation_patterns_md', 'fc_resources_networking_operational_excellence_network_automation_patterns_md', '**Network Automation Patterns**
-
-Network automation patterns use AWS services and scripts to manage networking tasks automatically, ensuring speed, accuracy, and compliance.', '**Best Practices:**
-• Start with read-only detection before enabling automated remediation.
-• Version-control all automation scripts and templates.
-• Test automation in staging before production rollout.
-• Use tagging to scope automation targets.
-• Document automation workflows for auditability.
-
-**Key Insight:**
-- Automation enforces standards at scale without slowing down delivery.
-  - Event-driven patterns enable near real-time remediation.
-
-**Use Case:**
-- Automatically removing unused security group rules.
-  - Enforcing tagging policies on network resources.
-  - Scaling Transit Gateway attachments based on traffic load.
-
-**Results:**
-- Faster, more consistent network operations.
-  - Reduced manual effort and operational risk.
-
-**AWS Services:**
-- "Event-Driven Automation – Trigger actions based on CloudWatch Events or EventBridge rules."
-• "Configuration Compliance – Use AWS Config to detect and remediate non-compliant resources."
-• "Infrastructure as Code (IaC) – Manage network resources with CloudFormation, CDK, or Terraform."
-• "Lambda Functions – Execute custom logic for network changes or remediation."
-• "Continuous Monitoring – Automate alerts and responses to network anomalies."
-• "Self-Healing Patterns – Automatically replace or reconfigure unhealthy components."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.224769', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('ccb0ebcb-335e-47a5-8b13-7659aa173a16', 'fc_resources_networking_operational_excellence_network_optimization_md', 'fc_resources_networking_operational_excellence_network_optimization_md', '**Network Optimization**
-
-Network optimization means tuning your AWS environment so data moves faster, more reliably, and at lower cost. It combines design patterns, service selection, and continuous monitoring.', '**Best Practices:**
-• Use placement groups for tightly coupled workloads.
-• Enable enhanced networking on EC2 instances.
-• Monitor network metrics and adjust configurations proactively.
-• Use caching layers like CloudFront for static and dynamic content.
-• Minimize cross-region traffic unless necessary.
-
-**Key Insight:**
-- Network optimization is an ongoing process, not a one-time setup.
-  - AWS offers multiple services to address different performance bottlenecks.
-
-**Use Case:**
-- Reducing latency for a real-time analytics platform.
-  - Increasing throughput for data replication between regions.
-  - Optimizing API response times for global users.
-
-**Results:**
-- Lower latency, higher throughput, and improved user experience.
-  - Reduced network costs through efficient routing.
-
-**AWS Services:**
-- "Placement groups – Control instance placement for low-latency communication."
-• "Enhanced Networking – Use Elastic Network Adapter (ENA) or Intel VF for higher throughput."
-• "Global Accelerator – Route traffic over AWS’s private backbone."
-• "CloudFront – Cache and deliver content closer to users."
-• "VPC Endpoints – Reduce latency and cost for AWS service access."
-• "Transit Gateway – Optimize inter-VPC and hybrid routing."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.234966', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('c3d75f32-bd14-433d-966a-4703c474ceb8', 'fc_resources_networking_operational_excellence_performance_benchmarking_md', 'fc_resources_networking_operational_excellence_performance_benchmarking_md', '**Performance Benchmarking**
-
-Performance benchmarking tests your AWS network to see how fast, stable, and reliable it is, providing a baseline for optimization and troubleshooting.', '**Best Practices:**
-• Establish clear performance baselines.
-• Use synthetic tests during off-peak hours to avoid impact.
-• Automate benchmarking as part of CI/CD pipelines.
-• Compare results across multiple test runs for accuracy.
-
-**Key Insight:**
-- Benchmarking provides objective data for performance tuning.
-  - Continuous benchmarking detects regressions early.
-
-**Use Case:**
-- Validating network performance before production launch.
-  - Comparing performance across AWS regions.
-  - Troubleshooting degraded application responsiveness.
-
-**Results:**
-- Verified network performance against SLAs.
-  - Data-driven decisions for optimization.
-
-**AWS Services:**
-- "Throughput Testing – Measures maximum data transfer rates."
-• "Latency Measurement – Tracks round-trip time between endpoints."
-• "Jitter Analysis – Evaluates variability in packet delay."
-• "Packet Loss Detection – Identifies dropped packets affecting performance."
-• "Synthetic Testing – Simulates traffic to measure performance under load."
-• "Monitoring Integration – Uses CloudWatch, VPC Flow Logs, and third-party tools."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.247522', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('dc3ae0ec-0fd9-461e-ae9f-bf13750dda4b', 'fc_resources_networking_operational_excellence_resilience_testing_md', 'fc_resources_networking_operational_excellence_resilience_testing_md', '**Resilience Testing**
-
-Resilience testing is about proving your system can survive trouble. It uses planned experiments to simulate failures and confirm that recovery processes work as intended.', '**Best Practices:**
-• Start with low-risk tests and increase complexity over time.
-• Automate resilience tests where possible.
-• Document and review results to improve processes.
-• Involve cross-functional teams in planning and execution.
-• Align tests with business-critical SLAs.
-
-**Key Insight:**
-- Resilience is built through preparation, not reaction.
-  - Testing in production-like environments yields the most accurate results.
-
-**Use Case:**
-- Ensuring a multi-region application fails over seamlessly.
-  - Validating that backups restore within acceptable timeframes.
-  - Testing the impact of losing a critical dependency.
-
-**Results:**
-- Verified ability to recover from failures within defined RTO/RPO.
-  - Increased confidence in system reliability.
-
-**AWS Services:**
-- "Chaos Engineering – Introducing controlled failures to test system behavior."
-• "Failover Testing – Verifying automatic switch to backup systems."
-• "Disaster Recovery Drills – Simulating large-scale outages."
-• "Load and Stress Testing – Pushing systems beyond normal limits."
-• "RTO/RPO Validation – Ensuring recovery meets business requirements."
-• "Monitoring and Alerting – Observing system behavior during tests."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.258815', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('6dbb4c08-69cb-4851-a0d6-1d58dc8aad8f', 'fc_aws_exam_resources_observability_event_bus_permission_models_md', 'fc_aws_exam_resources_observability_event_bus_permission_models_md', '**Event Bus Permission Models**
 
 summary:: Event Bus permission models determine who can send and receive events across accounts. Like configuring access to a secure radio channel, these models balance openness with control. Are your event buses locked down, scalable, and ready for multi-account automation?', 'summary:: Event Bus permission models determine who can send and receive events across accounts. Like configuring access to a secure radio channel, these models balance openness with control. Are your event buses locked down, scalable, and ready for multi-account automation?', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.761783', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5d6e5438-54fc-43f0-a6b1-4a677a20e448', 'fc_resources_networking_operational_excellence_security_controls_in_vpc_md', 'fc_resources_networking_operational_excellence_security_controls_in_vpc_md', '**Security Controls In Vpc**
-
-VPC security controls combine AWS features like security groups, NACLs, firewalls, and monitoring tools to protect workloads from threats while enabling authorized communication.', '**Best Practices:**
-• Apply least privilege to all security group and NACL rules.
-• Use VPC endpoints for private AWS service access.
-• Enable Flow Logs for all VPCs and subnets.
-• Regularly review and prune unused rules.
-• Integrate with AWS Firewall Manager for multi-account governance.
-
-**Key Insight:**
-- Combining multiple security controls reduces the attack surface.
-  - Monitoring and logging are as important as access restrictions.
-
-**Use Case:**
-- Restricting database access to only application servers.
-  - Blocking outbound traffic to unauthorized IP ranges.
-  - Monitoring for unusual traffic patterns.
-
-**Results:**
-- Hardened VPC environment with reduced risk of unauthorized access.
-  - Improved compliance with security standards.
-
-**AWS Services:**
-- "Security Groups – Stateful, instance-level firewalls controlling inbound/outbound traffic."
-• "Network ACLs (NACLs) – Stateless, subnet-level traffic filters."
-• "VPC Endpoints – Private connections to AWS services without internet exposure."
-• "AWS Network Firewall – Stateful inspection and intrusion prevention at VPC perimeter."
-• "Traffic Mirroring – Packet-level visibility for analysis."
-• "Flow Logs – Capture metadata about network traffic for auditing."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.271202', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('50a89f6f-8992-4cc0-8783-3aad00b7326e', 'fc_resources_networking_operational_excellence_vpc_best_practices_md', 'fc_resources_networking_operational_excellence_vpc_best_practices_md', '**Vpc Best Practices**
-
-Following VPC best practices helps you build a secure, reliable, and scalable AWS network. It involves careful IP planning, subnet design, security layers, and monitoring.', '**Best Practices:**
-• Reserve IP space for future subnets and peering.
-• Use least privilege in security groups and NACLs.
-• Enable Flow Logs for all VPCs and subnets.
-• Deploy redundant NAT Gateways for high availability.
-• Tag resources for cost allocation and governance.
-
-**Key Insight:**
-- Good VPC design reduces operational risk and simplifies scaling.
-  - Automation ensures consistency across environments.
-
-**Use Case:**
-- Designing a multi-tier application with separate subnets for web, app, and database layers.
-  - Implementing hybrid connectivity with secure routing and monitoring.
-
-**Results:**
-- Secure, scalable, and maintainable VPC architecture.
-  - Easier troubleshooting and compliance reporting.
-
-**AWS Services:**
-- "CIDR Planning – Allocate non-overlapping ranges for future growth."
-• "Subnet Segmentation – Separate public, private, and isolated workloads."
-• "Routing Design – Use route tables and gateways for controlled traffic flow."
-• "Security Layers – Apply security groups, NACLs, and firewall rules."
-• "Monitoring and Logging – Enable VPC Flow Logs and CloudWatch metrics."
-• "Automation – Use IaC tools for repeatable deployments."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.282172', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('3f74f145-1512-490d-a223-d77d7b617366', 'fc_resources_networking_remote_access_services_aws_client_vpn_md', 'fc_resources_networking_remote_access_services_aws_client_vpn_md', '**Aws Client Vpn**
-
-AWS Client VPN lets users connect securely to AWS from anywhere. It uses encrypted tunnels and identity checks to protect access. It’s useful for remote work and accessing private cloud systems.', '**Best Practices:**
-• Use SAML or Active Directory for centralized identity management.
-• Define least privilege authorization rules per user group.
-• Monitor usage and connection metrics regularly.
-
-**Key Insight:**
-- Client VPN supports granular access control and integrates with identity providers.
-  - It simplifies remote access without exposing public interfaces.
-
-**Use Case:**
-- Allowing remote developers to access internal APIs hosted in private subnets.
-  - Enabling contractors to securely connect to AWS resources without exposing public endpoints.
-
-**Results:**
-- Secure, scalable remote access to AWS environments.
-  - Improved access control and auditability for distributed teams.
-
-**AWS Services:**
-- "Client VPN Endpoint – Entry point for remote connections."
-• "Authentication Options – Supports Active Directory, SAML, and mutual certificate."
-• "Target Network – VPC or subnet where resources reside."
-• "Authorization Rules – Define who can access what."
-• "Route Tables – Control traffic flow from VPN clients."
-• "CloudWatch Metrics – Monitor connection health and usage."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.29454', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('0c39fc31-c1c8-48bd-8d95-cdf8a552d9ff', 'fc_resources_networking_resilence_strategies_disaster_recovery_strategies_md', 'fc_resources_networking_resilence_strategies_disaster_recovery_strategies_md', '**Disaster Recovery Strategies**
-
-DR strategies are plans for getting systems back online after a disaster. They define how quickly and how much data you can recover, and the architecture needed to achieve that.', '**Best Practices:**
-• Test DR plans regularly with simulated outages.
-• Use cross-region replication for critical data.
-• Document runbooks for recovery procedures.
-• Integrate DR with security and compliance frameworks.
-• Monitor replication and backup health continuously.
-
-**Key Insight:**
-- The more aggressive the RTO/RPO, the higher the cost and complexity.
-  - Automation reduces human error and speeds recovery.
-
-**Use Case:**
-- Meeting compliance requirements for financial transaction recovery.
-  - Ensuring minimal downtime for a global e-commerce platform.
-  - Protecting critical healthcare systems from data loss.
-
-**Results:**
-- Predictable recovery times and minimal data loss during disasters.
-  - Increased stakeholder confidence in business continuity.
-
-**AWS Services:**
-- "Backup and Restore – Periodic backups stored in AWS or offsite; lowest cost, highest RTO/RPO."
-• "Pilot Light – Minimal core infrastructure always running; scaled up during recovery."
-• "Warm Standby – Scaled-down but fully functional environment ready to scale up."
-• "Multi-Site Active/Active – Fully redundant environments in multiple regions; lowest RTO/RPO, highest cost."
-• "Data Replication – Continuous or scheduled replication to secondary sites."
-• "Automation and Orchestration – Scripts and tools to speed recovery."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.305846', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('1995a949-a398-4bf1-9d14-923e601c1807', 'fc_resources_observability_eventbridge_amazon_eventbridge_api_destinations_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_api_destinations_md', '**Amazon Eventbridge Api Destinations**
 
 - step-name:: Create API destination - step-description:: Specify endpoint URL, HTTP method, and rate limit. - step-importance:: Defines how EventBridge interacts with the API. - step-result:: API destination ready for use in rules. - step-pitfalls:: Incorrect endpoint or method causing failures. - step-traceability:: API destination configuration logs. - step-example:: POST to `https://api.example.com/orders`.', '- step-name:: Create API destination - step-description:: Specify endpoint URL, HTTP method, and rate limit. - step-importance:: Defines how EventBridge interacts with the API. - step-result:: API destination ready for use in rules. - step-pitfalls:: Incorrect endpoint or method causing failures. - step-traceability:: API destination configuration logs. - step-example:: POST to `https://api.example.com/orders`.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.773366', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5b4103e4-53f8-4bc2-bc3d-cf6641dc26b5', 'fc_resources_networking_resilence_strategies_high_availability_models_md', 'fc_resources_networking_resilence_strategies_high_availability_models_md', '**High Availability Models**
-
-High Availability means designing systems so they keep working even if parts fail. In AWS, this is done by having backups, using multiple locations, and setting up automatic switching when something goes wrong.', '**Best Practices:**
-• Distribute resources across multiple AZs or regions.
-• Automate failover and recovery processes.
-• Regularly test failover scenarios.
-
-**Key Insight:**
-- HA design is a trade-off between cost and recovery speed.
-  - AWS offers managed services with built-in HA features.
-
-**Use Case:**
-- Deploying a multi-AZ RDS database for automatic failover.
-  - Using an active-active architecture for a global API service.
-
-**Results:**
-- Reduced downtime and improved service reliability.
-  - Predictable recovery behavior during failures.
-
-**AWS Services:**
-- "Cold Standby – Backup system powered off until needed; low cost, slower recovery."
-• "Warm Standby – Scaled-down version of production running; faster recovery."
-• "Hot Standby – Fully redundant system running in parallel; instant failover."
-• "Multi-AZ Deployment – Resources duplicated across Availability Zones."
-• "Load Balancing – Distributes traffic to healthy instances."
-• "Health Checks – Automated monitoring to trigger failover."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.316197', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('a3c31f83-0002-4f7c-8e92-f76d0ea33de4', 'fc_resources_networking_resilence_strategies_incident_response_in_networking_md', 'fc_resources_networking_resilence_strategies_incident_response_in_networking_md', '**Incident Response In Networking**
-
-Incident response is about acting fast and methodically when something goes wrong in your AWS network—using monitoring, automation, and clear procedures to restore normal operations.', '**Best Practices:**
-• Maintain updated incident response playbooks.
-• Automate common containment and remediation actions.
-• Conduct regular incident response drills.
-• Integrate detection tools with centralized alerting.
-• Document all actions for compliance and learning.
-
-**Key Insight:**
-- Speed and clarity are critical—well-prepared playbooks save minutes that matter.
-  - Automation reduces human error during high-pressure incidents.
-
-**Use Case:**
-- Responding to a DDoS attack on a public API.
-  - Containing a compromised EC2 instance communicating with a malicious IP.
-  - Restoring connectivity after a misconfigured route table disrupts service.
-
-**Results:**
-- Reduced impact and faster recovery from network incidents.
-  - Improved readiness and confidence in handling future events.
-
-**AWS Services:**
-- "Detection Tools – CloudTrail, GuardDuty, VPC Flow Logs, and CloudWatch alarms."
-• "Playbooks – Predefined step-by-step response guides."
-• "Containment Actions – Isolating compromised resources or blocking malicious traffic."
-• "Eradication and Recovery – Removing threats and restoring services."
-• "Post-Incident Review – Analyzing root causes and improving processes."
-• "Automation – Lambda and EventBridge for rapid remediation."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.326636', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2cef366e-7729-42ac-a709-4f5582a1a525', 'fc_resources_networking_vpc_connectivity_services_aws_privatelink_deployment_md', 'fc_resources_networking_vpc_connectivity_services_aws_privatelink_deployment_md', '**Aws Privatelink Deployment**
-
-AWS PrivateLink lets you connect to services privately inside AWS. You set up a Network Load Balancer, create endpoints, and control access with security groups and IAM policies—keeping traffic off the public internet.', '**Best Practices:**
-• Use TLS for end-to-end encryption.
-• Restrict endpoint access with IAM and SG rules.
-• Enable private DNS for transparent service consumption.
-
-**Key Insight:**
-- PrivateLink isolates service access to AWS’s private network.
-  - It supports cross-account and cross-VPC connectivity without route table changes.
-
-**Use Case:**
-- Offering a SaaS API privately to customer VPCs.
-  - Accessing AWS services without internet exposure.
-  - Connecting to partner services securely.
-
-**Results:**
-- Secure, private connectivity to services.
-  - Reduced attack surface and compliance-friendly architecture.
-
-**AWS Services:**
-- "Network Load Balancer (NLB) – Fronts the service for PrivateLink access."
-• "VPC Endpoint Service – Publishes the service for PrivateLink consumers."
-• "Interface Endpoint – Consumer-side connection to the service."
-• "Security Groups – Control inbound and outbound traffic."
-• "Private DNS – Optional DNS integration for seamless access."
-• "IAM Policies – Restrict who can connect to the service."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.337067', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('42c2b8a1-6fb7-43d1-884f-c26515c79d67', 'fc_resources_networking_vpc_connectivity_services_aws_transit_gateway_md', 'fc_resources_networking_vpc_connectivity_services_aws_transit_gateway_md', '**Aws Transit Gateway**
-
-AWS Transit Gateway is like a central router in the cloud. It connects many networks—VPCs, accounts, and even on-premises—so they can talk to each other through one hub instead of many separate links.', '**Best Practices:**
-• Use separate TGW route tables for different environments (prod, dev).
-• Enable route propagation selectively to control traffic.
-• Monitor TGW metrics with CloudWatch.
-
-**Key Insight:**
-- TGW reduces complexity and centralizes control.
-  - It supports inter-region peering for global architectures.
-
-**Use Case:**
-- Connecting 20+ VPCs across multiple accounts without full mesh peering.
-  - Linking hybrid networks with Direct Connect and VPN through a single hub.
-
-**Results:**
-- Simplified network topology with centralized routing.
-  - Easier scaling and management of hybrid and multi-VPC networks.
-
-**AWS Services:**
-- "Transit Gateway – Central hub for network connectivity."
-• "Attachments – Connections from VPCs, VPNs, or Direct Connect to TGW."
-• "Route Tables – Control traffic flow between attachments."
-• "Propagation – Automatic route sharing between attachments."
-• "Peering – Connects TGWs across regions."
-• "Transit Gateway Network Manager – Monitors and manages TGW deployments."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.347579', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('958560a4-f154-4697-9943-a03e0eab4bd6', 'fc_resources_networking_vpc_connectivity_services_interface_endpoints_md', 'fc_resources_networking_vpc_connectivity_services_interface_endpoints_md', '**Interface Endpoints**
-
-An Interface Endpoint lets your private AWS network connect to services like EC2, KMS, or CloudWatch without using the internet. It uses a virtual network card to make the connection secure and private.', '**Best Practices:**
-• Restrict access using security groups and IAM policies.
-• Enable private DNS for seamless service integration.
-• Monitor endpoint traffic with VPC Flow Logs.
-
-**Key Insight:**
-- Interface endpoints extend PrivateLink to nearly all AWS services.
-  - They improve security and simplify compliance by avoiding public routing.
-
-**Use Case:**
-- Accessing AWS KMS from a private subnet without internet exposure.
-  - Connecting to a partner SaaS application via PrivateLink.
-
-**Results:**
-- Secure, private access to AWS services from VPC.
-  - Reduced attack surface and improved compliance posture.
-
-**AWS Services:**
-- "Interface Endpoint – ENI-based connection to AWS services."
-• "AWS PrivateLink – Enables private access to services across VPCs."
-• "Elastic Network Interface (ENI) – Virtual NIC used for endpoint traffic."
-• "Security Groups – Control traffic to/from the endpoint."
-• "DNS Integration – Optional private DNS name resolution."
-• "VPC – Network where the endpoint is deployed."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.358038', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('aa84174b-279c-4613-8ea9-f5383b617686', 'fc_resources_networking_vpc_connectivity_services_nat_gateway_and_instance_md', 'fc_resources_networking_vpc_connectivity_services_nat_gateway_and_instance_md', '**Nat Gateway And Instance**
-
-A NAT Gateway or NAT Instance lets private AWS resources connect out to the internet while staying hidden from incoming connections. The Gateway is managed by AWS and scales automatically; the Instance is self-managed and customizable.', '**Best Practices:**
-• Place NAT in a public subnet with an Elastic IP.
-• Use multiple NAT Gateways for multi-AZ resilience.
-• Monitor traffic and costs with VPC Flow Logs and CloudWatch.
-
-**Key Insight:**
-- NAT Gateways are simpler to operate but cost more at scale.
-  - NAT Instances offer flexibility but require patching and scaling management.
-
-**Use Case:**
-- Allowing private EC2 instances to download updates from the internet.
-  - Enabling private workloads to call external APIs securely.
-
-**Results:**
-- Secure outbound internet access for private subnets.
-  - Reduced attack surface compared to public-facing resources.
-
-**AWS Services:**
-- "NAT Gateway – AWS-managed, highly available, and scalable NAT service."
-• "NAT Instance – EC2 instance configured to perform NAT functions."
-• "Elastic IP – Public IP assigned to NAT for outbound traffic."
-• "Route Table – Directs private subnet traffic to NAT."
-• "Security Groups/NACLs – Control traffic to and from NAT."
-• "High Availability – Multi-AZ deployment for resilience."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.369091', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('25704a16-3cd9-419e-9549-3918aeed9401', 'fc_resources_networking_vpc_connectivity_services_peering_connection_planning_md', 'fc_resources_networking_vpc_connectivity_services_peering_connection_planning_md', '**Peering Connection Planning**
-
-Peering connection planning is about connecting VPCs so they can communicate directly, without going over the internet, while avoiding unused links and routing inefficiencies.', '**Best Practices:**
-• Plan CIDR ranges before creating peering connections.
-• Document all peering links and their purpose.
-• Monitor traffic to ensure links are used effectively.
-• Use tags for cost allocation and governance.
-
-**Key Insight:**
-- Peering is non-transitive—each connection is direct between two VPCs.
-  - CIDR planning is critical to avoid conflicts that block peering.
-
-**Use Case:**
-- Connecting development and production VPCs for shared services.
-  - Linking VPCs across accounts for partner integrations.
-
-**Results:**
-- Reliable, secure, and efficient inter-VPC communication.
-  - Reduced latency and cost compared to internet-based routing.
-
-**AWS Services:**
-- "VPC Peering Connection – Direct network link between two VPCs."
-• "CIDR Compatibility – Non-overlapping IP ranges required for peering."
-• "Routing Tables – Control traffic flow between peered VPCs."
-• "Security Groups and NACLs – Enforce access control for peered traffic."
-• "Cross-Region Peering – Connects VPCs in different AWS regions."
-• "Transit Gateway Alternative – Centralized hub for multiple VPC connections."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.379187', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('94515c5e-4572-4c33-96b8-93d5d6733466', 'fc_resources_networking_vpc_connectivity_services_vpc_gateway_endpoints_md', 'fc_resources_networking_vpc_connectivity_services_vpc_gateway_endpoints_md', '**Vpc Gateway Endpoints**
-
-A VPC Gateway Endpoint is a way to connect your private AWS network directly to services like S3 or DynamoDB. It avoids using the internet, making the connection safer and faster.', '**Best Practices:**
-• Use IAM policies to restrict access only through the endpoint.
-• Tag endpoints for cost allocation and audit tracking.
-• Validate route table entries to ensure correct traffic flow.
-
-**Key Insight:**
-- Gateway endpoints improve security posture by eliminating internet exposure.
-  - They reduce data transfer costs for supported services.
-
-**Use Case:**
-- Accessing S3 buckets from EC2 instances in private subnets without internet gateway.
-  - Enforcing IAM policies that restrict access only through the endpoint.
-
-**Results:**
-- Secure, private access to S3/DynamoDB.
-  - Reduced reliance on NAT Gateway and lower data transfer costs.
-
-**AWS Services:**
-- "Gateway Endpoint – A route table-based connection to S3 or DynamoDB."
-• "Prefix List – Defines target service IP ranges for routing."
-• "Route Table – Directs traffic to the endpoint."
-• "IAM Policies – Controls access to services via the endpoint."
-• "VPC – The network where the endpoint is deployed."
-• "S3/DynamoDB – Supported services for gateway endpoints."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.389613', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2c648362-36c0-45be-824f-00251a58d824', 'fc_resources_networking_vpc_connectivity_services_vpc_peering_md', 'fc_resources_networking_vpc_connectivity_services_vpc_peering_md', '**Vpc Peering**
-
-VPC Peering is a way to link two AWS networks so they can talk to each other privately. It doesn’t use the internet and works across accounts or regions. It’s good for simple connections but doesn’t support transitive routing.', '**Best Practices:**
-• Use non-overlapping CIDR blocks to avoid routing conflicts.
-• Tag peering connections for audit and cost tracking.
-• Monitor traffic with VPC Flow Logs.
-
-**Key Insight:**
-- VPC Peering is simple and cost-effective for direct links.
-  - It does not support transitive routing or centralized control.
-
-**Use Case:**
-- Connecting a shared services VPC to multiple application VPCs.
-  - Linking VPCs in different accounts for internal API communication.
-
-**Results:**
-- Secure, private communication between VPCs.
-  - Reduced reliance on public internet or NAT gateways.
-
-**AWS Services:**
-- "VPC Peering Connection – The link between two VPCs."
-• "Route Tables – Define traffic paths between VPCs."
-• "Security groups – Control traffic between peered resources."
-• "CIDR Blocks – Must not overlap between VPCs."
-• "Cross-Account Peering – Allows peering between different AWS accounts."
-• "Inter-Region Peering – Connects VPCs across AWS regions."', 'Networking', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.401065', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('3dac2f1c-35db-49c5-9988-592d19f3d3c6', 'fc_aws_exam_resources_observability_aws_automation_scheduling_md', 'fc_aws_exam_resources_observability_aws_automation_scheduling_md', '**Aws Automation Scheduling**
 
 - step-name:: Select scheduling mechanism - step-description:: Choose Maintenance Windows, EventBridge, or State Manager. - step-importance:: Matches scheduling type to task requirements. - step-result:: Appropriate scheduling method selected. - step-pitfalls:: Using time-based scheduling for event-driven needs. - step-traceability:: Scheduling configuration logs. - step-example:: Using EventBridge for real-time remediation triggers.', '- step-name:: Select scheduling mechanism - step-description:: Choose Maintenance Windows, EventBridge, or State Manager. - step-importance:: Matches scheduling type to task requirements. - step-result:: Appropriate scheduling method selected. - step-pitfalls:: Using time-based scheduling for event-driven needs. - step-traceability:: Scheduling configuration logs. - step-example:: Using EventBridge for real-time remediation triggers.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.624233', 0);
@@ -10153,14 +8710,1457 @@ A healthcare provider must process patient data under HIPAA regulations using se
 • "CloudTrail - Records API calls for auditing."
 • "Config ;; Tracks resource changes for compliance."
 • "Shield/WAF ;; Protects against DDoS and web attacks."', 'Development', '{}', 1.96, 1, 1, '2026-01-14 05:16:40.195381', '2026-01-15 05:16:40.195381', '2026-01-14 00:06:22.318782', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('b6ebfcad-1067-4f69-b117-6d8a37e7e50d', 'fc_resources_observability_ssm_aws_systems_manager_automation_md', 'fc_resources_observability_ssm_aws_systems_manager_automation_md', '**Aws Systems Manager Automation**
+
+- step-name:: Select or create SSM document - step-description:: Use AWS-managed runbooks or develop custom automation documents. - step-importance:: Provides the blueprint for automation. - step-result:: Document ready for execution. - step-pitfalls:: Syntax errors or unsupported actions. - step-traceability:: Document version control. - step-example:: Using `AWS-StopEC2Instance` managed document.', '- step-name:: Select or create SSM document - step-description:: Use AWS-managed runbooks or develop custom automation documents. - step-importance:: Provides the blueprint for automation. - step-result:: Document ready for execution. - step-pitfalls:: Syntax errors or unsupported actions. - step-traceability:: Document version control. - step-example:: Using `AWS-StopEC2Instance` managed document.', 'Troubleshooting and Optimization', '{}', 2.18, 1, 1, '2026-01-14 14:48:46.578451', '2026-01-15 14:48:46.578451', '2026-01-14 00:06:21.006202', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('8e272970-277c-4afa-838f-7c5d561bfecf', 'fc_resources_security_aws_governance_and_multi_account_aws_governance_and_multi_account_md', 'fc_resources_security_aws_governance_and_multi_account_aws_governance_and_multi_account_md', '**AWS Governance and Multi-Account**
 
 summary:: AWS Organizations allows programmatic or console-based creation and management of AWS accounts, grouping them into Organizational Units (OUs), and applying organization-wide policies such as Service Control Policies AWS. It integrates with security, compliance, and cost governance services, and supports delegated administration for distributed operations.', 'summary:: AWS Organizations allows programmatic or console-based creation and management of AWS accounts, grouping them into Organizational Units (OUs), and applying organization-wide policies such as Service Control Policies AWS. It integrates with security, compliance, and cost governance services, and supports delegated administration for distributed operations.', 'Security', '{}', 1.96, 1, 1, '2026-01-14 05:16:43.567202', '2026-01-15 05:16:43.567202', '2026-01-14 00:05:53.518705', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('6771336b-51cf-4b7a-beaf-f2a94b234e7d', 'fc_developer_associate_1_development_apps_api_gateway_integrations_md', 'fc_developer_associate_1_development_apps_api_gateway_integrations_md', '**API gateway integrations**
+
+API Gateway integrations define how APIs connect to backends—whether directly, through Lambda, or via mock responses. Like a translator between two languages, it ensures requests and responses are understood correctly. Reflect: do your APIs use the right integration type for their workload?', '**Best Practices:**
+• Use AWS_PROXY for Lambda flexibility.
+• Apply stage variables for environment routing.
+• Enforce validation with mapping templates.
+
+**Key Insights:**
+• Integration types define backend communication.
+• Stage variables simplify environment management.
+
+**Common Pitfalls:**
+• Avoid hardcoding environment configs; use stage variables.
+• Do not skip validation; invalid inputs cause failures.
+• Avoid ignoring throttling; APIs risk overload.
+
+**AWS Services/Tools:**
+• "AWS_PROXY integration;; - Passes full event object to Lambda."
+• "HTTP_PROXY integration;; - Direct backend forwarding."
+• "Mock integration;; - Simulates responses for testing."
+• "Stage variables - Route to environment-specific resources."
+• "Mapping templates - Transform requests/responses."', 'Development', '{}', 2.36, 6, 2, '2026-01-14 15:08:24.700374', '2026-01-20 15:08:24.700374', '2026-01-13 22:44:51.632024', 2);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('ad37f04c-7a6a-4c59-ada0-59752e1470de', 'fc_resources_networking_application_networking_aws_app_mesh_md', 'fc_resources_networking_application_networking_aws_app_mesh_md', '**Aws App Mesh**
+
+AWS App Mesh helps microservices talk to each other reliably and securely. It gives you tools to control traffic, see what’s happening between services, and enforce security—without changing your application code.', '**Best Practices:**
+• Use mTLS for all service-to-service communication.
+• Define clear routing rules for canary and blue/green deployments.
+• Integrate with CloudWatch, X-Ray, and Prometheus for observability.
+
+**Key Insight:**
+- App Mesh decouples service communication logic from application code.
+  - It enables fine-grained traffic shaping and zero-trust networking.
+
+**Use Case:**
+- Implementing canary or blue/green deployments for microservices.
+  - Enforcing mTLS encryption between services.
+  - Gaining visibility into service-to-service latency and errors.
+
+**Results:**
+- Reliable, secure, and observable service-to-service communication.
+  - Easier troubleshooting and controlled deployments.
+
+**AWS Services:**
+- "Virtual Service – Logical abstraction of a service."
+• "Virtual Node – Represents a specific task group or service instance."
+• "Virtual Router – Routes traffic between virtual services."
+• "Routes – Define traffic matching and forwarding rules."
+• "Envoy Proxy – Sidecar proxy that handles communication."
+• "Observability – Metrics, logs, and traces for service interactions."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.846167', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('04a2ef26-780c-4f8c-9ce6-77b0d45f204e', 'fc_resources_networking_application_networking_aws_cloud_map_md', 'fc_resources_networking_application_networking_aws_cloud_map_md', '**Aws Cloud Map**
+
+AWS Cloud Map keeps track of where your application’s resources are and how to reach them. It lets services find each other automatically, even if their locations change.', '**Best Practices:**
+• Use meaningful namespace and service names for clarity.
+• Leverage attributes for advanced routing logic.
+• Integrate health checks to remove unhealthy instances automatically.
+
+**Key Insight:**
+- Cloud Map reduces operational overhead by automating service discovery.
+  - It supports both DNS-based and API-based lookups.
+
+**Use Case:**
+- Service discovery for microservices in ECS or EKS.
+  - Dynamic endpoint resolution for multi-region deployments.
+  - Tracking metadata for resources to enable intelligent routing.
+
+**Results:**
+- Applications adapt automatically to infrastructure changes.
+  - Reduced downtime from manual endpoint updates.
+
+**AWS Services:**
+- "Namespace – Logical grouping of service names."
+• "Service – Logical representation of a resource or endpoint."
+• "Service Instance – Specific resource registered under a service."
+• "Attributes – Metadata describing service instances."
+• "Health Checks – Monitor instance availability."
+• "Integration – Works with ECS, EKS, EC2, and on-premises resources."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.858211', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('918aa213-93c8-4da3-a112-64d14bfd0e75', 'fc_resources_networking_application_networking_amazon_api_gateway_md', 'fc_resources_networking_application_networking_amazon_api_gateway_md', '**Amazon Api Gateway**
+
+API Gateway acts as the front door for your applications to access data, business logic, or functionality from your backend services. It handles traffic management, authorization, and monitoring, letting you focus on your APIs instead of infrastructure.', '**Best Practices:**
+• Use throttling and caching to improve performance and protect backends.
+• Implement least-privilege access with IAM and authorizers.
+• Use stages for dev, test, and prod with separate configurations.
+
+**Key Insight:**
+- API Gateway abstracts API management, scaling, and security.
+  - It supports multiple protocols and integration patterns.
+
+**Use Case:**
+- Exposing microservices securely to external clients.
+  - Providing a unified API layer for multiple backend systems.
+  - Enabling real-time chat or IoT communication with WebSockets.
+
+**Results:**
+- Secure, scalable API endpoints with minimal operational overhead.
+  - Improved developer productivity and API governance.
+
+**AWS Services:**
+- "REST API – Traditional request/response API model."
+• "HTTP API – Lower-latency, cost-effective API option for HTTP workloads."
+• "WebSocket API – Real-time, bidirectional communication."
+• "Integration Types – AWS Lambda, HTTP endpoints, AWS services."
+• "Stages and Deployments – Versioning and environment separation."
+• "Security – IAM, Cognito, Lambda authorizers, API keys."
+• "Monitoring – CloudWatch metrics, execution logs, X-Ray tracing."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.868998', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('77592a0d-5023-4dfb-b944-6f51cf9358aa', 'fc_resources_networking_application_networking_elastic_load_balancer_selection_md', 'fc_resources_networking_application_networking_elastic_load_balancer_selection_md', '**Elastic Load Balancer Selection**
+
+ELB selection is about matching the right load balancer type to your application’s traffic patterns, protocols, and performance goals.', '**Best Practices:**
+• Match ELB type to workload protocol and routing needs.
+• Enable cross-zone load balancing for even traffic distribution.
+• Monitor ELB metrics in CloudWatch.
+• Use HTTPS listeners with TLS termination for security.
+
+**Key Insight:**
+- Each ELB type is optimized for specific traffic patterns and protocols.
+  - Target group health checks are critical for availability.
+
+**Use Case:**
+- Using ALB for microservices with path-based routing.
+  - Using NLB for high-throughput TCP workloads.
+  - Using GLB to insert security appliances into traffic flow.
+
+**Results:**
+- Improved application availability and scalability.
+  - Optimized routing and performance for each workload type.
+
+**AWS Services:**
+- "Application Load Balancer (ALB) – Layer 7, HTTP/HTTPS, advanced routing, WebSockets, HTTP/2."
+• "Network Load Balancer (NLB) – Layer 4, TCP/UDP, ultra-low latency, static IPs."
+• "Gateway Load Balancer (GLB) – Layer 3, deploys and scales virtual appliances inline."
+• "Classic Load Balancer (CLB) – Legacy, supports Layer 4 and Layer 7, limited features."
+• "Target Groups – Logical grouping of endpoints for routing."
+• "Listeners – Define protocol and port for incoming traffic."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.87915', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2397fcb7-fa44-4a17-ba0a-9cc521a90a78', 'fc_resources_networking_network_foundations_cidr_planning_md', 'fc_resources_networking_network_foundations_cidr_planning_md', '**Cidr Planning**
+
+CIDR planning is the process of choosing non-overlapping IP ranges that allow for future growth, efficient routing, and integration with other networks.', '**Best Practices:**
+• Reserve larger blocks for future expansion.
+• Use IPAM for centralized tracking.
+• Document CIDR allocations in a shared repository.
+• Avoid using public IP ranges internally.
+
+**Key Insight:**
+- Overlapping CIDRs block VPC peering and complicate routing.
+  - IPAM simplifies multi-account, multi-region IP management.
+
+**Use Case:**
+- Designing a multi-VPC architecture with Transit Gateway.
+  - Integrating AWS VPCs with on-premises networks via Direct Connect or VPN.
+
+**Results:**
+- Conflict-free, scalable network addressing plan.
+  - Simplified routing and integration.
+
+**AWS Services:**
+- "VPC CIDR Block – Primary IP range for a VPC."
+• "Secondary CIDR Block – Additional IP ranges for expansion."
+• "Subnet CIDR – Subdivisions of the VPC CIDR for workload segmentation."
+• "IP Address Management (IPAM) – AWS service for centralized IP planning."
+• "Overlapping CIDR Detection – Prevents peering and TGW conflicts."
+• "Route Table Design – Aligns with CIDR segmentation."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.023821', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('634daba6-e65a-4a7e-ad21-c16ec69e693b', 'fc_resources_networking_application_networking_elastic_load_balancer_types_md', 'fc_resources_networking_application_networking_elastic_load_balancer_types_md', '**Elastic Load Balancer Types**
+
+"AWS ELB spreads traffic across resources to improve availability and scalability. There are different types for different needs: ALB for HTTP/HTTPS, NLB for TCP/UDP, GLB for Layer 3, and CLB as a legacy option."', '**Best Practices:**
+• Use the right ELB type for the protocol and performance needs.
+• Enable cross-zone load balancing for even traffic distribution.
+• Monitor ELB metrics in CloudWatch.
+
+**Key Insight:**
+- Each ELB type is optimized for specific OSI layers and use cases.
+  - Target group health checks are critical for availability.
+
+**Use Case:**
+- Using ALB to route API requests based on URL paths.
+  - Using NLB for ultra-low latency TCP traffic.
+  - Using GLB to insert security appliances into traffic flow.
+
+**Results:**
+- Improved application availability and scalability.
+  - Optimized routing and performance for specific workloads.
+
+**AWS Services:**
+- "Application Load Balancer (ALB) – Operates at Layer 7 (HTTP/HTTPS), supports advanced routing, WebSockets, and HTTP/2."
+• "Network Load Balancer (NLB) – Operates at Layer 4 (TCP/UDP), optimized for high performance and static IPs."
+• "Gateway Load Balancer (GLB) – Operates at Layer 3, designed for deploying, scaling, and managing virtual appliances."
+• "Classic Load Balancer (CLB) – Legacy option supporting Layer 4 and Layer 7, limited features."
+• "Target Groups – Logical groupings of targets for routing."
+• "Listeners – Define protocol and port for incoming connections."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.889822', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('4189496a-674b-4f35-97e3-8b9c83c68861', 'fc_resources_networking_application_networking_service_discovery_with_cloud_map_md', 'fc_resources_networking_application_networking_service_discovery_with_cloud_map_md', '**Service Discovery With Cloud Map**
+
+Service Discovery with Cloud Map lets your applications find each other automatically, even when IPs or endpoints change, by using DNS or API lookups.', '**Best Practices:**
+• Use meaningful namespace and service names.
+• Leverage attributes for advanced routing logic.
+• Integrate health checks to remove unhealthy instances automatically.
+• Combine with App Mesh for service-to-service security and observability.
+
+**Key Insight:**
+- Cloud Map reduces operational overhead by automating endpoint updates.
+  - It supports both DNS-based and API-based lookups for flexibility.
+
+**Use Case:**
+- Dynamic service discovery for ECS or EKS workloads.
+  - Multi-region endpoint resolution for global applications.
+  - Metadata-driven routing for microservices.
+
+**Results:**
+- Applications adapt automatically to infrastructure changes.
+  - Reduced downtime from manual endpoint updates.
+
+**AWS Services:**
+- "Namespace – Logical grouping of service names."
+• "Service – Logical representation of a resource or endpoint."
+• "Service Instance – Specific resource registered under a service."
+• "Attributes – Metadata describing service instances."
+• "Health Checks – Monitor instance availability."
+• "Integration – Works with ECS, EKS, EC2, and on-premises resources."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.900048', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('3f581c94-99c2-4bd8-8394-b7361e8b1c12', 'fc_resources_networking_edge_networking_services_aws_global_accelerator_md', 'fc_resources_networking_edge_networking_services_aws_global_accelerator_md', '**Aws Global Accelerator**
+
+AWS Global Accelerator speeds up global application access by using AWS’s private network. It gives you fixed IPs, checks endpoint health, and routes users to the best-performing region.', '**Best Practices:**
+• Deploy endpoints in multiple regions for resilience.
+• Use health checks with low thresholds for quick failover.
+• Adjust traffic dials gradually to shift load.
+
+**Key Insight:**
+- Global Accelerator is protocol-agnostic and works for both HTTP and non-HTTP workloads.
+  - It improves availability by automatically routing around unhealthy endpoints.
+
+**Use Case:**
+- Improving latency for a multi-region web application.
+  - Providing static IPs for clients while distributing traffic globally.
+  - Failing over between regions during outages.
+
+**Results:**
+- Lower latency and higher availability for global users.
+  - Simplified client configuration with static IPs.
+
+**AWS Services:**
+- "Static IP Addresses – Two fixed IPs for global entry points."
+• "Accelerator – The resource that directs traffic to endpoint groups."
+• "Endpoint Groups – Regional targets for traffic distribution."
+• "Traffic Dials – Control percentage of traffic sent to each region."
+• "Health Checks – Monitor endpoint availability and performance."
+• "AWS Global Network – Private backbone for optimized routing."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.91072', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('4d68c3e1-2b9a-46fb-b42d-c04af757168c', 'fc_resources_networking_edge_networking_services_amazon_route_53_md', 'fc_resources_networking_edge_networking_services_amazon_route_53_md', '**Amazon Route 53**
+
+Route 53 translates human-friendly domain names into IP addresses and routes traffic based on rules you define. It can register domains, route traffic to AWS or external resources, and check endpoint health.', '**Best Practices:**
+• Use health checks with failover routing for high availability.
+• Leverage alias records to avoid hardcoding IPs.
+• Combine latency-based routing with CloudFront for global performance.
+
+**Key Insight:**
+- Route 53 integrates tightly with AWS services like CloudFront, ELB, and S3.
+  - It supports advanced routing strategies for performance and resilience.
+
+**Use Case:**
+- Directing users to the nearest AWS region for low latency.
+  - Failing over to a backup site during outages.
+  - Distributing traffic between multiple environments.
+
+**Results:**
+- Reliable, performant DNS resolution with intelligent routing.
+  - Reduced downtime through automated failover.
+
+**AWS Services:**
+- "Hosted Zone – Container for DNS records for a domain."
+• "Record Set – DNS entry mapping a name to an IP or resource."
+• "Routing Policies – Latency-based, weighted, failover, geolocation, geoproximity, and multivalue answer."
+• "Health Checks – Monitor endpoint health for routing decisions."
+• "Domain Registration – Purchase and manage domain names."
+• "Alias Records – AWS-specific DNS entries pointing to AWS resources."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.920612', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('9f1b1c71-b513-4079-af5e-ba45d7bd8c4a', 'fc_resources_networking_edge_networking_services_cloudfront_md', 'fc_resources_networking_edge_networking_services_cloudfront_md', '**Cloudfront**
+
+CloudFront speeds up content delivery by storing copies closer to users. It works for websites, videos, APIs, and more, while adding security features like DDoS protection.', '**Best Practices:**
+• Use origin failover for high availability.
+• Configure cache policies to balance freshness and performance.
+• Enable HTTPS with ACM certificates.
+
+**Key Insight:**
+- CloudFront reduces latency and offloads origin servers.
+  - It supports both static and dynamic content with fine-grained caching control.
+
+**Use Case:**
+- Delivering a global website with low latency.
+  - Streaming video content to worldwide audiences.
+  - Accelerating API responses for mobile applications.
+
+**Results:**
+- Faster content delivery and improved user experience.
+  - Reduced load on origin infrastructure.
+
+**AWS Services:**
+- "Edge Locations – Global network points for caching and delivery."
+• "Origin – Source of content (e.g., S3 bucket, HTTP server, ALB)."
+• "Distribution – Configuration that defines how CloudFront delivers content."
+• "Cache Behavior – Rules for caching and request handling."
+• "Invalidation – Process to remove cached objects before expiration."
+• "Security Integrations – AWS WAF, Shield, and ACM for HTTPS."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.93037', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('47fe91a8-70ad-43c2-bc5d-2aea6d58ab55', 'fc_resources_networking_hybrid_connectivity_services_aws_cloud_wan_md', 'fc_resources_networking_hybrid_connectivity_services_aws_cloud_wan_md', '**Aws Cloud Wan**
+
+AWS Cloud WAN links your cloud and on-premises networks into one global system. It uses software-defined networking to manage routing, apply security rules, and monitor performance from a single place.', '**Best Practices:**
+• Use network segments to isolate workloads (e.g., dev, prod, compliance).
+• Define routing policies based on business and security requirements.
+• Monitor attachments and segment health via CloudWatch.
+
+**Key Insight:**
+- Cloud WAN simplifies global network operations with centralized control.
+  - It supports segmentation, policy enforcement, and visibility across regions.
+
+**Use Case:**
+- Connecting multiple VPCs across regions with unified routing and security.
+  - Integrating on-premises data centers into a global AWS network fabric.
+
+**Results:**
+- Unified global network with simplified routing and policy control.
+  - Improved operational efficiency and security posture.
+
+**AWS Services:**
+- "Core Network – Logical container for global routing and policy control."
+• "Network Segments – Isolated routing domains for separation of environments."
+• "Attachments – Connections to VPCs, TGWs, or VPNs."
+• "Routing Policies – Define allowed traffic flows between segments."
+• "Cloud WAN Dashboard – Centralized management interface."
+• "CloudWatch Metrics – Monitor performance and routing health."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.9401', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('725ec425-eef0-435e-8624-918dd9190221', 'fc_resources_networking_hybrid_connectivity_services_aws_direct_connect_md', 'fc_resources_networking_hybrid_connectivity_services_aws_direct_connect_md', '**Aws Direct Connect**
+
+AWS Direct Connect is a private line between your data center and AWS. It avoids the internet, giving you faster, safer, and more reliable access to cloud resources. It’s great for big data, sensitive info, and hybrid systems.', '**Best Practices:**
+• Use redundant connections or LAG for high availability.
+• Monitor BGP sessions and CloudWatch metrics.
+• Tag interfaces and connections for cost tracking.
+
+**Key Insight:**
+- Direct Connect improves performance and security for hybrid architectures.
+  - It supports both public and private routing via virtual interfaces.
+
+**Use Case:**
+- Connecting a financial institution’s data center to AWS for secure transaction processing.
+  - Supporting hybrid analytics workloads with high-volume data transfer.
+
+**Results:**
+- Reliable, low-latency connectivity to AWS.
+  - Enhanced security posture and reduced internet exposure.
+
+**AWS Services:**
+- "Direct Connect Location – AWS facility where the connection terminates."
+• "Customer Router – On-premises device initiating the connection."
+• "Virtual Interface (VIF) – Logical interface for public or private routing."
+• "Link Aggregation Group (LAG) – Combines multiple connections for higher bandwidth."
+• "Border Gateway Protocol (BGP) – Routing protocol used for path selection."
+• "CloudWatch Metrics – Monitor connection health and throughput."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.949746', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('c5bcd691-e1f5-4c19-a320-cc842c3a1fae', 'fc_resources_networking_hybrid_connectivity_services_aws_site_to_site_vpn_md', 'fc_resources_networking_hybrid_connectivity_services_aws_site_to_site_vpn_md', '**Aws Site To Site Vpn**
+
+AWS Site-to-Site VPN is a secure tunnel that connects your office or data center to AWS. It uses encryption to protect your data and works over the internet. It’s a fast way to set up hybrid cloud access.', '**Best Practices:**
+• Use dual tunnels for high availability.
+• Monitor tunnel status and latency with CloudWatch.
+• Rotate pre-shared keys periodically.
+
+**Key Insight:**
+- VPN is cost-effective and fast to deploy for hybrid access.
+  - AWS supports both static and dynamic routing for flexibility.
+
+**Use Case:**
+- Connecting a branch office to AWS for secure access to cloud-hosted applications.
+  - Enabling encrypted communication between legacy systems and AWS services.
+
+**Results:**
+- Secure, encrypted communication between AWS and on-premises.
+  - Flexible hybrid access without dedicated infrastructure.
+
+**AWS Services:**
+- "Virtual Private Gateway (VGW) – AWS endpoint for VPN termination."
+• "Customer Gateway (CGW) – On-premises device initiating the VPN."
+• "IPsec Tunnel – Encrypted communication channel."
+• "Routing Options – Static or dynamic (BGP) routing."
+• "CloudWatch Metrics – Monitor tunnel health and performance."
+• "High Availability – Dual tunnels for redundancy."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.960069', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('51dcc65b-31e5-4f54-82e4-691a7d8cd9b2', 'fc_resources_networking_hybrid_connectivity_services_cloud_wan_architecture_md', 'fc_resources_networking_hybrid_connectivity_services_cloud_wan_architecture_md', '**Cloud Wan Architecture**
+
+Cloud WAN lets you design and operate a global SD-WAN with AWS as the backbone, combining multiple connectivity types into a single, centrally managed network.', '**Best Practices:**
+• Plan segments and routing policies before deployment.
+• Use tags and naming conventions for attachments.
+• Integrate with Direct Connect for predictable performance.
+• Monitor traffic patterns to optimize routing.
+
+**Key Insight:**
+- Cloud WAN abstracts complex routing into a single policy-driven model.
+  - Segmentation allows secure multi-tenant or multi-environment designs.
+
+**Use Case:**
+- Connecting multiple regional VPCs and on-premises sites into a unified network.
+  - Enforcing consistent routing and security policies globally.
+  - Simplifying hybrid connectivity for multinational enterprises.
+
+**Results:**
+- Simplified global network operations.
+  - Consistent security and routing across all locations.
+
+**AWS Services:**
+- "Core Network – Logical representation of the global network."
+• "Core Network Policy – Defines routing, segmentation, and security rules."
+• "Attachments – Connections from VPCs, VPNs, or Direct Connect to the core network."
+• "Segments – Isolated routing domains for separating environments or tenants."
+• "Transit Gateway Integration – Connects existing TGWs into the Cloud WAN fabric."
+• "Monitoring and Logging – CloudWatch and VPC Flow Logs for visibility."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.969287', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('c1a6da4f-b847-4011-917f-24dc2a961d95', 'fc_resources_networking_network_foundations_cidr_and_subnetting_md', 'fc_resources_networking_network_foundations_cidr_and_subnetting_md', '**Cidr And Subnetting**
+
+CIDR is a way to define IP ranges using a slash and number. It replaces old IP classes and lets you control how many addresses you use. Subnetting breaks a network into smaller parts to organize devices and improve routing.', '**Best Practices:**
+• Use /24 subnets for clear segmentation and compatibility.
+• Reserve IP ranges for future growth and peering.
+• Document subnet purpose and routing rules.
+
+**Key Insight:**
+- CIDR enables flexible IP planning beyond legacy classes.
+  - Subnetting improves routing efficiency and security isolation.
+
+**Use Case:**
+- Creating public and private subnets in a VPC for tiered architecture.
+  - Allocating CIDR blocks across multiple VPCs to avoid overlap.
+
+**Results:**
+- Organized, scalable IP structure with clear routing paths.
+  - Improved security and performance through subnet isolation.
+
+**AWS Services:**
+- "CIDR Notation – Format like 10.0.0.0/16 that defines IP block size."
+• "Subnet – Logical division of a network for grouping hosts."
+• "Subnet Mask – Determines which part of IP is network vs host."
+• "Routing Table – Directs traffic between subnets and networks."
+• "VPC – AWS container for subnets and CIDR blocks."
+• "IP Address Manager (IPAM) – AWS service for tracking IP allocations."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.03243', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('12e7d26a-f700-4b2d-b2b5-feb1ffe23f69', 'fc_resources_networking_network_foundations_ip_addressing_models_md', 'fc_resources_networking_network_foundations_ip_addressing_models_md', '**Ip Addressing Models**
+
+IP addressing is how devices get unique numbers to communicate. IPv4 uses 32-bit numbers, often in dotted format. IPv6 uses longer 128-bit hexadecimal numbers. AWS uses private IP ranges to keep traffic secure and organized.', '**Best Practices:**
+• Use non-overlapping private ranges across VPCs.
+• Document IP plans and CIDR blocks for auditability.
+• Enable IPv6 only where needed to reduce complexity.
+
+**Key Insight:**
+- IP models affect routing, security, and scalability.
+  - AWS supports dual-stack deployments with both IPv4 and IPv6.
+
+**Use Case:**
+- Assigning private IPs to EC2 instances in a VPC for internal communication.
+  - Using IPv6 for scalable, internet-facing workloads with global reach.
+
+**Results:**
+- Clear, scalable IP plan supporting secure communication.
+  - Reduced routing errors and improved audit traceability.
+
+**AWS Services:**
+- "IPv4 – 32-bit address format using dotted decimal notation."
+• "IPv6 – 128-bit address format using hexadecimal and colons."
+• "RFC 1918 Private Ranges – Reserved IPv4 blocks for internal use."
+• "Public IP – Routable on the internet."
+• "Private IP – Used within internal networks."
+• "CIDR Notation – Format for defining IP blocks and subnet masks."
+• "IP Classes – Legacy classification (A, B, C) based on range."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.041571', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('1c6ae936-354b-4ad7-9c4c-d0f77ec5299a', 'fc_resources_networking_hybrid_connectivity_services_hybrid_network_md', 'fc_resources_networking_hybrid_connectivity_services_hybrid_network_md', '**Hybrid Network**
+
+A hybrid network links your local systems to the cloud. It lets you run some parts of your app on-premises and others in AWS. This setup helps with latency, security, and using existing infrastructure while expanding to the cloud.', '**Best Practices:**
+• Use redundant VPN tunnels or Direct Connect links for failover.
+• Monitor hybrid traffic with CloudWatch and Flow Logs.
+• Encrypt data in transit using IPsec or TLS.
+
+**Key Insight:**
+- Hybrid networks allow gradual cloud adoption without full migration.
+  - AWS offers multiple options to match bandwidth, security, and routing needs.
+
+**Use Case:**
+- Connecting a corporate data center to AWS for hybrid analytics workloads.
+  - Providing secure remote access to AWS-hosted applications for field teams.
+
+**Results:**
+- Seamless integration between cloud and on-premises systems.
+  - Improved flexibility and control over workload placement.
+
+**AWS Services:**
+- "AWS Direct Connect – Dedicated private link between on-premises and AWS."
+• "Site-to-Site VPN – Encrypted IPsec tunnel for secure connectivity."
+• "Client VPN – Secure remote access for users."
+• "Transit Gateway – Central hub for hybrid and multi-VPC routing."
+• "Cloud WAN – Global SD-WAN orchestration across AWS and data centers."
+• "Route Tables – Define traffic paths between cloud and on-premises."
+• "Virtual Private Gateway – VPN termination point in AWS."
+• "Customer Gateway – On-premises VPN endpoint."
+• "PrivateLink – Secure service access without internet exposure."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.982406', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('8fdd1ac5-2b1a-40fd-80a3-7449d50df384', 'fc_resources_networking_network_design_patterns_multi_tier_architecture_md', 'fc_resources_networking_network_design_patterns_multi_tier_architecture_md', '**Multi Tier Architecture**
+
+Multi-Tier Architecture is a way of organizing an application into separate layers, each with its own role. The presentation layer handles user interaction, the logic layer processes data and rules, and the data layer stores information. This separation improves security and makes systems easier to manage.', '**Best Practices:**
+• Use separate security groups for each tier with least privilege rules.
+• Place data tier in private subnets with no direct internet access.
+• Use NACLs to add an extra layer of subnet-level security.
+
+**Key Insight:**
+- Layer separation reduces attack surface and improves fault isolation.
+  - AWS networking features map naturally to tier boundaries.
+
+**Use Case:**
+- Deploying a web application with a public-facing ALB in the presentation tier, EC2 instances in a private logic tier, and RDS in a private data tier.
+  - Isolating sensitive data in a private subnet accessible only from the application tier.
+
+**Results:**
+- Improved security posture and easier scaling of individual tiers.
+  - Clear separation of responsibilities for development and operations teams.
+
+**AWS Services:**
+- "Presentation Layer – User interface and client-facing components."
+• "Logic Layer – Application servers, APIs, and business rules."
+• "Data Layer – Databases and storage systems."
+• "Security Groups – Control inbound/outbound traffic per tier."
+• "Subnets – Network segmentation for each layer."
+• "Load Balancers – Distribute traffic to presentation or logic tiers."
+• "Routing Tables – Define allowed communication paths between tiers."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:54.994611', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('17f041cd-eb75-4935-bc63-75a00491075e', 'fc_resources_networking_network_design_patterns_multi_vpc_architecture_md', 'fc_resources_networking_network_design_patterns_multi_vpc_architecture_md', '**Multi Vpc Architecture**
+
+Multi-VPC Architecture is a way to split your cloud network into separate, isolated sections. Each VPC can host its own resources and security settings. This helps protect applications, control traffic, and meet compliance needs.', '**Best Practices:**
+• Use non-overlapping CIDR blocks to avoid routing conflicts.
+• Centralize shared services in a dedicated VPC.
+• Monitor inter-VPC traffic with VPC Flow Logs.
+
+**Key Insight:**
+- Multi-VPC design reduces risk of lateral movement in case of compromise.
+  - AWS offers multiple connectivity options to link VPCs securely.
+
+**Use Case:**
+- Isolating development, staging, and production environments into separate VPCs.
+  - Hosting workloads for different business units in separate VPCs with controlled interconnectivity.
+
+**Results:**
+- Improved security isolation and compliance alignment.
+  - Flexible scaling and independent lifecycle management per VPC.
+
+**AWS Services:**
+- "VPC – Isolated virtual network in AWS."
+• "VPC Peering – Direct private connection between two VPCs."
+• "AWS Transit Gateway – Central hub for connecting multiple VPCs."
+• "PrivateLink – Secure service access between VPCs without internet."
+• "Route Tables – Define allowed traffic paths between VPCs."
+• "Security Groups and NACLs – Control inbound/outbound traffic at instance and subnet levels."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.005005', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5a43f156-32eb-46c1-87ad-040730af744f', 'fc_resources_networking_network_design_patterns_network_topologies_md', 'fc_resources_networking_network_design_patterns_network_topologies_md', '**Network Topologies**
+
+A network topology is the layout of how devices connect and communicate. It affects how data moves, how failures are handled, and how scalable the system is. AWS uses virtual topologies to manage cloud networks.', '**Best Practices:**
+• Document topology diagrams with clear node roles and links.
+• Align topology with workload type and failure domains.
+• Use logical segmentation to simplify routing and security.
+
+**Key Insight:**
+- Topology impacts routing complexity, fault isolation, and scalability.
+  - AWS services like Transit Gateway and Cloud WAN align with hub-and-spoke.
+
+**Use Case:**
+- Using hub-and-spoke with AWS Transit Gateway to connect multiple VPCs.
+  - Implementing full mesh VPN between critical regions for high availability.
+
+**Results:**
+- Predictable routing behavior and fault isolation.
+  - Scalable and auditable network design.
+
+**AWS Services:**
+- "Hub and Spoke – Central hub connects to multiple spokes; preferred for AWS Transit Gateway."
+• "Full Mesh – Every node connects to every other; high redundancy, high complexity."
+• "Partial Mesh – Selected nodes interconnect; balances resilience and cost."
+• "Ring – Nodes form a closed loop; predictable paths, vulnerable to single breaks."
+• "Tree – Hierarchical branching; scalable, but root-dependent."
+• "Bus – Single backbone; simple but prone to collisions."
+• "Point to Point – Direct link between two nodes; low latency, limited scope."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.014149', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('44f22d9d-b51b-40be-997a-861e11ebe6ab', 'fc_resources_networking_network_foundations_osi_and_tcp_and_ip_models_md', 'fc_resources_networking_network_foundations_osi_and_tcp_and_ip_models_md', '**Osi And Tcp And Ip Models**
+
+The OSI model has seven layers that describe how data moves from one device to another. The TCP/IP model is simpler with four layers and is used in real networks. AWS uses these ideas in its virtual networking services.', '**Best Practices:**
+• Map AWS services to OSI/TCP-IP layers for better troubleshooting.
+• Use consistent terminology across teams.
+• Train staff on both models for shared understanding.
+
+**Key Insight:**
+- OSI is a teaching and design tool; TCP/IP is the operational standard.
+  - AWS services span multiple layers, often abstracting lower ones.
+
+**Use Case:**
+- Troubleshooting latency by identifying the affected layer.
+  - Designing AWS architectures with clear separation of concerns.
+
+**Results:**
+- Improved troubleshooting and design clarity.
+  - Better communication between technical teams.
+
+**AWS Services:**
+- "OSI Model – Seven layers: Physical, Data Link, Network, Transport, Session, Presentation, Application."
+• "TCP/IP Model – Four layers: Link, Internet, Transport, Application."
+• "Layer Mapping – OSI layers 1–2 map to TCP/IP Link; OSI 3 to Internet; OSI 4 to Transport; OSI 5–7 to Application."
+• "Protocols – Examples: HTTP, TCP, UDP, IP, Ethernet."
+• "AWS Services Mapping – ELB (Transport/Application), VPC routing (Network), Direct Connect (Link)."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.053981', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('304091f0-ab16-484e-aec4-bbe0262a695b', 'fc_resources_networking_network_foundations_route_table_design_md', 'fc_resources_networking_network_foundations_route_table_design_md', '**Route Table Design**
+
+A route table is like a map for your network. It tells data where to go based on its destination address. Good design ensures that data takes the right path quickly and securely.', '**Best Practices:**
+• Document all routes and their purpose.
+• Avoid overly broad 0.0.0.0/0 routes unless necessary.
+• Test routing changes in a staging environment before production.
+• Use explicit subnet associations to avoid accidental routing changes.
+
+**Key Insight:**
+- Clear route segmentation improves security and simplifies troubleshooting.
+  - Overlapping CIDRs can cause routing conflicts and unpredictable behavior.
+
+**Use Case:**
+- Isolating public and private subnets by associating them with different route tables.
+  - Directing inter-VPC traffic through a [[Transit Gateway]] for centralized control.
+
+**Results:**
+- Predictable and secure traffic flows.
+  - Easier troubleshooting and change management.
+  - Scalable routing architecture that supports growth.
+
+**AWS Services:**
+- "Main Route Table – The default routing table for a VPC; automatically associated with subnets unless overridden."
+• "Custom Route Tables – User-defined tables for specific subnet routing needs."
+• "Routes – Destination CIDR blocks mapped to targets."
+• "Targets – Gateways, peering connections, NAT devices, or network interfaces that handle traffic."
+• "Route Propagation – Automatic route updates from VPN or Transit Gateway."
+• "Blackhole Routes – Routes with invalid targets, indicating unreachable destinations."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.063277', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('cf69e8ba-3db5-47bb-8185-b92cd0a76393', 'fc_resources_networking_network_security_services_aws_firewall_manager_md', 'fc_resources_networking_network_security_services_aws_firewall_manager_md', '**Aws Firewall Manager**
+
+AWS Firewall Manager lets you set and enforce firewall rules across all your AWS accounts from one place. It works with WAF, Shield Advanced, Network Firewall, and security groups to keep policies consistent.', '**Best Practices:**
+• Define clear policy scopes to avoid unintended enforcement.
+• Regularly review compliance reports.
+• Combine Firewall Manager with tagging strategies for targeted enforcement.
+
+**Key Insight:**
+- Firewall Manager reduces operational overhead and enforces security consistency.
+  - It integrates with AWS Organizations for multi-account governance.
+
+**Use Case:**
+- Enforcing WAF rules across all CloudFront distributions in an organization.
+  - Applying Network Firewall policies to all VPCs in specific accounts.
+  - Ensuring Shield Advanced protection on all internet-facing resources.
+
+**Results:**
+- Consistent firewall policy enforcement across AWS environments.
+  - Reduced configuration drift and improved compliance posture.
+
+**AWS Services:**
+- "Security Policy – Defines the firewall rules and scope of enforcement."
+• "Policy Scope – Determines which accounts, resources, and regions are covered."
+• "Resource Compliance – Monitors resources for adherence to policies."
+• "Integration Services – WAF, Shield Advanced, Network Firewall, Security Groups."
+• "AWS Organizations – Enables multi-account policy management."
+• "Compliance Dashboard – Centralized view of policy status."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.073136', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('989c6ddc-d622-4bc1-b013-5f775c8107aa', 'fc_resources_networking_network_security_services_aws_network_firewall_md', 'fc_resources_networking_network_security_services_aws_network_firewall_md', '**Aws Network Firewall**
+
+AWS Network Firewall protects your VPC at the network level. It can block, allow, or inspect traffic based on rules, helping secure workloads from unwanted or malicious network activity.', '**Best Practices:**
+• Use centralized rule groups for consistency across VPCs.
+• Enable logging for audit and incident response.
+• Test rules in staging before production deployment.
+
+**Key Insight:**
+- Network Firewall complements WAF by operating at lower network layers.
+  - It supports both stateless and stateful inspection for flexible control.
+
+**Use Case:**
+- Enforcing outbound traffic restrictions for compliance.
+  - Blocking known malicious IP ranges at the VPC perimeter.
+  - Inspecting traffic for intrusion detection/prevention.
+
+**Results:**
+- Enhanced VPC security posture with controlled traffic flows.
+  - Improved compliance with regulatory requirements.
+
+**AWS Services:**
+- "Firewall Policy – Defines rule groups and default actions."
+• "Rule Groups – Sets of rules for stateless or stateful inspection."
+• "Stateless Rules – Evaluate individual packets without connection context."
+• "Stateful Rules – Track connection state for deeper inspection."
+• "Logging Configuration – Sends traffic logs to CloudWatch, S3, or Kinesis."
+• "Endpoint – VPC attachment point for firewall traffic inspection."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.084198', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('0446ef2c-f5aa-48c3-9a91-d54d7a220169', 'fc_resources_networking_network_security_services_aws_shield_md', 'fc_resources_networking_network_security_services_aws_shield_md', '**Aws Shield**
+
+AWS Shield protects AWS applications from DDoS attacks. The Standard tier is always on and free, while Advanced adds more detection, mitigation, and 24/7 response support.', '**Best Practices:**
+• Combine Shield with AWS WAF for multi-layer defense.
+• Enable CloudWatch alarms for DDoS metrics.
+• Use Shield Advanced for workloads with strict uptime SLAs.
+
+**Key Insight:**
+- Shield Standard is sufficient for many workloads, but Advanced is valuable for high-risk, high-visibility applications.
+  - Integration with AWS WAF enhances Layer 7 protection.
+
+**Use Case:**
+- Protecting a public-facing API from volumetric DDoS attacks.
+  - Safeguarding a global e-commerce site during peak sales events.
+
+**Results:**
+- Reduced downtime and impact from DDoS events.
+  - Improved resilience for internet-facing applications.
+
+**AWS Services:**
+- "Shield Standard – Automatic protection against common network and transport layer DDoS attacks."
+• "Shield Advanced – Enhanced detection, mitigation, cost protection, and DDoS Response Team (DRT) access."
+• "Integration Points – Works with CloudFront, Route 53, ALB/NLB, and Global Accelerator."
+• "Attack Vectors – SYN/ACK floods, UDP reflection, HTTP floods."
+• "Metrics and Reports – CloudWatch metrics and detailed attack diagnostics."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.095327', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('90c02652-efcc-4418-a539-e7adc723ce32', 'fc_resources_networking_network_security_services_aws_waf_md', 'fc_resources_networking_network_security_services_aws_waf_md', '**Aws Waf**
+
+AWS WAF is a firewall for your web apps. It blocks malicious requests, filters traffic, and protects against attacks like SQL injection or cross-site scripting.', '**Best Practices:**
+• Start with AWS Managed Rules and refine with custom rules.
+• Use rate-based rules to mitigate brute-force attacks.
+• Regularly review logs to adjust filtering.
+
+**Key Insight:**
+- WAF provides fine-grained control over HTTP/S traffic.
+  - Managed rules accelerate deployment and reduce maintenance.
+
+**Use Case:**
+- Blocking SQL injection attempts on a public API.
+  - Limiting requests from abusive IP addresses.
+  - Filtering traffic by geographic location.
+
+**Results:**
+- Reduced exposure to web exploits.
+  - Improved application availability and security posture.
+
+**AWS Services:**
+- "Web ACL – Collection of rules applied to a resource."
+• "Rules and Rule Groups – Define conditions for allowing, blocking, or counting requests."
+• "Managed Rule Groups – Preconfigured rules from AWS or partners."
+• "Custom Rules – User-defined conditions for filtering."
+• "Rate-Based Rules – Limit requests from specific IPs."
+• "Integration Points – CloudFront, ALB, API Gateway, AppSync."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.105869', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('6d200d01-2c07-47a6-8e85-a838d830106b', 'fc_resources_networking_network_security_services_security_group_design_patterns_md', 'fc_resources_networking_network_security_services_security_group_design_patterns_md', '**Security Group Design Patterns**
+
+A Security Group is like a virtual firewall for your cloud resources. It decides what kind of traffic can come in or go out, based on rules you set.', '**Best Practices:**
+• Apply least privilege—only open required ports and protocols.
+• Use descriptive names and tags for SGs.
+• Regularly audit and remove unused rules.
+• Group rules logically by function or tier.
+
+**Key Insight:**
+- SGs are stateful, so return traffic is automatically allowed.
+  - Using SG references improves maintainability in dynamic scaling environments.
+
+**Use Case:**
+- Isolating database servers so they only accept traffic from application servers.
+  - Allowing SSH access only from a bastion host SG.
+
+**Results:**
+- Clear, maintainable, and secure network access control.
+  - Reduced attack surface and easier audits.
+
+**AWS Services:**
+- "Inbound Rules – Define allowed incoming traffic by protocol, port, and source."
+• "Outbound Rules – Define allowed outgoing traffic by protocol, port, and destination."
+• "Self-Referencing SGs – Allow communication between resources using the same SG."
+• "Referenced SGs – Allow traffic from resources in another SG."
+• "Rule Evaluation – All rules are evaluated with an implicit deny for anything not explicitly allowed."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.126382', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('4257ac42-e58d-4498-8f95-bdbdfd720d8f', 'fc_resources_networking_network_security_services_traffic_inspection_strategies_md', 'fc_resources_networking_network_security_services_traffic_inspection_strategies_md', '**Traffic Inspection Strategies**
+
+Traffic inspection is about looking inside network flows—at the packet or session level—to detect malicious activity, troubleshoot issues, and enforce security policies.', '**Best Practices:**
+• Scope inspection to critical workloads to reduce overhead.
+• Use Gateway Load Balancer for scalable appliance deployment.
+• Encrypt mirrored traffic in transit.
+• Regularly review inspection rules and signatures.
+
+**Key Insight:**
+- Deep inspection provides richer security data but can impact performance.
+  - Combining metadata and packet-level inspection offers a balanced approach.
+
+**Use Case:**
+- Detecting data exfiltration attempts.
+  - Troubleshooting application latency caused by network issues.
+  - Enforcing compliance with industry-specific traffic policies.
+
+**Results:**
+- Enhanced threat detection and compliance visibility.
+  - Faster troubleshooting of network issues.
+
+**AWS Services:**
+- "Traffic Mirroring – Captures and forwards network traffic for analysis."
+• "AWS Network Firewall – Stateful inspection and intrusion prevention."
+• "IDS/IPS Appliances – Detect and block malicious traffic patterns."
+• "Gateway Load Balancer – Deploys and scales virtual appliances inline."
+• "VPC Flow Logs – Provides metadata for traffic analysis."
+• "TLS Inspection – Decrypts and inspects encrypted traffic where permitted."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.137426', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('70db1e3b-2325-4a18-8ccf-7a2d2af04f7f', 'fc_resources_networking_network_security_services_traffic_mirroring_md', 'fc_resources_networking_network_security_services_traffic_mirroring_md', '**Traffic Mirroring**
+
+Traffic Mirroring copies network traffic from AWS resources so you can analyze it with security or monitoring tools. It helps detect threats, troubleshoot issues, and meet compliance requirements.', '**Best Practices:**
+• Apply filters to capture only relevant traffic.
+• Use dedicated monitoring appliances to avoid impacting production workloads.
+• Encrypt mirrored traffic in transit.
+
+**Key Insight:**
+- Traffic Mirroring provides packet-level visibility, unlike Flow Logs.
+  - It can impact performance and incur costs for high-volume traffic.
+
+**Use Case:**
+- Capturing suspicious traffic for forensic analysis.
+  - Monitoring application performance at the packet level.
+  - Meeting compliance requirements for network visibility.
+
+**Results:**
+- Enhanced network visibility for security and troubleshooting.
+  - Improved detection of anomalies and threats.
+
+**AWS Services:**
+- "Mirror Source – ENI from which traffic is captured."
+• "Mirror Target – ENI or Network Load Balancer that receives mirrored traffic."
+• "Mirror Filter – Rules defining which traffic to capture."
+• "Traffic Mirror Session – Configuration linking source, target, and filter."
+• "Monitoring Appliance – Tool or service analyzing mirrored traffic."
+• "VPC – Network environment where mirroring is configured."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.148611', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('af4a44be-95bf-4cf4-b509-66c00d85a9ae', 'fc_resources_networking_network_security_services_zero_trust_networking_md', 'fc_resources_networking_network_security_services_zero_trust_networking_md', '**Zero Trust Networking**
+
+Zero Trust Networking eliminates the idea of a trusted internal network. It enforces identity-based access controls, encryption, and continuous verification for all connections.', '**Best Practices:**
+• Enforce least privilege with IAM policies and SG rules.
+• Use encryption in transit for all connections.
+• Integrate monitoring tools like GuardDuty and Security Hub.
+• Apply microsegmentation to limit lateral movement.
+• Regularly review and rotate credentials.
+
+**Key Insight:**
+- Zero Trust shifts security from network location to identity and context.
+  - Continuous verification is essential—authentication is not a one-time event.
+
+**Use Case:**
+- Protecting sensitive APIs from unauthorized internal access.
+  - Enforcing strict access controls for multi-account architectures.
+  - Securing hybrid connectivity with identity-based policies.
+
+**Results:**
+- Reduced attack surface and minimized impact of breaches.
+  - Stronger compliance posture for regulated workloads.
+
+**AWS Services:**
+- "Identity and Access Management (IAM) – Central to enforcing least privilege."
+• "Security Groups (SG) and NACLs – Restrict traffic to explicitly allowed flows."
+• "PrivateLink – Provides private connectivity without exposing services to the internet."
+• "AWS WAF – Protects applications from malicious HTTP/S traffic."
+• "mTLS – Ensures mutual authentication between services."
+• "Continuous Monitoring – Detects anomalies and enforces adaptive policies."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.160405', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('440efdb2-c604-4601-a107-7c5343caf6a4', 'fc_resources_networking_operational_excellence_change_management_in_networking_md', 'fc_resources_networking_operational_excellence_change_management_in_networking_md', '**Change Management In Networking**
+
+Change management is the process of controlling how and when network changes happen, so they are safe, documented, and reversible if needed.', '**Best Practices:**
+• Use version control for all network configuration files.
+• Test changes in staging before production rollout.
+• Maintain clear rollback procedures.
+• Automate change validation where possible.
+
+**Key Insight:**
+- Structured change processes reduce outages and security incidents.
+  - Rollback readiness is critical for high-availability environments.
+
+**Use Case:**
+- Updating VPC route tables to integrate a new Transit Gateway.
+  - Modifying Security Group rules for a production workload under compliance constraints.
+
+**Results:**
+- Reduced risk of service disruption.
+  - Improved compliance and audit readiness.
+  - Faster recovery from failed changes.
+
+**AWS Services:**
+- "Change Request (CR) – Formal proposal describing the change, rationale, and scope."
+• "Impact Analysis – Assessment of potential effects on services, security, and compliance."
+• "Approval Workflow – Stakeholder review and sign-off before implementation."
+• "Change Window – Scheduled time for applying changes to minimize disruption."
+• "Rollback Plan – Predefined steps to revert changes if issues occur."
+• "Post-Change Review – Evaluation of outcomes and lessons learned."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.171966', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('728a6edc-7add-47e5-af65-84486aaafd61', 'fc_resources_networking_operational_excellence_cloud_financial_management_md', 'fc_resources_networking_operational_excellence_cloud_financial_management_md', '**Cloud Financial Management**
+
+CFM ensures that every dollar spent on AWS networking supports business goals, using monitoring, governance, and optimization to control costs and improve ROI.', '**Best Practices:**
+• Tag all network resources with cost center and environment.
+• Review Cost Explorer monthly for anomalies.
+• Set budgets and alerts for high-cost services like NAT Gateways.
+• Integrate CFM with architecture reviews.
+
+**Key Insight:**
+- Visibility is the first step—optimization follows.
+  - Tagging and governance are essential for accurate cost attribution.
+
+**Use Case:**
+- Tracking network spend for a multi-account AWS Organization.
+  - Setting budgets for data transfer and NAT Gateway usage.
+  - Forecasting costs for a new multi-region architecture.
+
+**Results:**
+- Predictable and controlled network spending.
+  - Improved accountability for cost drivers.
+
+**AWS Services:**
+- "Cost Allocation Tags – Assign ownership and purpose to resources."
+• "Budgets and Alerts – Monitor spend against thresholds."
+• "Cost Explorer – Analyze historical and current spend patterns."
+• "Forecasting – Predict future costs based on usage trends."
+• "Optimization Initiatives – Identify and implement savings opportunities."
+• "Chargeback/Showback Models – Attribute costs to teams or projects."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.181727', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('b461f72b-6ffa-44c2-9832-19a2757a4f6a', 'fc_resources_networking_operational_excellence_cost_optimization_md', 'fc_resources_networking_operational_excellence_cost_optimization_md', '**Cost Optimization**
+
+Cost optimization is about making your AWS network efficient—removing waste, using the right services, and tracking spend to align with business goals.', '**Best Practices:**
+• Regularly audit network resources for unused or underutilized assets.
+• Use gateway endpoints for AWS service access where possible.
+• Tag all resources for cost allocation and governance.
+• Set budgets and alerts to detect anomalies early.
+
+**Key Insight:**
+- Small configuration changes can yield significant savings.
+  - Continuous monitoring is essential to sustain cost efficiency.
+
+**Use Case:**
+- Reducing NAT Gateway charges by replacing with gateway endpoints.
+  - Decommissioning unused VPC peering connections.
+  - Consolidating traffic through a Transit Gateway for efficiency.
+
+**Results:**
+- Lower AWS networking costs without sacrificing service quality.
+  - Improved visibility into cost drivers.
+
+**AWS Services:**
+- "Idle Resource Cleanup – Identify and remove unused Elastic IPs, NAT Gateways, and load balancers."
+• "Gateway Endpoints – Use for S3 and DynamoDB to avoid NAT Gateway data processing charges."
+• "Traffic Flow Optimization – Minimize cross-region and internet-bound traffic."
+• "Tagging for Cost Allocation – Assign cost center tags to track usage."
+• "Monitoring and Alerts – Use budgets and cost anomaly detection."
+• "Service Selection – Choose the most cost-effective connectivity option (e.g., TGW vs. peering)."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.193013', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('36295501-9d7a-4ab5-8491-094e44ccd1a5', 'fc_resources_networking_operational_excellence_governance_and_monitoring_md', 'fc_resources_networking_operational_excellence_governance_and_monitoring_md', '**Governance And Monitoring**
+
+Governance sets the rules; monitoring checks that they’re followed. Together, they keep AWS networking environments secure, compliant, and efficient.', '**Best Practices:**
+• Define clear governance policies aligned with compliance frameworks.
+• Automate compliance checks with AWS Config rules.
+• Centralize monitoring dashboards for cross-account visibility.
+• Integrate alerts with incident response workflows.
+• Regularly review governance policies for relevance.
+
+**Key Insight:**
+- Governance without monitoring is blind; monitoring without governance is aimless.
+  - Automation improves both enforcement and detection.
+
+**Use Case:**
+- Enforcing compliance with network security policies.
+  - Detecting unauthorized changes to VPC configurations.
+  - Monitoring network performance and availability.
+
+**Results:**
+- Consistent compliance and security posture.
+  - Faster detection and resolution of issues.
+
+**AWS Services:**
+- "AWS Config – Tracks configuration changes and compliance against rules."
+• "CloudWatch – Monitors metrics, logs, and events for operational health."
+• "CloudTrail – Records API calls for auditing and forensics."
+• "Security Hub – Aggregates security findings across AWS accounts."
+• "Trusted Advisor – Provides best practice checks for cost, performance, and security."
+• "AWS Organizations – Centralizes governance across multiple accounts."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.203814', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('af59f9a2-8633-4cb4-8d98-294a8ab22584', 'fc_resources_networking_operational_excellence_latency_reduction_strategies_md', 'fc_resources_networking_operational_excellence_latency_reduction_strategies_md', '**Latency Reduction Strategies**
+
+Reducing latency means making your applications respond faster by optimizing network paths, caching data closer to users, and minimizing processing delays.', '**Best Practices:**
+• Deploy workloads in multiple regions close to users.
+• Use caching to reduce repeated data fetches.
+• Optimize DNS resolution with Route 53 latency-based routing.
+• Minimize cross-region calls in latency-sensitive paths.
+• Monitor latency metrics continuously.
+
+**Key Insight:**
+- Latency reduction often requires both network and application-level optimizations.
+  - AWS edge services can significantly reduce round-trip times.
+
+**Use Case:**
+- Improving response times for a global SaaS platform.
+  - Reducing lag in multiplayer gaming.
+  - Accelerating API calls for mobile applications.
+
+**Results:**
+- Faster response times and improved user experience.
+  - Increased application adoption and retention.
+
+**AWS Services:**
+- "Edge Locations – Deploy workloads closer to users via CloudFront or Local Zones."
+• "Global Accelerator – Route traffic over AWS’s private backbone for faster delivery."
+• "Caching Layers – Use CloudFront, ElastiCache, or API Gateway caching."
+• "Direct Connect – Provide dedicated, low-latency links to AWS."
+• "Placement groups – Keep tightly coupled instances physically close."
+• "Multi-Region Deployment – Serve users from the nearest AWS Region."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.214104', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('9a1f4bab-f9c5-4155-9056-90bf354e4f87', 'fc_resources_networking_operational_excellence_network_automation_patterns_md', 'fc_resources_networking_operational_excellence_network_automation_patterns_md', '**Network Automation Patterns**
+
+Network automation patterns use AWS services and scripts to manage networking tasks automatically, ensuring speed, accuracy, and compliance.', '**Best Practices:**
+• Start with read-only detection before enabling automated remediation.
+• Version-control all automation scripts and templates.
+• Test automation in staging before production rollout.
+• Use tagging to scope automation targets.
+• Document automation workflows for auditability.
+
+**Key Insight:**
+- Automation enforces standards at scale without slowing down delivery.
+  - Event-driven patterns enable near real-time remediation.
+
+**Use Case:**
+- Automatically removing unused security group rules.
+  - Enforcing tagging policies on network resources.
+  - Scaling Transit Gateway attachments based on traffic load.
+
+**Results:**
+- Faster, more consistent network operations.
+  - Reduced manual effort and operational risk.
+
+**AWS Services:**
+- "Event-Driven Automation – Trigger actions based on CloudWatch Events or EventBridge rules."
+• "Configuration Compliance – Use AWS Config to detect and remediate non-compliant resources."
+• "Infrastructure as Code (IaC) – Manage network resources with CloudFormation, CDK, or Terraform."
+• "Lambda Functions – Execute custom logic for network changes or remediation."
+• "Continuous Monitoring – Automate alerts and responses to network anomalies."
+• "Self-Healing Patterns – Automatically replace or reconfigure unhealthy components."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.224769', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('ccb0ebcb-335e-47a5-8b13-7659aa173a16', 'fc_resources_networking_operational_excellence_network_optimization_md', 'fc_resources_networking_operational_excellence_network_optimization_md', '**Network Optimization**
+
+Network optimization means tuning your AWS environment so data moves faster, more reliably, and at lower cost. It combines design patterns, service selection, and continuous monitoring.', '**Best Practices:**
+• Use placement groups for tightly coupled workloads.
+• Enable enhanced networking on EC2 instances.
+• Monitor network metrics and adjust configurations proactively.
+• Use caching layers like CloudFront for static and dynamic content.
+• Minimize cross-region traffic unless necessary.
+
+**Key Insight:**
+- Network optimization is an ongoing process, not a one-time setup.
+  - AWS offers multiple services to address different performance bottlenecks.
+
+**Use Case:**
+- Reducing latency for a real-time analytics platform.
+  - Increasing throughput for data replication between regions.
+  - Optimizing API response times for global users.
+
+**Results:**
+- Lower latency, higher throughput, and improved user experience.
+  - Reduced network costs through efficient routing.
+
+**AWS Services:**
+- "Placement groups – Control instance placement for low-latency communication."
+• "Enhanced Networking – Use Elastic Network Adapter (ENA) or Intel VF for higher throughput."
+• "Global Accelerator – Route traffic over AWS’s private backbone."
+• "CloudFront – Cache and deliver content closer to users."
+• "VPC Endpoints – Reduce latency and cost for AWS service access."
+• "Transit Gateway – Optimize inter-VPC and hybrid routing."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.234966', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('c3d75f32-bd14-433d-966a-4703c474ceb8', 'fc_resources_networking_operational_excellence_performance_benchmarking_md', 'fc_resources_networking_operational_excellence_performance_benchmarking_md', '**Performance Benchmarking**
+
+Performance benchmarking tests your AWS network to see how fast, stable, and reliable it is, providing a baseline for optimization and troubleshooting.', '**Best Practices:**
+• Establish clear performance baselines.
+• Use synthetic tests during off-peak hours to avoid impact.
+• Automate benchmarking as part of CI/CD pipelines.
+• Compare results across multiple test runs for accuracy.
+
+**Key Insight:**
+- Benchmarking provides objective data for performance tuning.
+  - Continuous benchmarking detects regressions early.
+
+**Use Case:**
+- Validating network performance before production launch.
+  - Comparing performance across AWS regions.
+  - Troubleshooting degraded application responsiveness.
+
+**Results:**
+- Verified network performance against SLAs.
+  - Data-driven decisions for optimization.
+
+**AWS Services:**
+- "Throughput Testing – Measures maximum data transfer rates."
+• "Latency Measurement – Tracks round-trip time between endpoints."
+• "Jitter Analysis – Evaluates variability in packet delay."
+• "Packet Loss Detection – Identifies dropped packets affecting performance."
+• "Synthetic Testing – Simulates traffic to measure performance under load."
+• "Monitoring Integration – Uses CloudWatch, VPC Flow Logs, and third-party tools."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.247522', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('dc3ae0ec-0fd9-461e-ae9f-bf13750dda4b', 'fc_resources_networking_operational_excellence_resilience_testing_md', 'fc_resources_networking_operational_excellence_resilience_testing_md', '**Resilience Testing**
+
+Resilience testing is about proving your system can survive trouble. It uses planned experiments to simulate failures and confirm that recovery processes work as intended.', '**Best Practices:**
+• Start with low-risk tests and increase complexity over time.
+• Automate resilience tests where possible.
+• Document and review results to improve processes.
+• Involve cross-functional teams in planning and execution.
+• Align tests with business-critical SLAs.
+
+**Key Insight:**
+- Resilience is built through preparation, not reaction.
+  - Testing in production-like environments yields the most accurate results.
+
+**Use Case:**
+- Ensuring a multi-region application fails over seamlessly.
+  - Validating that backups restore within acceptable timeframes.
+  - Testing the impact of losing a critical dependency.
+
+**Results:**
+- Verified ability to recover from failures within defined RTO/RPO.
+  - Increased confidence in system reliability.
+
+**AWS Services:**
+- "Chaos Engineering – Introducing controlled failures to test system behavior."
+• "Failover Testing – Verifying automatic switch to backup systems."
+• "Disaster Recovery Drills – Simulating large-scale outages."
+• "Load and Stress Testing – Pushing systems beyond normal limits."
+• "RTO/RPO Validation – Ensuring recovery meets business requirements."
+• "Monitoring and Alerting – Observing system behavior during tests."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.258815', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5d6e5438-54fc-43f0-a6b1-4a677a20e448', 'fc_resources_networking_operational_excellence_security_controls_in_vpc_md', 'fc_resources_networking_operational_excellence_security_controls_in_vpc_md', '**Security Controls In Vpc**
+
+VPC security controls combine AWS features like security groups, NACLs, firewalls, and monitoring tools to protect workloads from threats while enabling authorized communication.', '**Best Practices:**
+• Apply least privilege to all security group and NACL rules.
+• Use VPC endpoints for private AWS service access.
+• Enable Flow Logs for all VPCs and subnets.
+• Regularly review and prune unused rules.
+• Integrate with AWS Firewall Manager for multi-account governance.
+
+**Key Insight:**
+- Combining multiple security controls reduces the attack surface.
+  - Monitoring and logging are as important as access restrictions.
+
+**Use Case:**
+- Restricting database access to only application servers.
+  - Blocking outbound traffic to unauthorized IP ranges.
+  - Monitoring for unusual traffic patterns.
+
+**Results:**
+- Hardened VPC environment with reduced risk of unauthorized access.
+  - Improved compliance with security standards.
+
+**AWS Services:**
+- "Security Groups – Stateful, instance-level firewalls controlling inbound/outbound traffic."
+• "Network ACLs (NACLs) – Stateless, subnet-level traffic filters."
+• "VPC Endpoints – Private connections to AWS services without internet exposure."
+• "AWS Network Firewall – Stateful inspection and intrusion prevention at VPC perimeter."
+• "Traffic Mirroring – Packet-level visibility for analysis."
+• "Flow Logs – Capture metadata about network traffic for auditing."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.271202', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('50a89f6f-8992-4cc0-8783-3aad00b7326e', 'fc_resources_networking_operational_excellence_vpc_best_practices_md', 'fc_resources_networking_operational_excellence_vpc_best_practices_md', '**Vpc Best Practices**
+
+Following VPC best practices helps you build a secure, reliable, and scalable AWS network. It involves careful IP planning, subnet design, security layers, and monitoring.', '**Best Practices:**
+• Reserve IP space for future subnets and peering.
+• Use least privilege in security groups and NACLs.
+• Enable Flow Logs for all VPCs and subnets.
+• Deploy redundant NAT Gateways for high availability.
+• Tag resources for cost allocation and governance.
+
+**Key Insight:**
+- Good VPC design reduces operational risk and simplifies scaling.
+  - Automation ensures consistency across environments.
+
+**Use Case:**
+- Designing a multi-tier application with separate subnets for web, app, and database layers.
+  - Implementing hybrid connectivity with secure routing and monitoring.
+
+**Results:**
+- Secure, scalable, and maintainable VPC architecture.
+  - Easier troubleshooting and compliance reporting.
+
+**AWS Services:**
+- "CIDR Planning – Allocate non-overlapping ranges for future growth."
+• "Subnet Segmentation – Separate public, private, and isolated workloads."
+• "Routing Design – Use route tables and gateways for controlled traffic flow."
+• "Security Layers – Apply security groups, NACLs, and firewall rules."
+• "Monitoring and Logging – Enable VPC Flow Logs and CloudWatch metrics."
+• "Automation – Use IaC tools for repeatable deployments."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.282172', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('3f74f145-1512-490d-a223-d77d7b617366', 'fc_resources_networking_remote_access_services_aws_client_vpn_md', 'fc_resources_networking_remote_access_services_aws_client_vpn_md', '**Aws Client Vpn**
+
+AWS Client VPN lets users connect securely to AWS from anywhere. It uses encrypted tunnels and identity checks to protect access. It’s useful for remote work and accessing private cloud systems.', '**Best Practices:**
+• Use SAML or Active Directory for centralized identity management.
+• Define least privilege authorization rules per user group.
+• Monitor usage and connection metrics regularly.
+
+**Key Insight:**
+- Client VPN supports granular access control and integrates with identity providers.
+  - It simplifies remote access without exposing public interfaces.
+
+**Use Case:**
+- Allowing remote developers to access internal APIs hosted in private subnets.
+  - Enabling contractors to securely connect to AWS resources without exposing public endpoints.
+
+**Results:**
+- Secure, scalable remote access to AWS environments.
+  - Improved access control and auditability for distributed teams.
+
+**AWS Services:**
+- "Client VPN Endpoint – Entry point for remote connections."
+• "Authentication Options – Supports Active Directory, SAML, and mutual certificate."
+• "Target Network – VPC or subnet where resources reside."
+• "Authorization Rules – Define who can access what."
+• "Route Tables – Control traffic flow from VPN clients."
+• "CloudWatch Metrics – Monitor connection health and usage."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.29454', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('0c39fc31-c1c8-48bd-8d95-cdf8a552d9ff', 'fc_resources_networking_resilence_strategies_disaster_recovery_strategies_md', 'fc_resources_networking_resilence_strategies_disaster_recovery_strategies_md', '**Disaster Recovery Strategies**
+
+DR strategies are plans for getting systems back online after a disaster. They define how quickly and how much data you can recover, and the architecture needed to achieve that.', '**Best Practices:**
+• Test DR plans regularly with simulated outages.
+• Use cross-region replication for critical data.
+• Document runbooks for recovery procedures.
+• Integrate DR with security and compliance frameworks.
+• Monitor replication and backup health continuously.
+
+**Key Insight:**
+- The more aggressive the RTO/RPO, the higher the cost and complexity.
+  - Automation reduces human error and speeds recovery.
+
+**Use Case:**
+- Meeting compliance requirements for financial transaction recovery.
+  - Ensuring minimal downtime for a global e-commerce platform.
+  - Protecting critical healthcare systems from data loss.
+
+**Results:**
+- Predictable recovery times and minimal data loss during disasters.
+  - Increased stakeholder confidence in business continuity.
+
+**AWS Services:**
+- "Backup and Restore – Periodic backups stored in AWS or offsite; lowest cost, highest RTO/RPO."
+• "Pilot Light – Minimal core infrastructure always running; scaled up during recovery."
+• "Warm Standby – Scaled-down but fully functional environment ready to scale up."
+• "Multi-Site Active/Active – Fully redundant environments in multiple regions; lowest RTO/RPO, highest cost."
+• "Data Replication – Continuous or scheduled replication to secondary sites."
+• "Automation and Orchestration – Scripts and tools to speed recovery."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.305846', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5b4103e4-53f8-4bc2-bc3d-cf6641dc26b5', 'fc_resources_networking_resilence_strategies_high_availability_models_md', 'fc_resources_networking_resilence_strategies_high_availability_models_md', '**High Availability Models**
+
+High Availability means designing systems so they keep working even if parts fail. In AWS, this is done by having backups, using multiple locations, and setting up automatic switching when something goes wrong.', '**Best Practices:**
+• Distribute resources across multiple AZs or regions.
+• Automate failover and recovery processes.
+• Regularly test failover scenarios.
+
+**Key Insight:**
+- HA design is a trade-off between cost and recovery speed.
+  - AWS offers managed services with built-in HA features.
+
+**Use Case:**
+- Deploying a multi-AZ RDS database for automatic failover.
+  - Using an active-active architecture for a global API service.
+
+**Results:**
+- Reduced downtime and improved service reliability.
+  - Predictable recovery behavior during failures.
+
+**AWS Services:**
+- "Cold Standby – Backup system powered off until needed; low cost, slower recovery."
+• "Warm Standby – Scaled-down version of production running; faster recovery."
+• "Hot Standby – Fully redundant system running in parallel; instant failover."
+• "Multi-AZ Deployment – Resources duplicated across Availability Zones."
+• "Load Balancing – Distributes traffic to healthy instances."
+• "Health Checks – Automated monitoring to trigger failover."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.316197', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('a3c31f83-0002-4f7c-8e92-f76d0ea33de4', 'fc_resources_networking_resilence_strategies_incident_response_in_networking_md', 'fc_resources_networking_resilence_strategies_incident_response_in_networking_md', '**Incident Response In Networking**
+
+Incident response is about acting fast and methodically when something goes wrong in your AWS network—using monitoring, automation, and clear procedures to restore normal operations.', '**Best Practices:**
+• Maintain updated incident response playbooks.
+• Automate common containment and remediation actions.
+• Conduct regular incident response drills.
+• Integrate detection tools with centralized alerting.
+• Document all actions for compliance and learning.
+
+**Key Insight:**
+- Speed and clarity are critical—well-prepared playbooks save minutes that matter.
+  - Automation reduces human error during high-pressure incidents.
+
+**Use Case:**
+- Responding to a DDoS attack on a public API.
+  - Containing a compromised EC2 instance communicating with a malicious IP.
+  - Restoring connectivity after a misconfigured route table disrupts service.
+
+**Results:**
+- Reduced impact and faster recovery from network incidents.
+  - Improved readiness and confidence in handling future events.
+
+**AWS Services:**
+- "Detection Tools – CloudTrail, GuardDuty, VPC Flow Logs, and CloudWatch alarms."
+• "Playbooks – Predefined step-by-step response guides."
+• "Containment Actions – Isolating compromised resources or blocking malicious traffic."
+• "Eradication and Recovery – Removing threats and restoring services."
+• "Post-Incident Review – Analyzing root causes and improving processes."
+• "Automation – Lambda and EventBridge for rapid remediation."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.326636', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2cef366e-7729-42ac-a709-4f5582a1a525', 'fc_resources_networking_vpc_connectivity_services_aws_privatelink_deployment_md', 'fc_resources_networking_vpc_connectivity_services_aws_privatelink_deployment_md', '**Aws Privatelink Deployment**
+
+AWS PrivateLink lets you connect to services privately inside AWS. You set up a Network Load Balancer, create endpoints, and control access with security groups and IAM policies—keeping traffic off the public internet.', '**Best Practices:**
+• Use TLS for end-to-end encryption.
+• Restrict endpoint access with IAM and SG rules.
+• Enable private DNS for transparent service consumption.
+
+**Key Insight:**
+- PrivateLink isolates service access to AWS’s private network.
+  - It supports cross-account and cross-VPC connectivity without route table changes.
+
+**Use Case:**
+- Offering a SaaS API privately to customer VPCs.
+  - Accessing AWS services without internet exposure.
+  - Connecting to partner services securely.
+
+**Results:**
+- Secure, private connectivity to services.
+  - Reduced attack surface and compliance-friendly architecture.
+
+**AWS Services:**
+- "Network Load Balancer (NLB) – Fronts the service for PrivateLink access."
+• "VPC Endpoint Service – Publishes the service for PrivateLink consumers."
+• "Interface Endpoint – Consumer-side connection to the service."
+• "Security Groups – Control inbound and outbound traffic."
+• "Private DNS – Optional DNS integration for seamless access."
+• "IAM Policies – Restrict who can connect to the service."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.337067', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('42c2b8a1-6fb7-43d1-884f-c26515c79d67', 'fc_resources_networking_vpc_connectivity_services_aws_transit_gateway_md', 'fc_resources_networking_vpc_connectivity_services_aws_transit_gateway_md', '**Aws Transit Gateway**
+
+AWS Transit Gateway is like a central router in the cloud. It connects many networks—VPCs, accounts, and even on-premises—so they can talk to each other through one hub instead of many separate links.', '**Best Practices:**
+• Use separate TGW route tables for different environments (prod, dev).
+• Enable route propagation selectively to control traffic.
+• Monitor TGW metrics with CloudWatch.
+
+**Key Insight:**
+- TGW reduces complexity and centralizes control.
+  - It supports inter-region peering for global architectures.
+
+**Use Case:**
+- Connecting 20+ VPCs across multiple accounts without full mesh peering.
+  - Linking hybrid networks with Direct Connect and VPN through a single hub.
+
+**Results:**
+- Simplified network topology with centralized routing.
+  - Easier scaling and management of hybrid and multi-VPC networks.
+
+**AWS Services:**
+- "Transit Gateway – Central hub for network connectivity."
+• "Attachments – Connections from VPCs, VPNs, or Direct Connect to TGW."
+• "Route Tables – Control traffic flow between attachments."
+• "Propagation – Automatic route sharing between attachments."
+• "Peering – Connects TGWs across regions."
+• "Transit Gateway Network Manager – Monitors and manages TGW deployments."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.347579', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('958560a4-f154-4697-9943-a03e0eab4bd6', 'fc_resources_networking_vpc_connectivity_services_interface_endpoints_md', 'fc_resources_networking_vpc_connectivity_services_interface_endpoints_md', '**Interface Endpoints**
+
+An Interface Endpoint lets your private AWS network connect to services like EC2, KMS, or CloudWatch without using the internet. It uses a virtual network card to make the connection secure and private.', '**Best Practices:**
+• Restrict access using security groups and IAM policies.
+• Enable private DNS for seamless service integration.
+• Monitor endpoint traffic with VPC Flow Logs.
+
+**Key Insight:**
+- Interface endpoints extend PrivateLink to nearly all AWS services.
+  - They improve security and simplify compliance by avoiding public routing.
+
+**Use Case:**
+- Accessing AWS KMS from a private subnet without internet exposure.
+  - Connecting to a partner SaaS application via PrivateLink.
+
+**Results:**
+- Secure, private access to AWS services from VPC.
+  - Reduced attack surface and improved compliance posture.
+
+**AWS Services:**
+- "Interface Endpoint – ENI-based connection to AWS services."
+• "AWS PrivateLink – Enables private access to services across VPCs."
+• "Elastic Network Interface (ENI) – Virtual NIC used for endpoint traffic."
+• "Security Groups – Control traffic to/from the endpoint."
+• "DNS Integration – Optional private DNS name resolution."
+• "VPC – Network where the endpoint is deployed."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.358038', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('aa84174b-279c-4613-8ea9-f5383b617686', 'fc_resources_networking_vpc_connectivity_services_nat_gateway_and_instance_md', 'fc_resources_networking_vpc_connectivity_services_nat_gateway_and_instance_md', '**Nat Gateway And Instance**
+
+A NAT Gateway or NAT Instance lets private AWS resources connect out to the internet while staying hidden from incoming connections. The Gateway is managed by AWS and scales automatically; the Instance is self-managed and customizable.', '**Best Practices:**
+• Place NAT in a public subnet with an Elastic IP.
+• Use multiple NAT Gateways for multi-AZ resilience.
+• Monitor traffic and costs with VPC Flow Logs and CloudWatch.
+
+**Key Insight:**
+- NAT Gateways are simpler to operate but cost more at scale.
+  - NAT Instances offer flexibility but require patching and scaling management.
+
+**Use Case:**
+- Allowing private EC2 instances to download updates from the internet.
+  - Enabling private workloads to call external APIs securely.
+
+**Results:**
+- Secure outbound internet access for private subnets.
+  - Reduced attack surface compared to public-facing resources.
+
+**AWS Services:**
+- "NAT Gateway – AWS-managed, highly available, and scalable NAT service."
+• "NAT Instance – EC2 instance configured to perform NAT functions."
+• "Elastic IP – Public IP assigned to NAT for outbound traffic."
+• "Route Table – Directs private subnet traffic to NAT."
+• "Security Groups/NACLs – Control traffic to and from NAT."
+• "High Availability – Multi-AZ deployment for resilience."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.369091', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('25704a16-3cd9-419e-9549-3918aeed9401', 'fc_resources_networking_vpc_connectivity_services_peering_connection_planning_md', 'fc_resources_networking_vpc_connectivity_services_peering_connection_planning_md', '**Peering Connection Planning**
+
+Peering connection planning is about connecting VPCs so they can communicate directly, without going over the internet, while avoiding unused links and routing inefficiencies.', '**Best Practices:**
+• Plan CIDR ranges before creating peering connections.
+• Document all peering links and their purpose.
+• Monitor traffic to ensure links are used effectively.
+• Use tags for cost allocation and governance.
+
+**Key Insight:**
+- Peering is non-transitive—each connection is direct between two VPCs.
+  - CIDR planning is critical to avoid conflicts that block peering.
+
+**Use Case:**
+- Connecting development and production VPCs for shared services.
+  - Linking VPCs across accounts for partner integrations.
+
+**Results:**
+- Reliable, secure, and efficient inter-VPC communication.
+  - Reduced latency and cost compared to internet-based routing.
+
+**AWS Services:**
+- "VPC Peering Connection – Direct network link between two VPCs."
+• "CIDR Compatibility – Non-overlapping IP ranges required for peering."
+• "Routing Tables – Control traffic flow between peered VPCs."
+• "Security Groups and NACLs – Enforce access control for peered traffic."
+• "Cross-Region Peering – Connects VPCs in different AWS regions."
+• "Transit Gateway Alternative – Centralized hub for multiple VPC connections."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.379187', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('94515c5e-4572-4c33-96b8-93d5d6733466', 'fc_resources_networking_vpc_connectivity_services_vpc_gateway_endpoints_md', 'fc_resources_networking_vpc_connectivity_services_vpc_gateway_endpoints_md', '**Vpc Gateway Endpoints**
+
+A VPC Gateway Endpoint is a way to connect your private AWS network directly to services like S3 or DynamoDB. It avoids using the internet, making the connection safer and faster.', '**Best Practices:**
+• Use IAM policies to restrict access only through the endpoint.
+• Tag endpoints for cost allocation and audit tracking.
+• Validate route table entries to ensure correct traffic flow.
+
+**Key Insight:**
+- Gateway endpoints improve security posture by eliminating internet exposure.
+  - They reduce data transfer costs for supported services.
+
+**Use Case:**
+- Accessing S3 buckets from EC2 instances in private subnets without internet gateway.
+  - Enforcing IAM policies that restrict access only through the endpoint.
+
+**Results:**
+- Secure, private access to S3/DynamoDB.
+  - Reduced reliance on NAT Gateway and lower data transfer costs.
+
+**AWS Services:**
+- "Gateway Endpoint – A route table-based connection to S3 or DynamoDB."
+• "Prefix List – Defines target service IP ranges for routing."
+• "Route Table – Directs traffic to the endpoint."
+• "IAM Policies – Controls access to services via the endpoint."
+• "VPC – The network where the endpoint is deployed."
+• "S3/DynamoDB – Supported services for gateway endpoints."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.389613', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2c648362-36c0-45be-824f-00251a58d824', 'fc_resources_networking_vpc_connectivity_services_vpc_peering_md', 'fc_resources_networking_vpc_connectivity_services_vpc_peering_md', '**Vpc Peering**
+
+VPC Peering is a way to link two AWS networks so they can talk to each other privately. It doesn’t use the internet and works across accounts or regions. It’s good for simple connections but doesn’t support transitive routing.', '**Best Practices:**
+• Use non-overlapping CIDR blocks to avoid routing conflicts.
+• Tag peering connections for audit and cost tracking.
+• Monitor traffic with VPC Flow Logs.
+
+**Key Insight:**
+- VPC Peering is simple and cost-effective for direct links.
+  - It does not support transitive routing or centralized control.
+
+**Use Case:**
+- Connecting a shared services VPC to multiple application VPCs.
+  - Linking VPCs in different accounts for internal API communication.
+
+**Results:**
+- Secure, private communication between VPCs.
+  - Reduced reliance on public internet or NAT gateways.
+
+**AWS Services:**
+- "VPC Peering Connection – The link between two VPCs."
+• "Route Tables – Define traffic paths between VPCs."
+• "Security groups – Control traffic between peered resources."
+• "CIDR Blocks – Must not overlap between VPCs."
+• "Cross-Account Peering – Allows peering between different AWS accounts."
+• "Inter-Region Peering – Connects VPCs across AWS regions."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:55.401065', 0);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict RkUdC0AGs7urliMULKhAoefzlxpLOjLhgRVCeMqJyBuvlYpEe09entT7FfIIj8s
+\unrestrict yuFocPzVzyUbuzT6oFkYG0yVKP2rUfaSCGQtvNMw5lV8caLJRVYU70yDLHxThkL
 

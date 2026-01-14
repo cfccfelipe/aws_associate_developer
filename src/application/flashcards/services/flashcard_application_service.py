@@ -302,12 +302,30 @@ class FlashcardApplicationService:
                 )
                 cards_reviewed_7d = cur.fetchone()["count"]
 
-                cur.execute("SELECT COUNT(*) as count FROM flashcards WHERE DATE(last_reviewed) = CURRENT_DATE")
+                # Count cards reviewed today
+                cur.execute(
+                    """SELECT COUNT(*) as count
+                       FROM flashcards
+                       WHERE DATE(last_reviewed) = CURRENT_DATE"""
+                )
                 cards_reviewed_today = cur.fetchone()["count"]
 
                 cur.execute("SELECT AVG(ease_factor) as avg_ease FROM flashcards WHERE review_count > 0")
                 result = cur.fetchone()
                 avg_ease_factor = result["avg_ease"] if result and result["avg_ease"] else 2.5
+
+                # Calculate average cards per active day
+                cur.execute(
+                    """SELECT COUNT(DISTINCT DATE(last_reviewed)) as active_days,
+                              COUNT(*) as total_reviews
+                       FROM flashcards WHERE last_reviewed IS NOT NULL"""
+                )
+                active_days_result = cur.fetchone()
+                active_days = active_days_result["active_days"] if active_days_result["active_days"] else 0
+                avg_cards_per_day = (active_days_result["total_reviews"] / active_days) if active_days > 0 else 0
+
+                # Calculate percentage of cards studied
+                cards_studied_percent = (cards_reviewed_ever / total_cards * 100) if total_cards > 0 else 0
 
                 # === QUIZ STATISTICS ===
                 cur.execute("SELECT COUNT(*) as count FROM question_attempts")
@@ -319,8 +337,17 @@ class FlashcardApplicationService:
                 cur.execute("SELECT COUNT(*) as count FROM question_attempts WHERE DATE(timestamp) = CURRENT_DATE")
                 quiz_attempts_today = cur.fetchone()["count"]
 
+                cur.execute(
+                    "SELECT COUNT(*) as count FROM question_attempts WHERE DATE(timestamp) = CURRENT_DATE AND is_correct = true"
+                )
+                correct_quiz_answers_today = cur.fetchone()["count"]
+
                 quiz_accuracy = (
                     (correct_quiz_answers / total_quiz_attempts * 100) if total_quiz_attempts > 0 else 0
+                )
+
+                quiz_accuracy_today = (
+                    (correct_quiz_answers_today / quiz_attempts_today * 100) if quiz_attempts_today > 0 else 0
                 )
 
                 # Cards by progress level
@@ -386,6 +413,20 @@ class FlashcardApplicationService:
                     quiz_acc = (
                         (row["quiz_correct"] / row["quiz_attempts"] * 100) if row["quiz_attempts"] > 0 else 0
                     )
+
+                    # Calculate mastery: weight quiz based on coverage of available questions
+                    flashcard_mastery = (row["mastered"] / row["total"] * 100) if row["total"] > 0 else 0
+
+                    # If there are quiz questions, calculate quiz weight based on coverage
+                    if row["quiz_questions"] > 0 and row["quiz_attempts"] > 0:
+                        # Quiz weight: min(0.4, attempts/questions * 0.4) to max out at 40% when all questions attempted
+                        quiz_coverage = min(1.0, row["quiz_attempts"] / row["quiz_questions"])
+                        quiz_weight = 0.4 * quiz_coverage
+                        flashcard_weight = 1.0 - quiz_weight
+                        combined_mastery = (flashcard_mastery * flashcard_weight) + (quiz_acc * quiz_weight)
+                    else:
+                        combined_mastery = flashcard_mastery
+
                     domain_stats.append(
                         DomainStatsResponse(
                             domain=row["domain"],
@@ -396,7 +437,7 @@ class FlashcardApplicationService:
                             progressing=row["progressing"],
                             mastered=row["mastered"],
                             avg_ease=row["avg_ease"] if row["avg_ease"] else 2.5,
-                            mastery_percent=(row["mastered"] / row["total"] * 100) if row["total"] > 0 else 0,
+                            mastery_percent=combined_mastery,
                             quiz_attempts=row["quiz_attempts"],
                             quiz_correct=row["quiz_correct"],
                             quiz_accuracy=quiz_acc,
@@ -450,6 +491,23 @@ class FlashcardApplicationService:
                 cur.execute("SELECT COUNT(*) as count FROM questions WHERE DATE(last_reviewed) = CURRENT_DATE")
                 questions_due_today = cur.fetchone()["count"]
 
+                # Calculate average questions per active day
+                cur.execute(
+                    """SELECT COUNT(DISTINCT DATE(timestamp)) as active_days,
+                              COUNT(*) as total_attempts
+                       FROM question_attempts"""
+                )
+                q_active_days_result = cur.fetchone()
+                q_active_days = q_active_days_result["active_days"] if q_active_days_result["active_days"] else 0
+                avg_questions_per_day = (
+                    (q_active_days_result["total_attempts"] / q_active_days) if q_active_days > 0 else 0
+                )
+
+                # Calculate percentage of questions answered
+                questions_answered_percent = (
+                    (questions_reviewed / total_questions * 100) if total_questions > 0 else 0
+                )
+
                 # Question progress levels (SM-2 states)
                 cur.execute(
                     """
@@ -480,15 +538,21 @@ class FlashcardApplicationService:
                     correct_quiz_answers=correct_quiz_answers,
                     quiz_attempts_today=quiz_attempts_today,
                     quiz_accuracy=quiz_accuracy,
+                    quiz_accuracy_today=quiz_accuracy_today,
+                    correct_quiz_answers_today=correct_quiz_answers_today,
                     progress_levels=progress_levels,
                     domain_stats=domain_stats,
                     calendar_data=calendar_data,
                     recommendations=recommendations,
+                    cards_studied_percent=cards_studied_percent,
+                    avg_cards_per_day=avg_cards_per_day,
                     questions_due=questions_due,
                     total_questions=total_questions,
                     questions_reviewed=questions_reviewed,
                     questions_due_today=questions_due_today,
                     question_progress=question_progress,
+                    questions_answered_percent=questions_answered_percent,
+                    avg_questions_per_day=avg_questions_per_day,
                 )
         except Exception:
             # Return empty stats on error

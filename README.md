@@ -31,7 +31,7 @@ make stop
 
 ### 🎴 Flashcards (447 cards)
 - **SM-2 Spaced Repetition**: Scientifically proven optimal retention
-- **5 AWS Domains**: Security, Development, Networking, Deployment, Troubleshooting
+- **4 AWS Domains**: Security, Development, Deployment, Troubleshooting & Optimization
 - **Smart Scheduling**: Cards return at optimal intervals based on performance
 - **Progress Tracking**: Struggling → Learning → Progressing → Mastered
 
