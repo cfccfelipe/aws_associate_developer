@@ -58,3 +58,5 @@ config_files/.env
 .pytest_cache/
 .coverage
 .pytest_cache/
+.specify/
+.github/
