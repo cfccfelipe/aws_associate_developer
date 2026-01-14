@@ -45,8 +45,7 @@
         style="text-align: center; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
         <div style="font-size: 0.75em; opacity: 0.9;">🎯 Quiz Accuracy</div>
         <div style="font-size: 1.8em; font-weight: bold;">{{ quiz_accuracy|floatformat:0 }}%</div>
-        <div style="font-size: 0.65em; opacity: 0.8;">Today: {{ quiz_accuracy_today|floatformat:0 }}% ({{
-            correct_quiz_answers_today }}/{{ quiz_attempts_today }})</div>
+        <div style="font-size: 0.65em; opacity: 0.8;">Today: {{ quiz_accuracy_today|floatformat:0 }}%</div>
     </div>
     {% endif %}
 </div>
