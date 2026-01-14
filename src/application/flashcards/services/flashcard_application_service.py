@@ -110,15 +110,15 @@ class FlashcardApplicationService:
         # Convert domain entity to DTO
         card = due_cards[0]
         return FlashcardResponse(
-            card_id=card.card_id,
+            card_id=card.id,
             front=card.front,
             back=card.back,
-            domain=card.domain,
+            domain=card.category,
             next_review=card.next_review,
             ease_factor=card.ease_factor,
             interval_days=card.interval_days,
             review_count=card.review_count,
-            topics=card.topics,
+            topics=[],
         )
 
     def get_total_due_cards(self) -> int:

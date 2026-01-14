@@ -13,7 +13,7 @@ class FlashcardAdmin(admin.ModelAdmin):
     list_filter = ["domain", "review_count"]
     search_fields = ["front", "back", "domain"]
     ordering = ["-next_review"]
-    readonly_fields = ["created_at", "updated_at"]
+    readonly_fields = ["created_at"]
 
     fieldsets = (
         (
@@ -38,7 +38,7 @@ class FlashcardAdmin(admin.ModelAdmin):
         (
             "Metadata",
             {
-                "fields": ("created_at", "updated_at"),
+                "fields": ("created_at",),
             },
         ),
     )
