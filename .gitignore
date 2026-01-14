@@ -35,6 +35,10 @@ ENV/
 *.swo
 *~
 
+# Development tools
+.github/
+.specify/
+
 # User data
 src/data/progress.json
 src/data/user_stats.json
