@@ -27,14 +27,12 @@ test:
     - pip install uv
     - uv sync
     - export UV=uv
+    - cd src/application && uv run python manage.py migrate --noinput
   script:
     - make test
     - uv run pytest --cov=src --cov-report=xml --cov-report=html
   coverage: '/TOTAL.*\s+(\d+%)$/'
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-      allow_failure: false
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: always
       allow_failure: false
@@ -60,8 +58,6 @@ lint:
   script:
     - make lint
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: always
 
@@ -78,7 +74,5 @@ format-check:
     - make format-check
   allow_failure: true
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: always
