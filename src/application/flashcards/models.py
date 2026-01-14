@@ -19,7 +19,6 @@ class Flashcard(models.Model):
     last_reviewed = models.DateTimeField(null=True, blank=True)
     next_review = models.DateTimeField()
     created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "flashcards"

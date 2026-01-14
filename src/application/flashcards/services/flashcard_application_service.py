@@ -8,8 +8,10 @@ This service adapts domain logic to web application needs following hexagonal ar
 from ..schemas import (
     BrowseFlashcardsRequest,
     BrowseFlashcardsResponse,
+    DomainStatsResponse,
     FlashcardResponse,
     FlashcardStatsResponse,
+    ProgressDashboardResponse,
     ReviewCardRequest,
 )
 
@@ -266,3 +268,193 @@ class FlashcardApplicationService:
                 )
         except Exception:
             return None
+
+    def get_progress_dashboard(self) -> ProgressDashboardResponse:
+        """
+        Get comprehensive progress dashboard statistics.
+
+        Returns:
+            ProgressDashboardResponse with all progress metrics
+        """
+        from datetime import datetime, timedelta
+
+        try:
+            with self.db_manager.cursor(commit=False) as cur:
+                # === FLASHCARD STATISTICS ===
+                cur.execute("SELECT COUNT(*) as count FROM flashcards")
+                total_cards = cur.fetchone()["count"]
+
+                cur.execute("SELECT COUNT(*) as count FROM flashcards WHERE review_count > 0")
+                cards_reviewed_ever = cur.fetchone()["count"]
+
+                cur.execute("SELECT COUNT(*) as count FROM flashcards WHERE next_review <= CURRENT_TIMESTAMP")
+                cards_due_today = cur.fetchone()["count"]
+
+                seven_days_ago = datetime.now() - timedelta(days=7)
+                cur.execute(
+                    "SELECT COUNT(*) as count FROM flashcards WHERE last_reviewed >= %s", (seven_days_ago,)
+                )
+                cards_reviewed_7d = cur.fetchone()["count"]
+
+                cur.execute("SELECT COUNT(*) as count FROM flashcards WHERE DATE(last_reviewed) = CURRENT_DATE")
+                cards_reviewed_today = cur.fetchone()["count"]
+
+                cur.execute("SELECT AVG(ease_factor) as avg_ease FROM flashcards WHERE review_count > 0")
+                result = cur.fetchone()
+                avg_ease_factor = result["avg_ease"] if result and result["avg_ease"] else 2.5
+
+                # === QUIZ STATISTICS ===
+                cur.execute("SELECT COUNT(*) as count FROM question_attempts")
+                total_quiz_attempts = cur.fetchone()["count"]
+
+                cur.execute("SELECT COUNT(*) as count FROM question_attempts WHERE is_correct = true")
+                correct_quiz_answers = cur.fetchone()["count"]
+
+                cur.execute("SELECT COUNT(*) as count FROM question_attempts WHERE DATE(timestamp) = CURRENT_DATE")
+                quiz_attempts_today = cur.fetchone()["count"]
+
+                quiz_accuracy = (
+                    (correct_quiz_answers / total_quiz_attempts * 100) if total_quiz_attempts > 0 else 0
+                )
+
+                # Cards by progress level
+                cur.execute(
+                    """
+                    SELECT
+                        COUNT(*) FILTER (WHERE repetitions = 0 AND review_count > 0) as struggling,
+                        COUNT(*) FILTER (WHERE repetitions = 1) as learning,
+                        COUNT(*) FILTER (WHERE repetitions = 2) as progressing,
+                        COUNT(*) FILTER (WHERE repetitions >= 3) as mastered
+                    FROM flashcards
+                """
+                )
+                progress_levels_row = cur.fetchone()
+                progress_levels = {
+                    "struggling": progress_levels_row["struggling"],
+                    "learning": progress_levels_row["learning"],
+                    "progressing": progress_levels_row["progressing"],
+                    "mastered": progress_levels_row["mastered"],
+                }
+
+                # Per-domain breakdown with domain mapping
+                cur.execute(
+                    """SELECT
+                              f.domain,
+                              COUNT(f.*) as total,
+                              COUNT(f.*) FILTER (WHERE f.review_count > 0) as reviewed,
+                              COUNT(f.*) FILTER (
+                                  WHERE f.repetitions = 0 AND f.review_count > 0
+                              ) as struggling,
+                              COUNT(f.*) FILTER (WHERE f.repetitions = 1) as learning,
+                              COUNT(f.*) FILTER (WHERE f.repetitions = 2) as progressing,
+                              COUNT(f.*) FILTER (WHERE f.repetitions >= 3) as mastered,
+                              AVG(f.ease_factor) as avg_ease,
+                              (
+                                  SELECT COUNT(*) FROM question_attempts qa
+                                  WHERE qa.domain = CASE
+                                      WHEN f.domain = 'Troubleshooting and Optimization' THEN 'Optimization'
+                                      ELSE f.domain
+                                  END
+                              ) as quiz_attempts,
+                              (
+                                  SELECT COUNT(*) FROM question_attempts qa
+                                  WHERE qa.domain = CASE
+                                      WHEN f.domain = 'Troubleshooting and Optimization' THEN 'Optimization'
+                                      ELSE f.domain
+                                  END
+                                  AND qa.is_correct = true
+                              ) as quiz_correct,
+                              (
+                                  SELECT COUNT(*) FROM questions qs
+                                  WHERE qs.domain = CASE
+                                      WHEN f.domain = 'Troubleshooting and Optimization' THEN 'Optimization'
+                                      ELSE f.domain
+                                  END
+                              ) as quiz_questions
+                       FROM flashcards f
+                       GROUP BY f.domain
+                       ORDER BY f.domain"""
+                )
+                domain_stats = []
+                for row in cur.fetchall():
+                    quiz_acc = (
+                        (row["quiz_correct"] / row["quiz_attempts"] * 100) if row["quiz_attempts"] > 0 else 0
+                    )
+                    domain_stats.append(
+                        DomainStatsResponse(
+                            domain=row["domain"],
+                            total=row["total"],
+                            reviewed=row["reviewed"],
+                            struggling=row["struggling"],
+                            learning=row["learning"],
+                            progressing=row["progressing"],
+                            mastered=row["mastered"],
+                            avg_ease=row["avg_ease"] if row["avg_ease"] else 2.5,
+                            mastery_percent=(row["mastered"] / row["total"] * 100) if row["total"] > 0 else 0,
+                            quiz_attempts=row["quiz_attempts"],
+                            quiz_correct=row["quiz_correct"],
+                            quiz_accuracy=quiz_acc,
+                            quiz_questions=row["quiz_questions"],
+                        )
+                    )
+
+                # Upcoming review calendar
+                cur.execute(
+                    """SELECT DATE(next_review) as review_date, COUNT(*) as card_count
+                       FROM flashcards
+                       WHERE next_review BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '30 days'
+                       GROUP BY DATE(next_review)
+                       ORDER BY DATE(next_review)
+                       LIMIT 30"""
+                )
+                calendar_data = [{"date": row[0], "count": row[1]} for row in cur.fetchall()]
+
+                # Study recommendations
+                cur.execute(
+                    """SELECT domain, COUNT(*) as due_count
+                       FROM flashcards
+                       WHERE next_review <= CURRENT_TIMESTAMP
+                       GROUP BY domain
+                       ORDER BY due_count DESC
+                       LIMIT 3"""
+                )
+                recommendations = [
+                    {"domain": row["domain"], "due_count": row["due_count"]}
+                    for row in cur.fetchall()
+                    if row["due_count"] > 0
+                ]
+
+                return ProgressDashboardResponse(
+                    total_cards=total_cards,
+                    cards_reviewed_ever=cards_reviewed_ever,
+                    cards_due_today=cards_due_today,
+                    cards_reviewed_7d=cards_reviewed_7d,
+                    cards_reviewed_today=cards_reviewed_today,
+                    avg_ease_factor=avg_ease_factor,
+                    total_quiz_attempts=total_quiz_attempts,
+                    correct_quiz_answers=correct_quiz_answers,
+                    quiz_attempts_today=quiz_attempts_today,
+                    quiz_accuracy=quiz_accuracy,
+                    progress_levels=progress_levels,
+                    domain_stats=domain_stats,
+                    calendar_data=calendar_data,
+                    recommendations=recommendations,
+                )
+        except Exception:
+            # Return empty stats on error
+            return ProgressDashboardResponse(
+                total_cards=0,
+                cards_reviewed_ever=0,
+                cards_due_today=0,
+                cards_reviewed_7d=0,
+                cards_reviewed_today=0,
+                avg_ease_factor=2.5,
+                total_quiz_attempts=0,
+                correct_quiz_answers=0,
+                quiz_attempts_today=0,
+                quiz_accuracy=0,
+                progress_levels={"struggling": 0, "learning": 0, "progressing": 0, "mastered": 0},
+                domain_stats=[],
+                calendar_data=[],
+                recommendations=[],
+            )

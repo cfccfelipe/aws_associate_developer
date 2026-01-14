@@ -138,3 +138,79 @@ class BrowseFlashcardsResponse:
             "per_page": self.per_page,
             "total_pages": self.total_pages,
         }
+
+
+@dataclass
+class DomainStatsResponse:
+    """Response schema for domain-level statistics"""
+
+    domain: str
+    total: int
+    reviewed: int
+    struggling: int
+    learning: int
+    progressing: int
+    mastered: int
+    avg_ease: float
+    mastery_percent: float
+    quiz_attempts: int
+    quiz_correct: int
+    quiz_accuracy: float
+    quiz_questions: int
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for JSON serialization"""
+        return {
+            "domain": self.domain,
+            "total": self.total,
+            "reviewed": self.reviewed,
+            "struggling": self.struggling,
+            "learning": self.learning,
+            "progressing": self.progressing,
+            "mastered": self.mastered,
+            "avg_ease": self.avg_ease,
+            "mastery_percent": self.mastery_percent,
+            "quiz_attempts": self.quiz_attempts,
+            "quiz_correct": self.quiz_correct,
+            "quiz_accuracy": self.quiz_accuracy,
+            "quiz_questions": self.quiz_questions,
+        }
+
+
+@dataclass
+class ProgressDashboardResponse:
+    """Response schema for progress dashboard"""
+
+    total_cards: int
+    cards_reviewed_ever: int
+    cards_due_today: int
+    cards_reviewed_7d: int
+    cards_reviewed_today: int
+    avg_ease_factor: float
+    total_quiz_attempts: int
+    correct_quiz_answers: int
+    quiz_attempts_today: int
+    quiz_accuracy: float
+    progress_levels: dict[str, int]
+    domain_stats: list[DomainStatsResponse]
+    calendar_data: list[dict[str, Any]]
+    recommendations: list[dict[str, Any]]
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for JSON serialization"""
+        return {
+            "total_cards": self.total_cards,
+            "cards_reviewed_ever": self.cards_reviewed_ever,
+            "cards_due_today": self.cards_due_today,
+            "cards_reviewed_7d": self.cards_reviewed_7d,
+            "cards_reviewed_today": self.cards_reviewed_today,
+            "avg_ease_factor": self.avg_ease_factor,
+            "total_quiz_attempts": self.total_quiz_attempts,
+            "correct_quiz_answers": self.correct_quiz_answers,
+            "quiz_attempts_today": self.quiz_attempts_today,
+            "quiz_accuracy": self.quiz_accuracy,
+            "progress_levels": self.progress_levels,
+            "domain_stats": [stat.to_dict() for stat in self.domain_stats],
+            "calendar_data": self.calendar_data,
+            "recommendations": self.recommendations,
+        }
