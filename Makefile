@@ -40,10 +40,6 @@ start: ## Start the complete application (database + web server in containers)
 	@echo "$(YELLOW)pgAdmin: http://localhost:5050$(NC)"
 	@echo "$(YELLOW)Logs: docker compose logs -f web$(NC)"
 
-start-console: ## Start with logs in console (foreground)
-	@echo "$(BLUE)Starting AWS Exam application with console logs...$(NC)"
-	@docker compose up postgres pgadmin web
-
 stop: ## Stop the application and database
 	@echo "$(BLUE)Stopping AWS Exam application...$(NC)"
 	@docker compose down
@@ -225,26 +221,6 @@ dev-setup: ## Add development dependencies
 	~/.local/bin/uv add --dev pytest pytest-django ipython gunicorn
 	@echo "$(GREEN)✓ Development tools installed$(NC)"
 
-
-logs: ## Show recent Django logs (if running in background)
-	@tail -f web/logs/*.log 2>/dev/null || echo "No log files found"
-
-db-reset: ## Reset database (WARNING: deletes all data)
-	@echo "$(YELLOW)Warning: This will delete all database data$(NC)"
-	@read -p "Are you sure? [y/N] " -n 1 -r; \
-	echo; \
-	if [[ $$REPLY =~ ^[Yy]$$ ]]; then \
-		rm -f web/db.sqlite3; \
-		cd web && ~/.local/bin/uv run python manage.py migrate; \
-		echo "$(GREEN)✓ Database reset$(NC)"; \
-	fi
-
-backup: ## Backup the database
-	@echo "$(BLUE)Backing up database...$(NC)"
-	@mkdir -p backups
-	@cp web/db.sqlite3 backups/db_backup_$$(date +%Y%m%d_%H%M%S).sqlite3 2>/dev/null || echo "No database found"
-	@echo "$(GREEN)✓ Database backed up$(NC)"
-
 git-setup: ## Setup git repository
 	@echo "$(BLUE)Setting up git repository...$(NC)"
 	git init
@@ -260,38 +236,6 @@ update-docs: ## Update documentation
 	@echo "Last updated: $$(date)" >> CHANGELOG.md
 	@echo "$(GREEN)✓ Documentation updated$(NC)"
 
-study-day1: ## Start Day 1 study plan (Lambda & Event-Driven)
-	@echo "$(BLUE)Day 1: Lambda & Event-Driven Architecture$(NC)"
-	@echo "Read materials in: resources/Exams/Developer-Associate/1.Development/Lambda/"
-	~/.local/bin/uv run python src/main.py quiz --domain development --topic lambda --count 30
-
-study-day2: ## Start Day 2 study plan (DynamoDB & Data Stores)
-	@echo "$(BLUE)Day 2: DynamoDB & Data Stores$(NC)"
-	~/.local/bin/uv run python src/main.py quiz --domain development --topic dynamodb --count 30
-
-study-day3: ## Start Day 3 study plan (API Gateway & Integration)
-	@echo "$(BLUE)Day 3: API Gateway & Integration$(NC)"
-	~/.local/bin/uv run python src/main.py quiz --domain development --topic api --count 30
-
-study-day4: ## Start Day 4 study plan (Security)
-	@echo "$(BLUE)Day 4: Security (IAM, Cognito, KMS)$(NC)"
-	~/.local/bin/uv run python src/main.py quiz --domain security --count 40
-
-study-day5: ## Start Day 5 study plan (Encryption + CI/CD)
-	@echo "$(BLUE)Day 5: Encryption + CI/CD$(NC)"
-	~/.local/bin/uv run python src/main.py quiz --domain security --count 15
-	~/.local/bin/uv run python src/main.py quiz --domain deployment --count 30
-
-study-day6: ## Start Day 6 study plan (Deployment + Troubleshooting)
-	@echo "$(BLUE)Day 6: Deployment + Troubleshooting$(NC)"
-	~/.local/bin/uv run python src/main.py quiz --domain deployment --count 10
-	~/.local/bin/uv run python src/main.py quiz --domain optimization --count 35
-
-mock-exam: ## Run a full mock exam (65 questions, timed)
-	@echo "$(BLUE)Starting Mock Exam (65 questions, 130 minutes)$(NC)"
-	@echo "$(YELLOW)Good luck!$(NC)"
-	./venv/bin/python src/main.py quiz --count 65 --timed
-
 # ==========================================
 # Docker Commands
 # ==========================================
@@ -300,13 +244,6 @@ docker-build: ## Build Docker containers
 	@echo "$(BLUE)Building Docker containers...$(NC)"
 	docker compose build
 	@echo "$(GREEN)✓ Containers built$(NC)"
-
-docker-up: ## Start all services (postgres + web)
-	@echo "$(BLUE)Starting all services...$(NC)"
-	docker compose up -d postgres web
-	@echo "$(GREEN)✓ Services started$(NC)"
-	@echo "$(YELLOW)Django: http://localhost:8000$(NC)"
-	@echo "$(YELLOW)PostgreSQL: localhost:5433$(NC)"
 
 docker-down: ## Stop all services
 	@echo "$(BLUE)Stopping services...$(NC)"
@@ -324,39 +261,13 @@ docker-db-shell: ## Open PostgreSQL shell
 	@echo "$(BLUE)Opening PostgreSQL shell...$(NC)"
 	docker compose exec postgres psql -U aws_exam_user -d aws_exam
 
-docker-restart: ## Restart all services
-	@echo "$(BLUE)Restarting services...$(NC)"
-	docker compose restart
-	@echo "$(GREEN)✓ Services restarted$(NC)"
-
 docker-clean: ## Stop and remove all containers, volumes, and images
 	@echo "$(RED)Removing all containers, volumes, and images...$(NC)"
 	docker compose down -v --rmi all
 	@echo "$(GREEN)✓ Cleaned$(NC)"
 
-docker-migrate: ## Run Django migrations in container
-	@echo "$(BLUE)Running migrations...$(NC)"
-	docker compose exec web python manage.py migrate
-	@echo "$(GREEN)✓ Migrations complete$(NC)"
-
-docker-parse-questions: ## Parse questions in container
-	@echo "$(BLUE)Parsing questions...$(NC)"
-	docker compose exec web python src/parser.py
-	@echo "$(GREEN)✓ Questions parsed$(NC)"
-
 docker-create-superuser: ## Create Django superuser in container
 	docker compose exec web python manage.py createsuperuser
-
-docker-dev: docker-up docker-migrate docker-parse-questions ## Start development environment
-	@echo "$(GREEN)✓ Development environment ready!$(NC)"
-	@echo "$(YELLOW)Access at: http://localhost:8000$(NC)"
-
-version: ## Show version information
-	@echo "$(BLUE)AWS Developer Associate Exam Prep System$(NC)"
-	@echo "Version: 1.0.0"
-	@echo "Python: $$(./venv/bin/python --version)"
-	@echo "Django: $$(./venv/bin/python -c 'import django; print(django.get_version())')"
-	@echo "Questions: $$(grep -r "Correct Answer:" resources/Exams/Developer-Associate/*question.md | wc -l)"
 
 # Default target
 .DEFAULT_GOAL := help
