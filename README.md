@@ -1,6 +1,6 @@
 # 🎓 AWS Developer Associate Exam Study System
 
-A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam preparation with **447 flashcards**, **257 practice questions**, and spaced repetition learning powered by the SM-2 algorithm.
+A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam preparation with **447 flashcards**, **337 practice questions**, and spaced repetition learning powered by the SM-2 algorithm.
 
 **Architecture**: Hexagonal (Ports & Adapters) with Clean Architecture
 **Version**: 2.1
@@ -31,11 +31,11 @@ A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam pre
 - **Browse & Search**: Filter by domain, search by keyword, sort by urgency or domain
 - **Detailed View**: See individual card statistics, review history, and SM-2 parameters
 
-### 📝 Practice Quizzes (257 Questions)
-- **6 Exam Domains**: Development (98), Security (66), Deployment (45), Troubleshooting (46), Storage (1), General (1)
+### 📝 Practice Quizzes (337 Questions)
+- **6 Exam Domains**: Development (178), Security (66), Deployment (45), Troubleshooting (46), Storage (1), General (1)
 - **Real-time Feedback**: Immediate answer validation with detailed explanations
 - **Session Management**: Save progress, pause, resume, or abandon sessions
-- **Question Bank**: Curated from AWS Developer Associate exam resources
+- **Question Bank**: Curated from AWS Developer Associate exam resources + CloudFluently practice exams
 - **Progress Persistence**: All quiz attempts saved to database for analytics
 
 ### 📊 Performance Analytics
@@ -90,7 +90,7 @@ make stop
 
 ```bash
 # The database is automatically seeded with all content on first start
-# 447 flashcards + 257 questions are ready to use
+# 447 flashcards + 337 questions are ready to use
 
 # To manually reseed the database:
 cd src/application && ~/.local/bin/uv run python manage.py seed_all_resources
@@ -165,14 +165,14 @@ Plus a bonus demonstration of error handling and input validation!
 | **Deployment** | 21 | CodePipeline, CodeBuild, CodeDeploy, CloudFormation, CDK |
 | **Troubleshooting** | 40 | CloudWatch, X-Ray, CloudTrail, Systems Manager |
 
-### Practice Questions (257 Total)
+### Practice Questions (337 Total)
 
 | Domain | Questions | Percentage |
 |--------|-----------|------------|
-| **Development** | 98 | 38% |
-| **Security** | 66 | 26% |
-| **Deployment** | 45 | 18% |
-| **Troubleshooting** | 46 | 18% |
+| **Development** | 178 | 53% |
+| **Security** | 66 | 20% |
+| **Deployment** | 45 | 13% |
+| **Troubleshooting** | 46 | 14% |
 | **Storage** | 1 | <1% |
 | **General** | 1 | <1% |
 
@@ -615,7 +615,7 @@ aws_exam/
 
 **Phase 1-3: Quiz System**
 ✅ **US1: Performance Tracking** - Track overall accuracy, domain stats, identify weak areas
-✅ **US2: Quiz Session Management** - Create, answer, complete/abandon sessions  
+✅ **US2: Quiz Session Management** - Create, answer, complete/abandon sessions
 ✅ **US3: Topic-Level Analysis** - Identify weak/mastered topics separately
 ✅ **US4: Progress Trends** - Session history, study streaks, trend visualization
 

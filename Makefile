@@ -88,20 +88,39 @@ restart: ## Restart application (rebuild containers and start fresh)
 	@echo "$(YELLOW)Access: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)Logs: docker compose logs -f web$(NC)"
 
-parse-questions: ## Parse markdown questions into database
-	@echo "$(BLUE)Parsing questions from markdown...$(NC)"
-	cd src/application && ~/.local/bin/uv run python manage.py load_questions
-	@echo "$(GREEN)✓ Questions parsed$(NC)"
+seed-questions: ## Load 337 questions from SQL fixture
+	@echo "$(BLUE)Loading questions from fixture...$(NC)"
+	docker cp src/application/quiz/fixtures/questions.sql aws_exam_postgres:/tmp/
+	docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -f /tmp/questions.sql -q
+	@docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM questions;" | xargs -I {} echo "$(GREEN)✓ {} questions in database$(NC)"
 
-seed: ## Seed database from resources/Exams directory (walks all markdown files)
-	@echo "$(BLUE)Seeding questions from resources...$(NC)"
-	cd src/application && ~/.local/bin/uv run python manage.py seed_from_resources
-	@echo "$(GREEN)✓ Database seeded$(NC)"
+seed-flashcards: ## Load 447 flashcards from SQL fixture
+	@echo "$(BLUE)Loading flashcards from fixture...$(NC)"
+	docker cp src/application/flashcards/fixtures/flashcards.sql aws_exam_postgres:/tmp/
+	docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -f /tmp/flashcards.sql -q
+	@docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM flashcards;" | xargs -I {} echo "$(GREEN)✓ {} flashcards in database$(NC)"
 
-seed-clear: ## Seed database after clearing existing questions
-	@echo "$(BLUE)Clearing and seeding questions...$(NC)"
-	cd src/application && ~/.local/bin/uv run python manage.py seed_from_resources --clear
-	@echo "$(GREEN)✓ Database cleared and seeded$(NC)"
+seed-db: seed-questions seed-flashcards ## Load all data (questions + flashcards)
+	@echo "$(GREEN)✓ Database fully seeded$(NC)"
+
+reset-db: ## Reset database (clear all tables and reseed)
+	@echo "$(YELLOW)⚠️  Warning: This will delete all data and reseed from fixtures$(NC)"
+	@printf "Are you sure? [y/N] "; \
+	read answer; \
+	if [ "$$answer" = "y" ] || [ "$$answer" = "Y" ]; then \
+		echo "$(BLUE)Clearing database...$(NC)"; \
+		docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -c "DELETE FROM questions;"; \
+		docker exec aws_exam_postgres psql -U aws_exam_user -d aws_exam -c "DELETE FROM flashcards;"; \
+		$(MAKE) seed-db; \
+		echo "$(GREEN)✓ Database reset complete$(NC)"; \
+	else \
+		echo "$(YELLOW)Cancelled$(NC)"; \
+	fi
+
+install-project: start migrate seed-db ## Complete project installation (start containers, migrate, seed data)
+	@echo "$(GREEN)✓ Project installed and ready!$(NC)"
+	@echo "$(YELLOW)Access: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)Admin: http://localhost:8000/admin$(NC)"
 
 migrate: ## Run Django database migrations
 	@echo "$(BLUE)Running database migrations...$(NC)"

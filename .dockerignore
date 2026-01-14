@@ -23,6 +23,9 @@ htmlcov/
 docs/
 LICENSE
 
+# Study resources (no longer needed - all data in fixtures)
+resources/
+
 # IDE
 .vscode/
 .idea/
