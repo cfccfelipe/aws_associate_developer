@@ -1,50 +1,135 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# AWS Exam Study System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Hexagonal Architecture (Ports & Adapters)
+The system strictly enforces separation of concerns through hexagonal architecture:
+- **Core Domain**: Pure business logic with zero external dependencies (entities, services, ports)
+- **Application Layer**: Django views orchestrating use cases, handling HTTP concerns
+- **Infrastructure Layer**: PostgreSQL repositories, markdown parsers, external adapters
+- **Testability**: Core domain must be testable without infrastructure dependencies
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Spaced Repetition Science
+All flashcard learning follows the SM-2 (SuperMemo 2) algorithm:
+- Quality ratings 0-5 determine interval adjustments
+- Ease factor ranges from 1.3 to 2.5
+- Intervals: 1 day → 6 days → interval * ease_factor
+- Reset to 1 day interval on quality < 3
+- No shortcuts or modifications to proven algorithm
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Data Integrity & Persistence
+Every user interaction must persist immediately:
+- Flashcard ratings save to database on submission
+- Quiz answers saved to question_attempts table
+- Progress tracking updates in real-time
+- No client-side-only state for learning progress
+- Idempotent operations where possible
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. User Experience Clarity
+Interface must be self-explanatory without external documentation:
+- Clear labels: "Total Cards", "Cards Due", "Mastered Cards" (not ambiguous "Total", "Due")
+- Explicit quiz stats: "X correct out of Y questions (Z%)" not just percentages
+- Progress levels: 😓 Struggling → 📚 Learning → 🌱 Progressing → ✅ Mastered
+- Domain-specific breakdowns for both flashcards and quizzes
+- No hidden functionality or unclear state transitions
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Template Standards
+Django templates must follow strict syntax rules:
+- Comparison operators require spaces: `{% if var == value %}` not `{% if var==value %}`
+- Template variables on single lines: `{{ var|filter }}` not split across lines
+- Comments explain non-obvious Django requirements
+- Test template rendering after every change
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Architecture Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Database Layer
+- PostgreSQL 16 as single source of truth
+- RealDictCursor returns dictionaries, access with `row['column']` not `row[0]`
+- All queries use parameterized statements (prevent SQL injection)
+- Transactions for multi-step operations
+- Connection pooling via DatabaseSessionManager
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Service Layer
+- Services implement domain interfaces (ports)
+- Business logic stays in core/services, not in views
+- Repository pattern for data access
+- No direct database access from views
+- Dependency injection via constructor
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### View Layer
+- Views orchestrate, don't implement business logic
+- Handle HTTP concerns: request parsing, response formatting
+- Template context preparation
+- Error handling and status code mapping
+- No database queries directly in views
+
+## Testing Requirements
+
+### Test-First for Core Features
+- Write tests before implementation for new features
+- TDD cycle: Red (failing test) → Green (minimal implementation) → Refactor
+- 177 tests minimum, maintain >35% coverage
+- Core business logic >70% coverage preferred
+
+### Integration Testing
+- Test repository implementations against real PostgreSQL
+- Test view endpoints with Django test client
+- Verify template rendering
+- Test SM-2 algorithm calculations with edge cases
+
+## Development Workflow
+
+### Feature Development
+1. Create spec in specs/XXX-feature-name/
+2. Write spec.md with user stories and acceptance criteria
+3. Create plan.md with technical approach
+4. Write tests first (TDD)
+5. Implement following architecture layers: domain → service → repository → view
+6. Verify all tests pass
+7. Update README if public-facing changes
+
+### Code Quality
+- Type hints required throughout codebase
+- Ruff for formatting and linting
+- No warnings in production logs
+- Docker compose for consistent environment
+- Environment variables for configuration
+
+### Deployment Standards
+- Docker Compose for all environments
+- Volume mounts for development
+- Database persistence via Docker volumes
+- Health checks for all services
+- Graceful shutdown handling
+
+## Content Standards
+
+### Flashcard Quality
+- Front: Concept summary or question (concise)
+- Back: Best practices + key insights + common pitfalls
+- Domain classification required
+- Topics array for granular categorization
+- Sourced from official AWS documentation
+
+### Quiz Questions
+- Multiple choice with 4 options
+- Single correct answer (no multi-select)
+- Detailed explanations for correct answers
+- Domain and topic classification
+- Difficulty level tracking
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Constitution Authority
+- Constitution supersedes coding preferences
+- Architecture decisions require justification
+- Breaking changes need migration plan
+- All code reviews verify constitutional compliance
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Amendment Process
+- Amendments require team consensus
+- Version updates in constitution header
+- Migration guide for breaking changes
+- Backward compatibility preferred
+
+**Version**: 2.1.0 | **Ratified**: 2026-01-13 | **Last Amended**: 2026-01-13

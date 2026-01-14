@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Flashcards{% endblock %}
+
+{% block content %}
+<h2>📚 Browse Flashcards</h2>
+
+<!-- Filters and Search -->
+<div class="card" style="margin-bottom: 30px;">
+    <h3>🔍 Filters</h3>
+    <form method="GET" action="{% url 'flashcards:browse' %}"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+        <!-- Domain Filter -->
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Domain:</label>
+            <select name="domain" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                <option value="">All Domains</option>
+                {% for domain in domains %}
+                {# Django requires spaces around == operator #}
+                <option value="{{ domain }}" {% if current_domain==domain %}selected{% endif %}>{{ domain }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Search -->
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Search:</label>
+            <input type="text" name="search" value="{{ current_search }}" placeholder="Search cards..."
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+        </div>
+
+        <!-- Sort -->
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Sort By:</label>
+            <select name="sort" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                {# Django requires spaces around == operator #}
+                <option value="next_review" {% if current_sort=="next_review" %}selected{% endif %}>Due Date (Urgency)
+                </option>
+                <option value="domain" {% if current_sort=="domain" %}selected{% endif %}>Domain (A-Z)</option>
+            </select>
+        </div>
+
+        <!-- Buttons -->
+        <div style="display: flex; gap: 10px; align-items: end;">
+            <button type="submit" class="btn" style="flex: 1;">Apply</button>
+            <a href="{% url 'flashcards:browse' %}" class="btn btn-secondary"
+                style="text-decoration: none; padding: 10px 20px;">Clear</a>
+        </div>
+    </form>
+</div>
+
+<!-- Results Summary -->
+<div style="margin-bottom: 20px; padding: 15px; background: #e7f3ff; border-radius: 8px;">
+    <strong>{{ page_obj.paginator.count }}</strong> flashcard(s) found
+    {% if current_domain %}in <strong>{{ current_domain }}</strong>{% endif %}
+    {% if current_search %}matching "<strong>{{ current_search }}</strong>"{% endif %}
+</div>
+
+<!-- Flashcard List -->
+{% if page_obj.object_list %}
+<div class="card">
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                    <th style="padding: 12px; text-align: left;">Domain</th>
+                    <th style="padding: 12px; text-align: left;">Question (Front)</th>
+                    <th style="padding: 12px; text-align: left;">Next Review</th>
+                    <th style="padding: 12px; text-align: center;">Reviews</th>
+                    <th style="padding: 12px; text-align: center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for card in page_obj %}
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                    <td style="padding: 12px;">
+                        <span
+                            style="padding: 5px 10px; background: #e7f3ff; border-radius: 5px; color: #0066cc; font-size: 0.85em; font-weight: bold;">
+                            {{ card.domain }}
+                        </span>
+                    </td>
+                    <td style="padding: 12px;">
+                        {% if card.front|length > 100 %}
+                        {{ card.front|slice:":100" }}...
+                        {% else %}
+                        {{ card.front }}
+                        {% endif %}
+                    </td>
+                    <td style="padding: 12px;">
+                        <span style="font-size: 0.9em; color: #666;">
+                            {{ card.next_review|date:"M j, Y g:i A" }}
+                        </span>
+                    </td>
+                    <td style="padding: 12px; text-align: center;">
+                        <span style="font-weight: bold;">{{ card.review_count }}</span>
+                    </td>
+                    <td style="padding: 12px; text-align: center;">
+                        <a href="{% url 'flashcards:detail' card.card_id %}" class="btn"
+                            style="text-decoration: none; padding: 8px 15px; font-size: 0.9em;">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if page_obj.paginator.num_pages > 1 %}
+<div style="margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 15px;">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if current_domain %}&domain={{ current_domain }}{% endif %}{% if current_search %}&search={{ current_search }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}"
+        class="btn btn-secondary" style="text-decoration: none;">
+        ← Previous
+    </a>
+    {% else %}
+    <span class="btn btn-secondary" style="opacity: 0.5; cursor: not-allowed;">← Previous</span>
+    {% endif %}
+
+    <span style="padding: 10px 20px; background: #f8f9fa; border-radius: 5px; font-weight: bold;">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if current_domain %}&domain={{ current_domain }}{% endif %}{% if current_search %}&search={{ current_search }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}"
+        class="btn btn-secondary" style="text-decoration: none;">
+        Next →
+    </a>
+    {% else %}
+    <span class="btn btn-secondary" style="opacity: 0.5; cursor: not-allowed;">Next →</span>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="card" style="text-align: center; padding: 60px 30px;">
+    <div style="font-size: 3em; margin-bottom: 20px;">🔍</div>
+    <h3>No Flashcards Found</h3>
+    <p style="margin-top: 15px; color: #666;">
+        Try adjusting your filters or clearing the search.
+    </p>
+    <a href="{% url 'flashcards:browse' %}" class="btn" style="text-decoration: none; margin-top: 20px;">
+        Clear Filters
+    </a>
+</div>
+{% endif %}
+
+<!-- Quick Actions -->
+<div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+    <a href="{% url 'flashcards:study' %}" class="btn" style="text-decoration: none;">
+        🚀 Start Studying
+    </a>
+    <a href="{% url 'flashcards:home' %}" class="btn btn-secondary" style="text-decoration: none;">
+        ← Back to Flashcards
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AWS Exam Prep{% endblock %}
+
+{% block content %}
+<h2>📊 Dashboard</h2>
+
+{% if total_cards == 0 %}
+<div class="card" style="text-align: center; padding: 40px 20px;">
+    <div style="font-size: 2.5em;">📚</div>
+    <h3>Start Studying</h3>
+    <a href="{% url 'flashcards:study' %}" class="btn" style="text-decoration: none; margin-top: 15px;">Start →</a>
+</div>
+{% else %}
+
+<!-- Quick Stats -->
+<div
+    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px;">
+    <div class="card"
+        style="text-align: center; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div style="font-size: 0.75em; opacity: 0.9;">📚 Total Cards</div>
+        <div style="font-size: 1.8em; font-weight: bold;">{{ total_cards }}</div>
+        <div style="font-size: 0.65em; opacity: 0.8;">{{ cards_reviewed_ever }} studied</div>
+    </div>
+    <div class="card"
+        style="text-align: center; padding: 12px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+        <div style="font-size: 0.75em; opacity: 0.9;">⏰ Cards Due</div>
+        <div style="font-size: 1.8em; font-weight: bold;">{{ cards_due_today }}</div>
+        <div style="font-size: 0.65em; opacity: 0.8;">{{ cards_reviewed_today }} studied today</div>
+    </div>
+    <div class="card"
+        style="text-align: center; padding: 12px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white;">
+        <div style="font-size: 0.75em; opacity: 0.9;">✅ Mastered Cards</div>
+        <div style="font-size: 1.8em; font-weight: bold;">{{ progress_levels.mastered }}</div>
+        <div style="font-size: 0.65em; opacity: 0.8;">out of {{ cards_reviewed_ever }} studied</div>
+    </div>
+    {% if total_quiz_attempts > 0 %}
+    <div class="card"
+        style="text-align: center; padding: 12px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
+        <div style="font-size: 0.75em; opacity: 0.9;">🎯 Quiz Accuracy</div>
+        <div style="font-size: 1.8em; font-weight: bold;">{{ quiz_accuracy|floatformat:0 }}%</div>
+        <div style="font-size: 0.65em; opacity: 0.8;">{{ correct_quiz_answers }} correct of {{ total_quiz_attempts }}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Domain Progress -->
+<div class="card" style="margin-bottom: 20px;">
+    <h3 style="margin-bottom: 15px;">📚 Progress by Domain</h3>
+    {% if domain_stats %}
+    {% for stat in domain_stats %}
+    <div style="margin-bottom: 15px; padding: 12px; background: #f8f9fa; border-radius: 6px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <strong style="color: #667eea;">{{ stat.domain }}</strong>
+            <div style="font-size: 0.85em; color: #666;">
+                <span style="margin-right: 10px;">📚 {{ stat.total }} cards</span>
+                <span>🎯 {{ stat.quiz_questions }} questions</span>
+            </div>
+        </div>
+
+        <!-- Flashcard Progress -->
+        <div style="font-size: 0.75em; color: #666; margin-bottom: 4px;">📚 Flashcards:</div>
+        <div style="display: flex; gap: 10px; margin-bottom: 6px; font-size: 0.8em;">
+            <span style="padding: 4px 8px; background: #fff3cd; border-radius: 3px; color: #856404;">
+                😓 {{ stat.struggling }}
+            </span>
+            <span style="padding: 4px 8px; background: #d1ecf1; border-radius: 3px; color: #0c5460;">
+                📚 {{ stat.learning }}
+            </span>
+            <span style="padding: 4px 8px; background: #d4edda; border-radius: 3px; color: #155724;">
+                🌱 {{ stat.progressing }}
+            </span>
+            <span style="padding: 4px 8px; background: #c3e6cb; border-radius: 3px; color: #155724;">
+                ✅ {{ stat.mastered }}
+            </span>
+        </div>
+
+        <!-- Quiz Stats if available -->
+        {% if stat.quiz_attempts > 0 %}
+        <div style="font-size: 0.75em; color: #666; margin-bottom: 4px;">🎯 Quizzes:</div>
+        <div
+            style="font-size: 0.8em; padding: 6px 10px; background: #fff; border-radius: 3px; border: 1px solid #fa709a;">
+            <strong style="color: #fa709a;">{{ stat.quiz_correct }} correct</strong>
+            <span style="color: #666;">out of {{ stat.quiz_attempts }} questions ({{ stat.quiz_accuracy|floatformat:0
+                }}%)</span>
+        </div>
+        {% else %}
+        <div style="font-size: 0.75em; color: #999; margin-top: 4px;">🎯 No quiz attempts yet</div>
+        {% endif %}
+
+        <!-- Progress Bar -->
+        <div
+            style="background: #e9ecef; border-radius: 10px; overflow: hidden; height: 8px; position: relative; margin-top: 8px;">
+            <div
+                style="background: #28a745; height: 100%; width: {{ stat.mastery_percent|floatformat:0 }}%; transition: width 0.3s;">
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p style="color: #666;">No cards yet.</p>
+    {% endif %}
+</div>
+
+<!-- Legend -->
+<div class="card" style="background: #f8f9fa; padding: 12px; font-size: 0.85em;">
+    <strong>📚 Flashcard Progress Legend:</strong>
+    <span style="margin-left: 10px;">😓 Struggling (0 reps) | 📚 Learning (1 rep) | 🌱 Progressing (2 reps) | ✅ Mastered
+        (3+ reps)</span>
+</div>
+
+{% endif %}
+{% endblock %}

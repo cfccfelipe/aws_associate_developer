@@ -1,18 +1,18 @@
 # 🎓 AWS Developer Associate Exam Study System
 
-An interactive learning system for AWS Developer Associate (DVA-C02) exam preparation, featuring practice quizzes, mock exams, spaced repetition flashcards, and comprehensive performance tracking.
+A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam preparation with **447 flashcards**, **257 practice questions**, and spaced repetition learning powered by the SM-2 algorithm.
 
 **Architecture**: Hexagonal (Ports & Adapters) with Clean Architecture
-**Version**: 2.0
-**Tech Stack**: Python 3.12, Django 6.0, PostgreSQL, uv, pytest
+**Version**: 2.1
+**Tech Stack**: Python 3.12, Django 6.0, PostgreSQL 16, Docker, uv, pytest
+**Last Updated**: January 2026
 
 ## 📋 Table of Contents
 
 - [Features](#-features)
 - [Quick Start](#-quick-start)
 - [Architecture](#-architecture)
-- [API Documentation](#-api-documentation)
-- [Documentation](#-documentation)
+- [Content Coverage](#-content-coverage)
 - [Development](#-development)
 - [Testing](#-testing)
 - [Project Structure](#-project-structure)
@@ -21,133 +21,92 @@ An interactive learning system for AWS Developer Associate (DVA-C02) exam prepar
 
 ## ✨ Features
 
-### 📝 Interactive Quiz System
-- Practice quizzes by specific domains or mixed topics
-- Real-time answer validation with detailed explanations
-- Session management (pause, resume, abandon)
-- Immediate feedback for active learning
+### 🎴 Spaced Repetition Flashcards (447 Cards)
+- **SM-2 Algorithm**: Scientifically proven spaced repetition for optimal retention
+- **5 AWS Domains**: Security (115), Development (218), Networking (53), Deployment (21), Troubleshooting (40)
+- **Quality Ratings**: Rate cards 0-5 to adjust review intervals dynamically
+- **Smart Scheduling**: Cards automatically return at optimal intervals based on performance
+- **Progress Tracking**: 4-level progress system (Struggling/Learning/Progressing/Mastered)
+- **Study Interface**: Interactive web interface with reveal animation and instant feedback
+- **Browse & Search**: Filter by domain, search by keyword, sort by urgency or domain
+- **Detailed View**: See individual card statistics, review history, and SM-2 parameters
+
+### 📝 Practice Quizzes (257 Questions)
+- **6 Exam Domains**: Development (98), Security (66), Deployment (45), Troubleshooting (46), Storage (1), General (1)
+- **Real-time Feedback**: Immediate answer validation with detailed explanations
+- **Session Management**: Save progress, pause, resume, or abandon sessions
+- **Question Bank**: Curated from AWS Developer Associate exam resources
+- **Progress Persistence**: All quiz attempts saved to database for analytics
 
 ### 📊 Performance Analytics
-- **Overall Statistics**: Track accuracy, attempts, and study streaks
-- **Domain Analysis**: Identify strong and weak domains
-- **Topic-Level Insights**: Drill down to specific topic performance
-- **Progress Trends**: Visualize improvement over time
-- **Weak Area Detection**: Automatically identify areas needing focus (< 70% accuracy)
-- **Mastery Tracking**: Celebrate topics you've mastered (> 85% accuracy)
+- **Unified Dashboard**: Consolidated view of flashcard and quiz progress by domain
+- **Flashcard Stats**: Total cards, cards due, mastered cards, study streaks
+- **Progress Levels**: Visual breakdown of Struggling/Learning/Progressing/Mastered cards
+- **Quiz Performance**: Track accuracy by domain with correct/total attempts and percentages
+- **Domain-Specific View**: See flashcard progress and quiz performance side-by-side per domain
+- **Real-time Updates**: Progress saves immediately on every card rating and quiz answer
 
-### 🗂️ Spaced Repetition Flashcards
-- **SM-2 Algorithm**: Scientifically proven for optimal retention
-- **Intelligent Scheduling**: Reviews based on your performance
-- **Quality Ratings**: 0-5 scale affects review intervals
-- **Automatic Due Cards**: System prompts you when cards need review
-
-### 🎯 Study Streak & History
-- Track consecutive study days
-- Session history with performance metrics
-- 50+ session retention for trend analysis
-
-### 🔒 Robust Error Handling
-- Custom domain exceptions with clear error messages
-- Comprehensive input validation
-- HTTP status code mapping (404, 400, 409, 500)
-- Detailed error logging for debugging
+### 🏗️ Production-Ready Architecture
+- **Hexagonal Architecture**: Clean separation of concerns
+- **PostgreSQL 16**: Robust data persistence
+- **Docker Compose**: Full containerized stack (web, database, pgAdmin)
+- **Type Safety**: Full type hints throughout codebase
+- **Testing**: 177 passing tests (39% coverage)
+- **Error Handling**: Custom domain exceptions with HTTP mapping
 
 ---
 
-## 🏗️ Architecture
+## 🚀 Quick Start
 
-This project follows **Hexagonal Architecture** (Ports and Adapters) with **Clean Architecture** principles:
+### Prerequisites
+- Docker and Docker Compose
+- Python 3.12+ (for local development)
+- PostgreSQL 16 (for local development)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      Presentation Layer                      │
-│  ┌──────────────────┐              ┌────────────────────┐  │
-│  │   Django Views   │              │   REST API (JSON)  │  │
-│  │  (HTML/Templates)│              │    /api/* routes   │  │
-│  └──────────────────┘              └────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-                            │
-┌─────────────────────────────────────────────────────────────┐
-│                    Application Layer                        │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │  Application Services (Use Case Orchestration)      │  │
-│  │  - QuizApplicationService                            │  │
-│  │  - QuizStatisticsService                             │  │
-│  │  - FlashcardApplicationService                       │  │
-│  └──────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-                            │
-┌─────────────────────────────────────────────────────────────┐
-│                      Domain Layer (Core)                     │
-│  ┌─────────────┐  ┌──────────────┐  ┌──────────────────┐  │
-│  │  Entities   │  │   Services   │  │   Exceptions     │  │
-│  │  - Question │  │  - QuizSvc   │  │  - Validation    │  │
-│  │  - Session  │  │  - StatsSvc  │  │  - NotFound      │  │
-│  │  - FlashCard│  │  - Flashcard │  │  - InvalidState  │  │
-│  │  - Attempt  │  │              │  │                  │  │
-│  └─────────────┘  └──────────────┘  └──────────────────┘  │
-│                                                              │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │  Ports (Interfaces)                                   │  │
-│  │  - QuestionRepositoryPort                             │  │
-│  │  - SessionRepositoryPort                              │  │
-│  │  - FlashcardRepositoryPort                            │  │
-│  │  - QuizServicePort, StatsServicePort, FlashcardSvc   │  │
-│  └──────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-                            │
-┌─────────────────────────────────────────────────────────────┐
-│                  Infrastructure Layer                        │
-│  ┌────────────────────┐    ┌──────────────────────────┐    │
-│  │  PostgreSQL        │    │  JSON/File Storage      │    │
-│  │  Repositories      │    │  (Legacy/Dev)           │    │
-│  │  - Django ORM      │    │  - JSON repositories    │    │
-│  └────────────────────┘    └──────────────────────────┘    │
-│                                                              │
-│  ┌────────────────────┐    ┌──────────────────────────┐    │
-│  │  Parsers           │    │  Exception Middleware    │    │
-│  │  - Question Parser │    │  - HTTP Error Mapping    │    │
-│  │  - Markdown        │    │  - Logging               │    │
-│  └────────────────────┘    └──────────────────────────┘    │
-└─────────────────────────────────────────────────────────────┘
+### Running with Docker (Recommended)
+
+```bash
+# Clone and start the application
+git clone <repository-url>
+cd aws_exam
+
+# Start all services (PostgreSQL + Django web app)
+make start
+
+# Access the application
+# Web App:  http://localhost:8000
+# pgAdmin:  http://localhost:5050
+#   Email: admin@admin.com
+#   Password: admin
+
+# View logs
+docker compose logs -f web
+
+# Stop all services
+make stop
 ```
 
-### Key Architectural Principles
+### Initial Setup
 
-**1. Dependency Inversion**
-- Core domain depends on NO external libraries
-- All dependencies point inward toward domain
-- Infrastructure depends on domain abstractions (ports)
+```bash
+# The database is automatically seeded with all content on first start
+# 447 flashcards + 257 questions are ready to use
 
-**2. Separation of Concerns**
-- **Domain Layer**: Pure business logic, entities, and ports
-- **Application Layer**: Use case orchestration, DTOs
-- **Infrastructure Layer**: Database, file I/O, external services
-- **Presentation Layer**: HTTP, JSON serialization, templates
+# To manually reseed the database:
+cd src/application && ~/.local/bin/uv run python manage.py seed_all_resources
 
-**3. Testability**
-- Core business logic tested without database
-- Services tested with mock repositories
-- 91+ unit tests covering core functionality
-- Integration tests for database operations
-
-**4. Flexibility**
-- Easy to swap PostgreSQL for DynamoDB
-- Can add GraphQL API alongside REST
-- Support multiple presentation layers (CLI, Web, Mobile API)
-
-### Error Handling Architecture
-
+# Start studying immediately:
+# - Flashcards: http://localhost:8000/flashcards/study/
+# - Browse:     http://localhost:8000/flashcards/browse/
+# - Progress:   http://localhost:8000/flashcards/progress/
+# - Quizzes:    http://localhost:8000/quiz/
 ```
-View/API → Middleware → Service → Domain Logic
-                ↓
-         Exception Handler
-                ↓
-        HTTP Response (JSON)
-            {
-              "error": {
-                "type": "ValidationError",
-                "message": "...",
+
+---
+
+## 📚 Content Coverage
+
+### Flashcard Topics (447 Total)
                 "details": {...}
               }
             }
@@ -198,159 +157,274 @@ Plus a bonus demonstration of error handling and input validation!
 
 ## 🧪 Testing
 
-### Run Test Suite
+### Run Test Suite| Domain | Flashcards | Topics Covered |
+|--------|-----------|----------------|
+| **Security** | 115 | IAM, Cognito, KMS, Encryption, GuardDuty, Secrets Manager, Security Hub |
+| **Development** | 218 | Lambda, DynamoDB, API Gateway, S3, ECS, EKS, EventBridge |
+| **Networking** | 53 | VPC, CloudFront, Route 53, Load Balancers, Direct Connect |
+| **Deployment** | 21 | CodePipeline, CodeBuild, CodeDeploy, CloudFormation, CDK |
+| **Troubleshooting** | 40 | CloudWatch, X-Ray, CloudTrail, Systems Manager |
+
+### Practice Questions (257 Total)
+
+| Domain | Questions | Percentage |
+|--------|-----------|------------|
+| **Development** | 98 | 38% |
+| **Security** | 66 | 26% |
+| **Deployment** | 45 | 18% |
+| **Troubleshooting** | 46 | 18% |
+| **Storage** | 1 | <1% |
+| **General** | 1 | <1% |
+
+### Resource Coverage
+
+All content sourced from official AWS documentation and exam resources across:
+- **Security**: 118 files (IAM, encryption, compliance)
+- **Compute**: 66 files (EC2, Lambda, containers)
+- **Networking**: 64 files (VPC, CDN, DNS)
+- **Serverless**: 48 files (Lambda, API Gateway, DynamoDB)
+- **Observability**: 40 files (CloudWatch, X-Ray, logs)
+- **Databases**: 38 files (RDS, DynamoDB, ElastiCache)
+- **Storage**: 34 files (S3, EBS, EFS, FSx)
+- **CI/CD**: 10 files (CodePipeline, CodeBuild, CodeDeploy)
+
+---
+
+## 🏗️ Architecture
+
+Hexagonal Architecture with Clean Architecture principles:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      Presentation Layer                      │
+│           Django Views (HTML) + Templates                    │
+└─────────────────────────────────────────────────────────────┘
+                            │
+┌─────────────────────────────────────────────────────────────┐
+│                    Application Layer                        │
+│     Use Case Orchestration (Quiz/Flashcard Services)       │
+└─────────────────────────────────────────────────────────────┘
+                            │
+┌─────────────────────────────────────────────────────────────┐
+│                 Domain Layer (Pure Business Logic)          │
+│  Entities: Question, FlashCard, Session                     │
+│  Services: QuizServiceImpl, FlashcardServiceImpl            │
+│  Ports: Repository interfaces                                │
+└─────────────────────────────────────────────────────────────┘
+                            │
+┌─────────────────────────────────────────────────────────────┐
+│                  Infrastructure Layer                        │
+│  PostgreSQL Repositories + Markdown Parsers                 │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Key Benefits:**
+- ✅ Core domain has zero external dependencies
+- ✅ Easy to swap PostgreSQL for other databases
+- ✅ Testable without infrastructure
+- ✅ Clear separation of concerns
+
+---
+
+## 🧪 Testing
 
 ```bash
-# Run all tests
+# Run all tests (177 passing)
 make test
 
-# Run with coverage
-make coverage
+# Run with coverage report
+pytest --cov=src --cov-report=html
 
-# Run specific test file
-pytest tests/unit/services/test_quiz_service.py -v
-
-# Run tests by marker
-pytest -m "not slow" -v
+# Run specific tests
+pytest tests/unit/services/test_flashcard_service.py -v
 ```
 
-### Test Structure
-
-```
-tests/
-├── unit/                    # Unit tests (91 tests)
-│   ├── commons/            # Exception tests
-│   ├── services/           # Service logic tests
-│   └── middleware/         # Middleware tests
-├── integration/            # Database integration tests
-└── fixtures/               # Test data
-```
-
-### Coverage Goals
-
-- **Overall**: 80%+ coverage
-- **Core Services**: 90%+ coverage
-- **Current**: ~31% (infrastructure not fully tested)
+### Test Coverage
+- **177 tests passing** ✅
+- **38% code coverage** (core business logic well-tested)
+- Unit tests for services, entities, and business rules
+- Integration tests for repository implementations
+- Focus on domain logic and critical user paths
 
 ---
 
 ## 🛠️ Development
 
-### Project Setup
-
-1. **Create virtual environment:**
-   ```bash
-   uv venv
-   source .venv/bin/activate
-   ```
-
-2. **Install dev dependencies:**
-   ```bash
-   uv pip install -r requirements.txt
-   uv pip install pytest pytest-cov pytest-django ruff
-   ```
-
-3. **Configure environment:**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your settings
-   ```
-
-### Code Quality
+### Local Development Setup
 
 ```bash
-# Format code
-make format
+# Install dependencies with uv
+~/.local/bin/uv sync
 
-# Lint code
-make lint
+# Run database migrations
+cd src/application && ~/.local/bin/uv run python manage.py migrate
 
-# Type check
-make typecheck
+# Seed all content (447 flashcards + 253 questions)
+cd src/application && ~/.local/bin/uv run python manage.py seed_all_resources
 
-# Run all quality checks
-make quality
+# Start development server
+make start
+
+# View logs
+docker compose logs -f web
 ```
 
-### Database Management
+### Available Commands
 
 ```bash
-# Create new migration
-python src/application/manage.py makemigrations
+# Docker operations
+make start          # Start all services
+make stop           # Stop all services
+make restart        # Restart with fresh build
+make start-web      # Start only web app
+make start-db       # Start only PostgreSQL
 
-# Apply migrations
-make migrate
+# Database operations
+make migrate        # Run Django migrations
+make seed           # Seed questions only
+make db-shell       # Open PostgreSQL shell
 
-# Access Django shell
-python src/application/manage.py shell
-
-# Access database shell
-make db-shell
+# Development
+make test           # Run all tests
+make format         # Format code with ruff
+make lint           # Lint code
 ```
 
-### Adding New Features
+### Project Structure
 
-1. **Write tests first** (TDD)
-2. **Implement in core domain** (no external dependencies)
-3. **Add repository/adapter** (infrastructure)
-4. **Create application service** (use case orchestration)
-5. **Add API endpoint** (presentation layer)
-6. **Update documentation**
+```
+aws_exam/
+├── src/
+│   ├── core/                      # Domain layer (business logic)
+│   │   ├── domains/              # Entities
+│   │   ├── services/             # Business services
+│   │   ├── ports/                # Repository interfaces
+│   │   └── commons/              # Shared utilities
+│   ├── infrastructure/            # External concerns
+│   │   ├── adapters/             # Repository implementations
+│   │   ├── database/             # DB configuration
+│   │   └── parsers/              # Markdown parsers
+│   └── application/               # Django web app
+│       ├── flashcards/           # Flashcard views
+│       ├── quiz/                 # Quiz views
+│       └── templates/            # HTML templates
+├── resources/                     # Learning content
+│   ├── Security/                 # 118 security files
+│   ├── Compute/                  # 66 compute files
+│   ├── Networking/               # 64 networking files
+│   └── ...                       # More topics
+├── tests/                        # Test suite
+│   ├── unit/                     # Unit tests
+│   └── integration/              # Integration tests
+├── docker-compose.yml            # Container orchestration
+├── Makefile                      # Development commands
+└── README.md                     # This file
+```
 
 ---
 
-## 🚀 Quick Start
+## 📖 Usage
 
-### Prerequisites
+### Study Flashcards
 
-- **Python 3.12+** - Modern Python with latest features
-- **PostgreSQL 14+** - Database for production
-- **uv** - Fast Python package manager (recommended)
-- **Make** - For convenient commands (optional)
+1. Navigate to http://localhost:8000/flashcards/
+2. View your progress: cards mastered, due today, study days
+3. Click "Start Studying"
+4. Review cards and rate 0-5 based on recall quality:
+   - **0**: No recall (review soon)
+   - **1-2**: Barely familiar (review tomorrow)
+   - **3**: Correct with effort (good interval)
+   - **4-5**: Easy recall (longer interval)
+5. SM-2 algorithm automatically schedules next review
 
-### Installation
+### Practice Quizzes
 
-1. **Clone and navigate to project:**
-   ```bash
-   cd /home/fortune/aws_exam
-   ```
+1. Navigate to http://localhost:8000/quiz/
+2. Start a quiz session
+3. Answer questions with immediate feedback
+4. Review explanations for each answer
+5. Track your performance by domain
 
-2. **Install uv (if not installed):**
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
+### Monitor Progress
 
-3. **Install dependencies:**
-   ```bash
-   uv pip install -r requirements.txt
-   ```
+- **Flashcard Dashboard**: `/flashcards/` - See mastery stats
+- **Stats Page**: `/stats/` - Overall performance (coming soon)
 
-4. **Set up database:**
-   ```bash
-   # Start PostgreSQL (if using Docker)
-   make db
+---
 
-   # Or configure connection in settings
-   # Edit src/application/aws_exam_web/settings.py
-   ```
+## 🔧 Configuration
 
-5. **Run migrations:**
-   ```bash
-   make migrate
-   ```
+### Environment Variables
 
-6. **Seed sample data:**
-   ```bash
-   make seed
-   ```
+Create `config_files/.env`:
 
-7. **Start the server:**
-   ```bash
-   make start
-   # Server runs at http://localhost:8000
-   ```
+```bash
+# Database
+POSTGRES_DB=aws_exam
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+DATABASE_HOST=postgres
+DATABASE_PORT=5432
 
-### Quick Commands (Make)
+# Django
+DJANGO_SECRET_KEY=your-secret-key-here
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+```
+
+### Database Schema
+
+The application uses PostgreSQL with three main tables:
+- `flashcards`: Spaced repetition data (447 cards)
+- `questions`: Quiz questions (253 items)
+- `quiz_sessions`: User quiz history
+
+---
+
+## 📚 Resources
+
+- [AWS Developer Associate Exam](https://aws.amazon.com/certification/certified-developer-associate/)
+- [AWS Documentation](https://docs.aws.amazon.com/)
+- [Exam Guide (DVA-C02)](https://d1.awsstatic.com/training-and-certification/docs-dev-associate/AWS-Certified-Developer-Associate_Exam-Guide.pdf)
+
+---
+
+## 🤝 Contributing
+
+1. Write tests first (TDD approach)
+2. Follow hexagonal architecture patterns
+3. Keep domain logic pure (no external dependencies)
+4. Update documentation
+5. Run `make test` and `make lint` before committing
+
+---
+
+## 📄 License
+
+This project is for educational purposes.
+
+---
+
+## 🎯 Exam Information
+
+**AWS Certified Developer Associate (DVA-C02)**
+
+- **Duration**: 130 minutes
+- **Questions**: 65 (scored) + 15 (unscored)
+- **Format**: Multiple choice and multiple response
+- **Passing Score**: 720/1000
+- **Validity**: 3 years
+- **Cost**: $150 USD
+
+**Exam Domains:**
+1. **Development** (32%): Lambda, API Gateway, DynamoDB, S3
+2. **Security** (26%): IAM, Cognito, KMS, Secrets Manager
+3. **Deployment** (24%): CI/CD, CloudFormation, Elastic Beanstalk
+4. **Troubleshooting** (18%): CloudWatch, X-Ray, CloudTrail
+
+---
+
+**Built with ❤️ for AWS certification success**### Quick Commands (Make)
 
 ```bash
 make help          # Show all available commands
@@ -539,11 +613,18 @@ aws_exam/
 
 ### User Stories Implemented
 
+**Phase 1-3: Quiz System**
 ✅ **US1: Performance Tracking** - Track overall accuracy, domain stats, identify weak areas
-✅ **US2: Spaced Repetition** - SM-2 flashcard system with automatic scheduling
-✅ **US3: Quiz Session Management** - Create, answer, complete/abandon sessions
-✅ **US4: Topic-Level Analysis** - Identify weak/mastered topics separately
-✅ **US5: Progress Trends** - Session history, study streaks, trend visualization
+✅ **US2: Quiz Session Management** - Create, answer, complete/abandon sessions  
+✅ **US3: Topic-Level Analysis** - Identify weak/mastered topics separately
+✅ **US4: Progress Trends** - Session history, study streaks, trend visualization
+
+**Phase 4: Flashcard Learning System**
+✅ **US1: Seed Flashcards** - Extract concepts from markdown resources (447 cards)
+✅ **US2: Spaced Repetition Study** - SM-2 algorithm with quality ratings 0-5
+✅ **US3: Browse Interface** - Filter by domain, search, sort, pagination
+✅ **US4: Progress Dashboard** - Unified view of flashcard + quiz progress by domain
+✅ **US5: Flashcard Details** - Individual card stats and review history
 
 ### Technical Features
 

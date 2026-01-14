@@ -41,15 +41,23 @@ class SubmitAnswerRequest:
     session_id: str
     question_id: str
     answer: str
+    time_spent: float | None = None
 
     @classmethod
     def from_request(cls, request, user_id: int) -> "SubmitAnswerRequest":
         """Create from Django request"""
+        time_spent_str = request.POST.get("time_spent", "0")
+        try:
+            time_spent = float(time_spent_str) if time_spent_str else 0
+        except (ValueError, TypeError):
+            time_spent = 0
+
         return cls(
             user_id=user_id,
             session_id=request.POST.get("session_id"),
             question_id=request.POST.get("question_id"),
             answer=request.POST.get("answer"),
+            time_spent=time_spent,
         )
 
 

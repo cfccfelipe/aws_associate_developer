@@ -12,7 +12,8 @@ urlpatterns = [
     path("start/", views.start_quiz, name="start"),
     path("question/<int:question_num>/", views.quiz_question, name="question"),
     path("results/<str:session_id>/", views.quiz_results, name="results"),
-    path("dashboard/", views.dashboard, name="dashboard"),
+    # Dashboard redirects to consolidated flashcard progress
+    path("dashboard/", views.dashboard_redirect, name="dashboard"),
     # API endpoints
     path("api/topics/", views.api_topics, name="api_topics"),
     path("api/statistics/", views.api_statistics, name="api_statistics"),

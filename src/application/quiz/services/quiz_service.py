@@ -122,6 +122,37 @@ class QuizApplicationService:
         # Validate answer
         is_correct = question.correct_answer == request_dto.answer
 
+        # Save question attempt to database
+        try:
+            from datetime import datetime
+            from uuid import uuid4
+
+            from infrastructure.database.database_session_manager import DatabaseSessionManager
+
+            session_manager = DatabaseSessionManager()
+            with session_manager.cursor(commit=True) as cur:
+                cur.execute(
+                    """
+                    INSERT INTO question_attempts
+                    (attempt_id, question_id, user_id, answer_given, is_correct, domain, topic, time_spent_seconds, timestamp)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        str(uuid4()),
+                        request_dto.question_id,
+                        request_dto.user_id,
+                        request_dto.answer,
+                        is_correct,
+                        question.domain,
+                        question.topic or "",
+                        request_dto.time_spent or 0,
+                        datetime.now(),
+                    ),
+                )
+        except Exception as e:
+            # Log error but don't fail the request
+            print(f"Error saving question attempt: {e}")
+
         return AnswerValidationResponse(
             is_correct=is_correct,
             correct_answer=question.correct_answer,

@@ -423,22 +423,26 @@ class QuizServiceImpl(QuizServicePort):
             )
 
         # Retrieve question
-        question_dict = self.repository.get_by_id(question_id)
-        if not question_dict:
+        question_result = self.repository.get_by_id(question_id)
+        if not question_result:
             raise EntityNotFoundError("Question", question_id)
 
-        # Convert dict to Question object (repository returns dicts)
-        question = Question(
-            id=question_dict["id"],
-            question_text=question_dict["text"],
-            options=question_dict["options"],
-            correct_answer=question_dict["correct_answer"],
-            explanation=question_dict.get("explanation", ""),
-            domain=question_dict["domain"],
-            topic=question_dict["topics"][0] if question_dict.get("topics") else None,
-            tags=question_dict.get("topics", []),
-            difficulty=question_dict.get("difficulty", "medium"),
-        )
+        # Handle both dict and Question object returns
+        if isinstance(question_result, Question):
+            question = question_result
+        else:
+            # Convert dict to Question object (repository returns dicts)
+            question = Question(
+                id=question_result["id"],
+                question_text=question_result["text"],
+                options=question_result["options"],
+                correct_answer=question_result["correct_answer"],
+                explanation=question_result.get("explanation", ""),
+                domain=question_result["domain"],
+                topic=question_result["topics"][0] if question_result.get("topics") else None,
+                tags=question_result.get("topics", []),
+                difficulty=question_result.get("difficulty", "medium"),
+            )
 
         # Check if correct
         is_correct = question.correct_answer == answer_given

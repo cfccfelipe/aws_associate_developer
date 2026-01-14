@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Flashcard Detail{% endblock %}
+
+{% block content %}
+<h2>📇 Flashcard Details</h2>
+
+{% if error %}
+<div class="card" style="background: #f8d7da; border-left-color: #dc3545; text-align: center; padding: 60px 30px;">
+    <h3 style="color: #721c24;">⚠️ {{ error }}</h3>
+    <a href="{% url 'flashcards:browse' %}" class="btn" style="text-decoration: none; margin-top: 20px;">
+        ← Back to Browse
+    </a>
+</div>
+{% else %}
+<!-- Domain Badge -->
+<div style="margin-bottom: 20px;">
+    <span
+        style="padding: 10px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 20px; font-weight: bold; font-size: 1.1em;">
+        {{ card.domain }}
+    </span>
+</div>
+
+<!-- Card Content -->
+<div class="card" style="margin-bottom: 20px;">
+    <h3 style="color: #667eea;">🎴 Question (Front)</h3>
+    <div
+        style="padding: 20px; margin-top: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+        <p style="font-size: 1.2em; line-height: 1.8; white-space: pre-wrap;">{{ card.front }}</p>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+    <h3 style="color: #28a745;">✅ Answer (Back)</h3>
+    <div
+        style="padding: 20px; margin-top: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #28a745;">
+        <p style="font-size: 1.1em; line-height: 1.8; white-space: pre-wrap;">{{ card.back }}</p>
+    </div>
+</div>
+
+<!-- Metadata -->
+<div class="card" style="margin-bottom: 20px;">
+    <h3 style="color: #0066cc;">📊 Learning Progress</h3>
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <div style="font-size: 0.9em; color: #666; margin-bottom: 5px;">Reviews</div>
+            <div style="font-size: 1.5em; font-weight: bold; color: #0066cc;">{{ card.review_count }}</div>
+        </div>
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <div style="font-size: 0.9em; color: #666; margin-bottom: 5px;">Repetitions</div>
+            <div style="font-size: 1.5em; font-weight: bold; color: #0066cc;">{{ card.repetitions }}</div>
+        </div>
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <div style="font-size: 0.9em; color: #666; margin-bottom: 5px;">Ease Factor</div>
+            <div style="font-size: 1.5em; font-weight: bold; color: #0066cc;">{{ card.ease_factor|floatformat:2 }}</div>
+        </div>
+        <div style="padding: 15px; background: #e7f3ff; border-radius: 8px;">
+            <div style="font-size: 0.9em; color: #666; margin-bottom: 5px;">Interval (Days)</div>
+            <div style="font-size: 1.5em; font-weight: bold; color: #0066cc;">{{ card.interval_days }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Schedule -->
+<div class="card" style="margin-bottom: 20px;">
+    <h3 style="color: #856404;">📅 Review Schedule</h3>
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+        <div style="padding: 20px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #856404;">
+            <div style="font-size: 0.9em; color: #856404; margin-bottom: 5px;">Last Reviewed</div>
+            <div style="font-size: 1.1em; font-weight: bold; color: #856404;">
+                {% if card.last_reviewed %}
+                {{ card.last_reviewed|date:"M j, Y g:i A" }}
+                {% else %}
+                Never reviewed
+                {% endif %}
+            </div>
+        </div>
+        <div style="padding: 20px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #856404;">
+            <div style="font-size: 0.9em; color: #856404; margin-bottom: 5px;">Next Review</div>
+            <div style="font-size: 1.1em; font-weight: bold; color: #856404;">
+                {{ card.next_review|date:"M j, Y g:i A" }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Topics -->
+{% if card.topics %}
+<div class="card" style="margin-bottom: 20px;">
+    <h3 style="color: #6f42c1;">🏷️ Topics</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+        {% for topic in card.topics %}
+        <span style="padding: 8px 15px; background: #e7e3ff; color: #6f42c1; border-radius: 20px; font-size: 0.9em;">
+            {{ topic }}
+        </span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Technical Details -->
+<div class="card" style="background: #f8f9fa; border-left-color: #999;">
+    <h3 style="color: #666;">🔧 Technical Details</h3>
+    <div style="margin-top: 15px; font-family: monospace; font-size: 0.9em; color: #666;">
+        <strong>Card ID:</strong> {{ card.card_id }}
+    </div>
+</div>
+
+<!-- Actions -->
+<div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+    <a href="{% url 'flashcards:study' %}" class="btn" style="text-decoration: none;">
+        🚀 Study This Card
+    </a>
+    <a href="{% url 'flashcards:browse' %}" class="btn btn-secondary" style="text-decoration: none;">
+        ← Back to Browse
+    </a>
+    <a href="{% url 'flashcards:home' %}" class="btn btn-secondary" style="text-decoration: none;">
+        🏠 Home
+    </a>
+</div>
+{% endif %}
+{% endblock %}

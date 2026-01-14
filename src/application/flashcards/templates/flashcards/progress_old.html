@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AWS Exam Prep{% endblock %}
+
+{% block content %}
+<h2>📊 Learning Dashboard</h2>
+
+{% if total_cards == 0 %}
+<div class="card" style="text-align: center; padding: 60px 30px;">
+    <div style="font-size: 3em; margin-bottom: 20px;">📚</div>
+    <h3>Start Your First Study Session</h3>
+    <p style="margin-top: 15px; color: #666; max-width: 600px; margin-left: auto; margin-right: auto;">
+        Begin studying flashcards to track your learning progress.
+    </p>
+    <a href="{% url 'flashcards:study' %}" class="btn" style="text-decoration: none; margin-top: 20px;">
+        🚀 Start Studying
+    </a>
+</div>
+{% else %}
+
+<!-- Summary Cards -->
+<div
+    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <div class="card"
+        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 30px;">
+        <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 10px;">📚 Total Cards</div>
+        <div style="font-size: 2.8em; font-weight: bold;">{{ total_cards }}</div>
+        <div style="font-size: 0.8em; opacity: 0.8; margin-top: 10px;">{{ cards_reviewed_ever }} reviewed</div>
+    </div>
+    <div class="card"
+        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; text-align: center; padding: 30px;">
+        <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 10px;">⏰ Due Today</div>
+        <div style="font-size: 2.8em; font-weight: bold;">{{ cards_due_today }}</div>
+        <div style="font-size: 0.8em; opacity: 0.8; margin-top: 10px;">{{ cards_reviewed_today }} done today</div>
+    </div>
+    <div class="card"
+        style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; text-align: center; padding: 30px;">
+        <div style="font-size: 0.9em; opacity: 0.9; margin-bottom: 10px;">✅ This Week</div>
+        <div style="font-size: 2.8em; font-weight: bold;">{{ cards_reviewed_7d }}</div>
+        <div style="font-size: 0.8em; opacity: 0.8; margin-top: 10px;">cards reviewed</div>
+    </div>
+</div>
+
+<!-- Progress Levels -->
+<div class="card" style="margin-bottom: 30px;">
+    <h3 style="margin-bottom: 20px;">📈 Learning Progress Breakdown</h3>
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-bottom: 20px;">
+        <div style="text-align: center; padding: 20px; border-radius: 8px; background: #fff3cd;">
+            <div style="font-size: 2em; font-weight: bold; color: #856404;">{{ progress_levels.struggling }}</div>
+            <div style="font-size: 0.85em; color: #856404;">😓 Struggling</div>
+            <div style="font-size: 0.75em; opacity: 0.7; margin-top: 5px;">(0 reps)</div>
+        </div>
+        <div style="text-align: center; padding: 20px; border-radius: 8px; background: #d1ecf1;">
+            <div style="font-size: 2em; font-weight: bold; color: #0c5460;">{{ progress_levels.learning }}</div>
+            <div style="font-size: 0.85em; color: #0c5460;">📚 Learning</div>
+            <div style="font-size: 0.75em; opacity: 0.7; margin-top: 5px;">(1 rep)</div>
+        </div>
+        <div style="text-align: center; padding: 20px; border-radius: 8px; background: #d4edda;">
+            <div style="font-size: 2em; font-weight: bold; color: #155724;">{{ progress_levels.progressing }}</div>
+            <div style="font-size: 0.85em; color: #155724;">🌱 Progressing</div>
+            <div style="font-size: 0.75em; opacity: 0.7; margin-top: 5px;">(2 reps)</div>
+        </div>
+        <div style="text-align: center; padding: 20px; border-radius: 8px; background: #c3e6cb;">
+            <div style="font-size: 2em; font-weight: bold; color: #155724;">{{ progress_levels.mastered }}</div>
+            <div style="font-size: 0.85em; color: #155724;">✅ Mastered</div>
+            <div style="font-size: 0.75em; opacity: 0.7; margin-top: 5px;">(3+ reps)</div>
+        </div>
+    </div>
+    <div style="padding: 15px; background: #e7f3ff; border-radius: 8px; font-size: 0.9em;">
+        <strong>💡 How Progress Works:</strong> Each time you rate a card 3-5 (Good/Easy/Perfect), your repetition count
+        increases.
+        Rating 0-2 (Again/Hard) resets it. Master a card by successfully reviewing it 3 times in a row!
+    </div>
+</div>
+
+<!-- Quiz Statistics -->
+{% if total_quiz_attempts > 0 %}
+<div class="card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); margin-bottom: 30px;">
+    <h3 style="color: #fff; margin-bottom: 20px;">🎯 Quiz Progress</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+        <div style="text-align: center; color: white;">
+            <div style="font-size: 2.5em; font-weight: bold;">{{ total_quiz_attempts }}</div>
+            <div style="font-size: 0.9em; opacity: 0.9;">Total Attempts</div>
+        </div>
+        <div style="text-align: center; color: white;">
+            <div style="font-size: 2.5em; font-weight: bold;">{{ correct_quiz_answers }}</div>
+            <div style="font-size: 0.9em; opacity: 0.9;">Correct Answers</div>
+        </div>
+        <div style="text-align: center; color: white;">
+            <div style="font-size: 2.5em; font-weight: bold;">{{ quiz_accuracy|floatformat:0 }}%</div>
+            <div style="font-size: 0.9em; opacity: 0.9;">Accuracy</div>
+        </div>
+        <div style="text-align: center; color: white;">
+            <div style="font-size: 2.5em; font-weight: bold;">{{ quiz_attempts_today }}</div>
+            <div style="font-size: 0.9em; opacity: 0.9;">Today</div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card"
+    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-bottom: 30px; text-align: center; padding: 30px;">
+    <h3 style="color: #fff; margin-bottom: 15px;">🎯 Ready for a Quiz?</h3>
+    <p style="color: #fff; opacity: 0.95; font-size: 1.1em; margin-bottom: 20px;">
+        Test your knowledge with practice questions! Your quiz statistics will appear here once you start.
+    </p>
+    <a href="/quiz/" class="btn"
+        style="text-decoration: none; background: #fff; color: #667eea; font-size: 1.1em; padding: 15px 40px;">
+        Take a Quiz →
+    </a>
+</div>
+{% endif %}
+
+<!-- Study Action -->
+{% if cards_due_today > 0 %}
+<div class="card"
+    style="background: #fff3cd; border-left: 4px solid #856404; margin-bottom: 30px; text-align: center; padding: 30px;">
+    <h3 style="color: #856404; margin-bottom: 15px;">🎯 Ready to Study!</h3>
+    <p style="color: #856404; font-size: 1.1em; margin-bottom: 20px;">
+        You have <strong>{{ cards_due_today }} card{{ cards_due_today|pluralize }}</strong> waiting for review
+    </p>
+    <a href="{% url 'flashcards:study' %}" class="btn"
+        style="text-decoration: none; background: #856404; font-size: 1.1em; padding: 15px 40px;">
+        Start Studying Now →
+    </a>
+</div>
+{% else %}
+<div class="card"
+    style="background: #d4edda; border-left: 4px solid #28a745; margin-bottom: 30px; text-align: center; padding: 30px;">
+    <h3 style="color: #155724; margin-bottom: 15px;">🎉 All Caught Up!</h3>
+    <p style="color: #155724;">No cards due right now. Great work!</p>
+</div>
+{% endif %}
+
+<!-- Domain Progress -->
+<div class="card" style="margin-bottom: 30px;">
+    <h3 style="color: #667eea; margin-bottom: 20px;">📚 Progress by Domain</h3>
+    {% if domain_stats %}
+    {% for stat in domain_stats %}
+    <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="font-weight: bold; font-size: 1.1em; color: #667eea;">{{ stat.domain }}</span>
+            <span style="font-size: 0.9em; color: #666;">{{ stat.total }} cards ({{ stat.reviewed }} reviewed)</span>
+        </div>
+        <div
+            style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; font-size: 0.85em;">
+            <span style="text-align: center; padding: 8px; background: #fff3cd; border-radius: 4px;">
+                <div style="font-weight: bold; color: #856404;">{{ stat.struggling }}</div>
+                <div style="font-size: 0.8em; opacity: 0.8;">Struggling</div>
+            </span>
+            <span style="text-align: center; padding: 8px; background: #d1ecf1; border-radius: 4px;">
+                <div style="font-weight: bold; color: #0c5460;">{{ stat.learning }}</div>
+                <div style="font-size: 0.8em; opacity: 0.8;">Learning</div>
+            </span>
+            <span style="text-align: center; padding: 8px; background: #d4edda; border-radius: 4px;">
+                <div style="font-weight: bold; color: #155724;">{{ stat.progressing }}</div>
+                <div style="font-size: 0.8em; opacity: 0.8;">Progressing</div>
+            </span>
+            <span style="text-align: center; padding: 8px; background: #c3e6cb; border-radius: 4px;">
+                <div style="font-weight: bold; color: #155724;">{{ stat.mastered }}</div>
+                <div style="font-size: 0.8em; opacity: 0.8;">Mastered</div>
+            </span>
+        </div>
+        <div style="background: #e9ecef; border-radius: 10px; overflow: hidden; height: 20px; position: relative;">
+            <div
+                style="background: linear-gradient(90deg, #28a745 0%, #20c997 100%); height: 100%; width: {{ stat.mastery_percent|floatformat:0 }}%; transition: width 0.3s;">
+            </div>
+            <span
+                style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 0.75em; font-weight: bold; color: #333;">
+                {{ stat.mastery_percent|floatformat:0 }}% Mastered (Ease: {{ stat.avg_ease|floatformat:1 }})
+            </span>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p style="color: #666;">Start studying to see your progress by domain.</p>
+    {% endif %}
+</div>
+
+<!-- Quick Tips -->
+<div class="card" style="background: #e7f3ff; border-left: 4px solid #0066cc;">
+    <h3 style="color: #0066cc; margin-bottom: 15px;">💡 Learning Tips</h3>
+    <ul style="margin-left: 20px; color: #0066cc; line-height: 1.8;">
+        <li><strong>Study daily:</strong> Regular review is more effective than cramming</li>
+        <li><strong>Be honest:</strong> Rate your recall honestly (0-5) for optimal scheduling</li>
+        <li><strong>Focus on weak areas:</strong> Cards you struggle with will appear more frequently</li>
+        <li><strong>Mastery takes time:</strong> Cards need 3+ successful reviews to be mastered</li>
+    </ul>
+</div>
+
+{% endif %}
+
+<!-- Navigation -->
+<div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+    <a href="{% url 'flashcards:study' %}" class="btn" style="text-decoration: none;">
+        🚀 Study Cards
+    </a>
+    <a href="{% url 'flashcards:browse' %}" class="btn btn-secondary" style="text-decoration: none;">
+        📚 Browse All
+    </a>
+    <a href="{% url 'flashcards:home' %}" class="btn btn-secondary" style="text-decoration: none;">
+        ← Back
+    </a>
+</div>
+{% endblock %}
