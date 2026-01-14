@@ -101,6 +101,25 @@ CREATE TABLE IF NOT EXISTS study_progress (
 CREATE INDEX IF NOT EXISTS idx_study_progress_user_id ON study_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_study_progress_study_date ON study_progress(study_date);
 
+-- Create table for questions
+CREATE TABLE IF NOT EXISTS questions (
+    id VARCHAR(255) PRIMARY KEY,
+    text TEXT NOT NULL,
+    options JSONB NOT NULL,
+    correct_answer VARCHAR(10) NOT NULL,
+    explanation TEXT,
+    domain VARCHAR(100) NOT NULL,
+    topics TEXT[] NOT NULL,
+    difficulty VARCHAR(20) DEFAULT 'medium',
+    source_file TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create indexes for questions
+CREATE INDEX IF NOT EXISTS idx_questions_domain ON questions(domain);
+CREATE INDEX IF NOT EXISTS idx_questions_difficulty ON questions(difficulty);
+CREATE INDEX IF NOT EXISTS idx_questions_topics ON questions USING GIN(topics);
+
 -- Grant permissions
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO aws_exam_user;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO aws_exam_user;
