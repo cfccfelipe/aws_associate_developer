@@ -1,188 +1,382 @@
 {% extends 'base.html' %}
 
-{% block title %}Study Session - Flashcards{% endblock %}
+{% block title %}{{ title }} - AWS Flashcards{% endblock %}
 
 {% block content %}
-<h2>📖 Study Session</h2>
+<h2>🎴 {{ title }}</h2>
 
 {% if error %}
-<div class="card" style="background: #f8d7da; border-left-color: #dc3545;">
-    <h3 style="color: #721c24;">⚠️ Error</h3>
+<div class="card error-card">
+    <h3>⚠️ Error</h3>
     <p>{{ error }}</p>
-    <a href="{% url 'flashcards:study' %}" class="btn" style="text-decoration: none; margin-top: 15px;">
-        Try Again
-    </a>
+    <a href="{% url 'flashcards:study' %}" class="btn">Try Again</a>
 </div>
 {% elif no_cards %}
-<div class="card"
-    style="text-align: center; padding: 60px 30px; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);">
-    <div style="font-size: 3em; margin-bottom: 20px;">🎉</div>
-    <h3 style="color: #155724;">All Caught Up!</h3>
-    <p style="max-width: 600px; margin: 20px auto; line-height: 1.6; color: #155724;">
-        {{ message }}
-    </p>
-    <p style="margin-top: 15px; color: #155724;">
-        Come back later to review cards due for repetition.
-    </p>
-    <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-        <a href="{% url 'flashcards:home' %}" class="btn" style="text-decoration: none;">
-            ← Back to Flashcards
-        </a>
-        <a href="{% url 'quiz:start' %}" class="btn" style="text-decoration: none;">
-            Try a Quiz
-        </a>
-    </div>
+<div class="card success-card">
+    <h3>✅ All Caught Up!</h3>
+    <p>{{ message }}</p>
+    <p style="margin-top: 20px;">Check back later for more cards to review.</p>
+    <!-- TODO: Add links to Browse and Progress views when implemented -->
 </div>
 {% else %}
-<!-- Progress indicator -->
-<div
-    style="margin-bottom: 20px; padding: 15px; background: #e7f3ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
-    <div>
-        <strong style="color: #0066cc;">📚 Cards Remaining:</strong>
-        <span style="font-size: 1.2em; margin-left: 10px;">{{ cards_remaining }}</span>
+<div class="flashcard-container">
+    <!-- Progress Indicator -->
+    <div class="progress-bar">
+        <div class="progress-info">
+            <span>📊 Cards Remaining: <strong>{{ cards_remaining }}</strong></span>
+            <span class="domain-badge domain-{{ card.category|lower|cut:' ' }}">{{ card.category }}</span>
+        </div>
     </div>
-    <div>
-        <span style="padding: 8px 15px; background: white; border-radius: 20px; color: #0066cc; font-weight: bold;">
-            {{ card.domain }}
-        </span>
-    </div>
-</div>
 
-<!-- Flashcard container -->
-<div id="flashcard-container" style="margin: 30px auto; max-width: 800px;">
-    <div class="card"
-        style="min-height: 400px; padding: 40px; position: relative; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-        <!-- Front of card -->
-        <div id="card-front"
-            style="min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <div style="position: absolute; top: 20px; left: 20px; font-size: 0.9em; opacity: 0.8;">
-                Question
+    <!-- Flashcard Display -->
+    <div class="flashcard" id="flashcard">
+        <div class="flashcard-front" id="flashcard-front">
+            <h3>Question</h3>
+            <div class="flashcard-content">
+                {{ card.front|linebreaks }}
             </div>
-            <p style="font-size: 1.4em; line-height: 1.6; text-align: center; margin: 20px 0;">
-                {{ card.front }}
-            </p>
-            <button id="reveal-btn" onclick="revealAnswer()" class="btn"
-                style="margin-top: 30px; background: white; color: #667eea; font-weight: bold; padding: 15px 40px; font-size: 1.1em;">
-                Reveal Answer (Space)
-            </button>
         </div>
 
-        <!-- Back of card (hidden initially) -->
-        <div id="card-back" style="display: none; min-height: 300px;">
-            <div style="position: absolute; top: 20px; left: 20px; font-size: 0.9em; opacity: 0.8;">
-                Answer
-            </div>
-            <div
-                style="margin: 40px 0 30px 0; padding: 30px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; backdrop-filter: blur(10px);">
-                <p style="font-size: 1.2em; line-height: 1.8; white-space: pre-wrap;">{{ card.back }}</p>
-            </div>
-
-            <div style="margin-top: 40px;">
-                <p style="text-align: center; margin-bottom: 20px; font-size: 1.1em; opacity: 0.9;">
-                    How well did you know this?
-                </p>
-                <form method="POST" id="rating-form">
-                    {% csrf_token %}
-                    <input type="hidden" name="card_id" value="{{ card.card_id }}">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px;">
-                        <button type="submit" name="quality" value="0" class="rating-btn" data-key="0"
-                            style="padding: 15px; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s;">
-                            0 - Again
-                        </button>
-                        <button type="submit" name="quality" value="1" class="rating-btn" data-key="1"
-                            style="padding: 15px; background: #fd7e14; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s;">
-                            1 - Hard
-                        </button>
-                        <button type="submit" name="quality" value="2" class="rating-btn" data-key="2"
-                            style="padding: 15px; background: #ffc107; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s;">
-                            2 - Difficult
-                        </button>
-                        <button type="submit" name="quality" value="3" class="rating-btn" data-key="3"
-                            style="padding: 15px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s;">
-                            3 - Good
-                        </button>
-                        <button type="submit" name="quality" value="4" class="rating-btn" data-key="4"
-                            style="padding: 15px; background: #17a2b8; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s;">
-                            4 - Easy
-                        </button>
-                        <button type="submit" name="quality" value="5" class="rating-btn" data-key="5"
-                            style="padding: 15px; background: #6f42c1; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.2s;">
-                            5 - Perfect
-                        </button>
-                    </div>
-                </form>
+        <div class="flashcard-back" id="flashcard-back" style="display: none;">
+            <h3>Answer</h3>
+            <div class="flashcard-content">
+                {{ card.back|linebreaks }}
             </div>
         </div>
     </div>
-</div>
 
-<!-- Keyboard shortcuts help -->
-<div class="card" style="background: #fff3cd; border-left-color: #856404; margin-top: 30px;">
-    <h3 style="color: #856404;">⌨️ Keyboard Shortcuts</h3>
-    <ul style="margin-left: 20px; margin-top: 10px; color: #856404;">
-        <li><kbd>Space</kbd> - Reveal answer</li>
-        <li><kbd>0-5</kbd> - Rate quality after revealing</li>
-    </ul>
-</div>
+    <!-- Reveal Button -->
+    <div class="action-buttons" id="reveal-section">
+        <button class="btn btn-large" onclick="revealAnswer()" id="reveal-btn">
+            👁️ Reveal Answer <span style="opacity: 0.7; font-size: 0.9em;">(Space)</span>
+        </button>
+    </div>
 
-<script>
-    function revealAnswer() {
-        document.getElementById('card-front').style.display = 'none';
-        document.getElementById('card-back').style.display = 'block';
+    <!-- Quality Rating Buttons -->
+    <form method="POST" id="rating-form" style="display: none;">
+        {% csrf_token %}
+        <input type="hidden" name="card_id" value="{{ card.id }}">
+
+        <div class="rating-section">
+            <h3>How well did you recall this?</h3>
+            <div class="quality-buttons">
+                <button type="submit" name="quality" value="0" class="quality-btn quality-0"
+                    title="Complete blackout - no recall">
+                    <div class="quality-number">0</div>
+                    <div class="quality-label">Again</div>
+                    <div class="quality-description">No recall</div>
+                </button>
+
+                <button type="submit" name="quality" value="1" class="quality-btn quality-1"
+                    title="Incorrect, but correct seemed familiar">
+                    <div class="quality-number">1</div>
+                    <div class="quality-label">Hard</div>
+                    <div class="quality-description">Barely familiar</div>
+                </button>
+
+                <button type="submit" name="quality" value="2" class="quality-btn quality-2"
+                    title="Incorrect, but correct seemed easy to recall">
+                    <div class="quality-number">2</div>
+                    <div class="quality-label">Difficult</div>
+                    <div class="quality-description">Almost there</div>
+                </button>
+
+                <button type="submit" name="quality" value="3" class="quality-btn quality-3"
+                    title="Correct with significant effort">
+                    <div class="quality-number">3</div>
+                    <div class="quality-label">Good</div>
+                    <div class="quality-description">Correct with effort</div>
+                </button>
+
+                <button type="submit" name="quality" value="4" class="quality-btn quality-4"
+                    title="Correct with hesitation">
+                    <div class="quality-number">4</div>
+                    <div class="quality-label">Easy</div>
+                    <div class="quality-description">Correct with pause</div>
+                </button>
+
+                <button type="submit" name="quality" value="5" class="quality-btn quality-5"
+                    title="Perfect response - immediate recall">
+                    <div class="quality-number">5</div>
+                    <div class="quality-label">Perfect</div>
+                    <div class="quality-description">Instant recall</div>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<style>
+    .flashcard-container {
+        max-width: 900px;
+        margin: 0 auto;
     }
 
-    // Add visual feedback when rating button is clicked
-    document.querySelectorAll('.rating-btn').forEach(button => {
-        button.addEventListener('click', function (e) {
-            // Show loading state
-            this.style.transform = 'scale(0.95)';
-            this.style.opacity = '0.7';
-            this.textContent = '✓ Saving...';
+    .progress-bar {
+        background: #f8f9fa;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        border-left: 4px solid #667eea;
+    }
 
-            // Disable all buttons to prevent double-click
-            document.querySelectorAll('.rating-btn').forEach(btn => {
-                btn.disabled = true;
-            });
-        });
-    });
+    .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .domain-badge {
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 600;
+        color: white;
+    }
+
+    .domain-development {
+        background: #28a745;
+    }
+
+    .domain-security {
+        background: #dc3545;
+    }
+
+    .domain-deployment {
+        background: #007bff;
+    }
+
+    .domain-troubleshooting {
+        background: #ffc107;
+        color: #333;
+    }
+
+    .domain-troubleshootingandoptimization {
+        background: #ffc107;
+        color: #333;
+    }
+
+    .flashcard {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        min-height: 300px;
+        transition: transform 0.3s ease;
+    }
+
+    .flashcard:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .flashcard h3 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+    }
+
+    .flashcard-content {
+        font-size: 1.1em;
+        line-height: 1.8;
+        color: #333;
+    }
+
+    .action-buttons {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .btn-large {
+        padding: 16px 40px;
+        font-size: 1.2em;
+    }
+
+    .rating-section {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 12px;
+        border-left: 4px solid #667eea;
+    }
+
+    .rating-section h3 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .quality-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 15px;
+    }
+
+    .quality-btn {
+        background: white;
+        border: 2px solid #ddd;
+        padding: 20px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        font-family: inherit;
+    }
+
+    .quality-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .quality-number {
+        font-size: 2em;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .quality-label {
+        font-size: 1.1em;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .quality-description {
+        font-size: 0.85em;
+        color: #666;
+    }
+
+    .quality-0 {
+        border-color: #dc3545;
+    }
+
+    .quality-0:hover {
+        background: #dc3545;
+        color: white;
+        border-color: #dc3545;
+    }
+
+    .quality-0:hover .quality-description {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .quality-1 {
+        border-color: #fd7e14;
+    }
+
+    .quality-1:hover {
+        background: #fd7e14;
+        color: white;
+        border-color: #fd7e14;
+    }
+
+    .quality-1:hover .quality-description {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .quality-2 {
+        border-color: #ffc107;
+    }
+
+    .quality-2:hover {
+        background: #ffc107;
+        color: #333;
+        border-color: #ffc107;
+    }
+
+    .quality-3 {
+        border-color: #17a2b8;
+    }
+
+    .quality-3:hover {
+        background: #17a2b8;
+        color: white;
+        border-color: #17a2b8;
+    }
+
+    .quality-3:hover .quality-description {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .quality-4 {
+        border-color: #28a745;
+    }
+
+    .quality-4:hover {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+    }
+
+    .quality-4:hover .quality-description {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .quality-5 {
+        border-color: #007bff;
+    }
+
+    .quality-5:hover {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+
+    .quality-5:hover .quality-description {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .error-card {
+        background: #f8d7da;
+        border-left-color: #dc3545;
+    }
+
+    .success-card {
+        background: #d4edda;
+        border-left-color: #28a745;
+    }
+
+    @media (max-width: 768px) {
+        .quality-buttons {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .flashcard {
+            padding: 25px;
+        }
+    }
+</style>
+
+<script>
+    let answerRevealed = false;
+
+    function revealAnswer() {
+        document.getElementById('flashcard-back').style.display = 'block';
+        document.getElementById('reveal-section').style.display = 'none';
+        document.getElementById('rating-form').style.display = 'block';
+        answerRevealed = true;
+    }
 
     // Keyboard shortcuts
     document.addEventListener('keydown', function (event) {
-        // Space bar - reveal answer
-        if (event.code === 'Space' && document.getElementById('card-front').style.display !== 'none') {
+        // Space bar to reveal answer
+        if (event.code === 'Space' && !answerRevealed) {
             event.preventDefault();
             revealAnswer();
-            return;
         }
 
-        // Number keys 0-5 - rate quality (only after answer is revealed)
-        if (document.getElementById('card-back').style.display !== 'none') {
-            const key = event.key;
-            if (key >= '0' && key <= '5') {
-                event.preventDefault();
-                const button = document.querySelector(`button[data-key="${key}"]`);
-                if (button) {
-                    button.click();
-                }
+        // Number keys 0-5 for quality rating
+        if (answerRevealed && event.key >= '0' && event.key <= '5') {
+            event.preventDefault();
+            const form = document.getElementById('rating-form');
+            const button = form.querySelector(`button[value="${event.key}"]`);
+            if (button) {
+                button.click();
             }
         }
     });
-
-    // Button hover effects
-    document.querySelectorAll('.rating-btn').forEach(btn => {
-        btn.addEventListener('mouseenter', function () {
-            this.style.transform = 'scale(1.05)';
-        });
-        btn.addEventListener('mouseleave', function () {
-            this.style.transform = 'scale(1)';
-        });
-    });
 </script>
-{% endif %}
-
-<div style="margin-top: 30px; text-align: center;">
-    <a href="{% url 'flashcards:home' %}" class="btn btn-secondary" style="text-decoration: none;">
-        ← Back to Flashcards
-    </a>
-</div>
 {% endblock %}

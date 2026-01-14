@@ -77,8 +77,13 @@ def study_flashcards(request):
     # Get total due cards count
     total_due = flashcard_service.get_total_due_cards()
 
+    # Convert DTO to dict and rename keys to match old template expectations
+    card_dict = card_dto.to_dict()
+    card_dict["id"] = card_dict["card_id"]  # Old template uses {{ card.id }}
+    card_dict["category"] = card_dict["domain"]  # Old template uses {{ card.category }}
+
     context = {
-        "card": card_dto.to_dict(),
+        "card": card_dict,
         "cards_remaining": total_due,
         "title": "Study Flashcards",
     }

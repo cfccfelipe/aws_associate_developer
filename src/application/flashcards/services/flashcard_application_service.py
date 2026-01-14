@@ -109,7 +109,11 @@ class FlashcardApplicationService:
 
         # Convert domain entity to DTO
         card = due_cards[0]
-        return FlashcardResponse(
+        import logging
+
+        logger = logging.getLogger(__name__)
+        logger.warning(f"DEBUG: Creating FlashcardResponse with card.id={repr(card.id)}, type={type(card.id)}")
+        response = FlashcardResponse(
             card_id=card.id,
             front=card.front,
             back=card.back,
@@ -120,6 +124,8 @@ class FlashcardApplicationService:
             review_count=card.review_count,
             topics=[],
         )
+        logger.warning(f"DEBUG: FlashcardResponse created with card_id={repr(response.card_id)}")
+        return response
 
     def get_total_due_cards(self) -> int:
         """
@@ -407,7 +413,9 @@ class FlashcardApplicationService:
                        ORDER BY DATE(next_review)
                        LIMIT 30"""
                 )
-                calendar_data = [{"date": row[0], "count": row[1]} for row in cur.fetchall()]
+                calendar_data = [
+                    {"date": row["review_date"], "count": row["card_count"]} for row in cur.fetchall()
+                ]
 
                 # Study recommendations
                 cur.execute(
