@@ -51,9 +51,10 @@ def get_question_repository():
     repo_type = os.getenv("QUESTION_REPOSITORY", "postgres")
 
     if repo_type == "json":
-        resources_path = os.getenv("RESOURCES_PATH", "resources")
-        return JSONQuestionRepository(base_path=resources_path)
-    else:
+        # JSON repository removed, fallback to PostgreSQL
+        repo_type = "postgres"
+
+    if repo_type == "postgres":
         # PostgreSQL repository (default)
         db_manager = get_database_session_manager()
         return PostgreSQLQuestionRepository(db_manager)

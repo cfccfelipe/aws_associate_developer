@@ -411,28 +411,6 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
 
     def clear_and_reload(self) -> int:
         """Clear all questions and reload (not implemented for PostgreSQL)"""
-        raise NotImplementedError("clear_and_reload is not supported for PostgreSQL repository")
-        """
-        Get questions by topic
-
-        Args:
-            topic: Topic name
-            limit: Optional limit on number of questions
-
-        Returns:
-            List of questions as dicts
-        """
-        cursor = self.connection.cursor(cursor_factory=RealDictCursor)
-        try:
-            query = "SELECT * FROM questions WHERE %s = ANY(topics) ORDER BY id"
-            if limit:
-                query += f" LIMIT {limit}"
-
-            cursor.execute(query, (topic,))
-            rows = cursor.fetchall()
-            return [dict(row) for row in rows]
-        finally:
-            cursor.close()
 
     def get_random(
         self,
@@ -712,6 +690,10 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
 
     def __del__(self):
         """Close connection if we own it"""
-        if hasattr(self, "_owns_connection") and self._owns_connection:
-            if hasattr(self, "connection") and self.connection:
-                self.connection.close()
+        if (
+            hasattr(self, "_owns_connection")
+            and self._owns_connection
+            and hasattr(self, "connection")
+            and self.connection
+        ):
+            self.connection.close()

@@ -75,7 +75,7 @@ class PostgreSQLQuestionAttemptRepository(QuestionAttemptRepositoryPort):
         except psycopg2.IntegrityError as e:
             self.connection.rollback()
             if "unique constraint" in str(e).lower() or "duplicate key" in str(e).lower():
-                raise ValueError(f"attempt_id already exists: {attempt.attempt_id}")
+                raise ValueError(f"attempt_id already exists: {attempt.attempt_id}") from None
             raise
         finally:
             cursor.close()

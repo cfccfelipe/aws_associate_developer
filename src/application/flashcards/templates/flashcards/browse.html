@@ -17,7 +17,7 @@
                 <option value="">All Domains</option>
                 {% for domain in domains %}
                 {# Django requires spaces around == operator #}
-                <option value="{{ domain }}" {% if current_domain==domain %}selected{% endif %}>{{ domain }}</option>
+                <option value="{{ domain }}" {% if current_domain == domain %}selected{% endif %}>{{ domain }}</option>
                 {% endfor %}
             </select>
         </div>
@@ -34,9 +34,9 @@
             <label style="display: block; margin-bottom: 5px; font-weight: bold;">Sort By:</label>
             <select name="sort" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
                 {# Django requires spaces around == operator #}
-                <option value="next_review" {% if current_sort=="next_review" %}selected{% endif %}>Due Date (Urgency)
+                <option value="next_review" {% if current_sort == "next_review" %}selected{% endif %}>Due Date (Urgency)
                 </option>
-                <option value="domain" {% if current_sort=="domain" %}selected{% endif %}>Domain (A-Z)</option>
+                <option value="domain" {% if current_sort == "domain" %}selected{% endif %}>Domain (A-Z)</option>
             </select>
         </div>
 
