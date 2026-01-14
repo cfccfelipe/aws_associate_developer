@@ -149,7 +149,7 @@ docker compose exec -w /app/src/application -T web pytest --cov=. --cov-report=h
 open htmlcov/index.html
 ```
 
-**Current Coverage**: 49% (177 passing tests)
+**Current Coverage**: 50% (177 passing tests)
 
 ---
 
@@ -194,4 +194,8 @@ make start
 
 ## 📝 License
 
-MIT License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to contribute to this project.

@@ -29,6 +29,13 @@ test:
   script:
     - make test
   coverage: '/TOTAL.*\s+(\d+%)$/'
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+      allow_failure: false
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+      allow_failure: false
   artifacts:
     reports:
       coverage_report:
@@ -37,10 +44,6 @@ test:
     paths:
       - htmlcov/
     expire_in: 1 week
-  only:
-    - main
-    - merge_requests
-    - tags
 
 # Lint job
 lint:
@@ -51,10 +54,11 @@ lint:
     - uv sync
   script:
     - make lint
-  only:
-    - main
-    - merge_requests
-    - tags
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
 
 # Format check job (optional)
 format-check:
@@ -66,6 +70,8 @@ format-check:
   script:
     - make format-check
   allow_failure: true
-  only:
-    - main
-    - merge_requests
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
