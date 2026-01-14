@@ -28,6 +28,9 @@ wheels/
 venv/
 ENV/
 
+# UV package manager
+uv.lock
+
 # IDEs
 .vscode/
 .idea/
