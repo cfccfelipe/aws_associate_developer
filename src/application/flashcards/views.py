@@ -1,54 +1,34 @@
-"""Flashcard views"""
+"""
+Flashcard Views - Clean MVC Pattern
+
+Views handle HTTP requests/responses and delegate to services.
+Views are thin - they parse requests into DTOs and call services.
+
+MVC Architecture:
+- Models: Domain entities (Flashcard, Question, etc.)
+- Views: This file - handle HTTP, use DTOs, delegate to services
+- Controllers: Application Services - orchestrate business logic
+- Templates: flashcards/templates/ - presentation layer
+"""
 
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 
+from .services import FlashcardApplicationService
+
+# Initialize service (in production, use dependency injection)
+flashcard_service = FlashcardApplicationService()
+
 
 def flashcard_home(request):
     """Flashcard home page with statistics"""
-    from psycopg2.extras import DictCursor
-
-    from infrastructure.database.database_session_manager import DatabaseSessionManager
-
-    session_manager = DatabaseSessionManager()
-
-    # Get flashcard statistics
-    try:
-        with session_manager.cursor(commit=False, cursor_factory=DictCursor) as cur:
-            # Total cards
-            cur.execute("SELECT COUNT(*) as count FROM flashcards")
-            total_cards = cur.fetchone()["count"]
-
-            # Cards due for review today
-            cur.execute("SELECT COUNT(*) as count FROM flashcards WHERE next_review <= CURRENT_TIMESTAMP")
-            cards_due = cur.fetchone()["count"]
-
-            # Mastered cards (reviewed 5+ times with interval > 30 days)
-            cur.execute("SELECT COUNT(*) as count FROM flashcards WHERE review_count >= 5 AND interval_days > 30")
-            cards_mastered = cur.fetchone()["count"]
-
-            # Study streak (simplified - just check if reviewed today)
-            cur.execute(
-                """SELECT COUNT(DISTINCT DATE(next_review)) as count
-                   FROM flashcards
-                   WHERE review_count > 0"""
-            )
-            result = cur.fetchone()
-            study_streak = result["count"] if result else 0
-
-    except Exception:
-        total_cards = 0
-        cards_due = 0
-        cards_mastered = 0
-        study_streak = 0
+    # Delegate to service
+    stats = flashcard_service.get_flashcard_stats()
 
     context = {
         "title": "Flashcards - Spaced Repetition Study",
-        "total_cards": total_cards,
-        "cards_due": cards_due,
-        "cards_mastered": cards_mastered,
-        "study_streak": study_streak,
+        **stats.to_dict(),
     }
     return render(request, "flashcards/home.html", context)
 
@@ -56,51 +36,35 @@ def flashcard_home(request):
 @require_http_methods(["GET", "POST", "HEAD"])
 def study_flashcards(request):
     """Study flashcards with spaced repetition (US2)"""
-    from core.services.flashcard_service_impl import FlashcardServiceImpl
-    from infrastructure.adapters.repositories.postgres_flashcard_repository import PostgreSQLFlashcardRepository
-    from infrastructure.adapters.repositories.postgres_question_repository import PostgreSQLQuestionRepository
-    from infrastructure.database.database_session_manager import DatabaseSessionManager
-
-    # Initialize flashcard service
-    session_manager = DatabaseSessionManager()
-    flashcard_repo = PostgreSQLFlashcardRepository(session_manager)
-    question_repo = PostgreSQLQuestionRepository(session_manager)
-    flashcard_service = FlashcardServiceImpl(flashcard_repo, question_repo)
-
     if request.method == "POST":
-        # Handle review submission
-        card_id = request.POST.get("card_id")
-        quality_str = request.POST.get("quality")
-
-        if not card_id or quality_str is None:
+        # Parse request → DTO
+        try:
+            request_dto = ReviewCardRequest.from_request(request)
+        except ValueError as e:
             context = {
-                "error": "Missing card_id or quality rating",
+                "error": str(e),
                 "title": "Study Flashcards - Error",
             }
             return render(request, "flashcards/study.html", context)
 
         try:
-            quality = int(quality_str)
-            if quality < 0 or quality > 5:
-                raise ValueError("Quality must be 0-5")
-
-            # Review the card using SM-2 algorithm
-            flashcard_service.review_card(card_id, quality)
+            # Delegate to service
+            flashcard_service.review_card(request_dto)
 
             # Redirect to load next card
             return redirect("flashcards:study")
 
-        except (ValueError, Exception) as e:
+        except Exception as e:
             context = {
-                "error": f"Invalid quality rating: {e}",
+                "error": f"Error reviewing card: {e}",
                 "title": "Study Flashcards - Error",
             }
             return render(request, "flashcards/study.html", context)
 
     # GET: Load next due flashcard
-    due_cards = flashcard_service.get_due_cards(limit=1)
+    card_dto = flashcard_service.get_next_due_card()
 
-    if not due_cards:
+    if not card_dto:
         # No cards due - show completion message
         context = {
             "no_cards": True,
@@ -109,19 +73,11 @@ def study_flashcards(request):
         }
         return render(request, "flashcards/study.html", context)
 
-    # Show the next due card
-    card = due_cards[0]
-
-    # Get accurate count of all due cards from database
-    from infrastructure.database.database_session_manager import DatabaseSessionManager
-
-    db_manager = DatabaseSessionManager()
-    with db_manager.cursor(commit=False) as cur:
-        cur.execute("SELECT COUNT(*) as count FROM flashcards WHERE next_review <= CURRENT_TIMESTAMP")
-        total_due = cur.fetchone()["count"]
+    # Get total due cards count
+    total_due = flashcard_service.get_total_due_cards()
 
     context = {
-        "card": card,
+        "card": card_dto.to_dict(),
         "cards_remaining": total_due,
         "title": "Study Flashcards",
     }
@@ -130,63 +86,23 @@ def study_flashcards(request):
 
 def browse_flashcards(request):
     """Browse all flashcards with filtering, search, and pagination (US3)"""
-    from infrastructure.database.database_session_manager import DatabaseSessionManager
+    # Parse request → DTO
+    request_dto = BrowseFlashcardsRequest.from_request(request)
 
-    session_manager = DatabaseSessionManager()
-
-    # Get filter parameters
-    domain_filter = request.GET.get("domain", "")
-    search_query = request.GET.get("search", "")
-    sort_by = request.GET.get("sort", "next_review")  # default: urgency
-    page_number = request.GET.get("page", 1)
-
-    # Build SQL query
-    base_query = "SELECT card_id, domain, front, back, next_review, ease_factor, interval_days, review_count FROM flashcards WHERE 1=1"
-    params = []
-
-    # Apply domain filter
-    if domain_filter:
-        base_query += " AND domain = %s"
-        params.append(domain_filter)
-
-    # Apply search filter
-    if search_query:
-        base_query += " AND (front ILIKE %s OR back ILIKE %s)"
-        params.append(f"%{search_query}%")
-        params.append(f"%{search_query}%")
-
-    # Apply sorting
-    if sort_by == "domain":
-        base_query += " ORDER BY domain ASC, next_review ASC"
-    else:  # next_review (urgency)
-        base_query += " ORDER BY next_review ASC"
-
-    try:
-        with session_manager.cursor(commit=False) as cur:
-            cur.execute(base_query, params)
-            flashcards = cur.fetchall()
-
-            # RealDictCursor returns dicts, so flashcards is already a list of dicts
-            cards_list = flashcards
-
-            # Get unique domains for filter dropdown
-            cur.execute("SELECT DISTINCT domain FROM flashcards ORDER BY domain")
-            domains = [row["domain"] for row in cur.fetchall()]
-
-    except Exception:
-        cards_list = []
-        domains = []
+    # Delegate to service
+    response_dto = flashcard_service.browse_flashcards(request_dto)
 
     # Paginate results (20 per page)
-    paginator = Paginator(cards_list, 20)
-    page_obj = paginator.get_page(page_number)
+    flashcards_dict_list = [card.to_dict() for card in response_dto.flashcards]
+    paginator = Paginator(flashcards_dict_list, response_dto.per_page)
+    page_obj = paginator.get_page(response_dto.page)
 
     context = {
         "page_obj": page_obj,
-        "domains": domains,
-        "current_domain": domain_filter,
-        "current_search": search_query,
-        "current_sort": sort_by,
+        "domains": response_dto.domains,
+        "current_domain": request_dto.domain or "",
+        "current_search": request_dto.search or "",
+        "current_sort": request_dto.sort_by,
         "title": "Browse Flashcards",
     }
     return render(request, "flashcards/browse.html", context)
@@ -194,32 +110,17 @@ def browse_flashcards(request):
 
 def flashcard_detail(request, card_id):
     """View detailed information about a specific flashcard (US3)"""
-    from infrastructure.database.database_session_manager import DatabaseSessionManager
+    # Delegate to service
+    card_dto = flashcard_service.get_flashcard_by_id(card_id)
 
-    session_manager = DatabaseSessionManager()
+    if not card_dto:
+        context = {"error": "Flashcard not found", "title": "Error"}
+        return render(request, "flashcards/detail.html", context, status=404)
 
-    try:
-        with session_manager.cursor(commit=False) as cur:
-            cur.execute(
-                """SELECT card_id, domain, topics, front, back, ease_factor,
-                          interval_days, review_count, repetitions, last_reviewed, next_review
-                   FROM flashcards WHERE card_id = %s""",
-                (card_id,),
-            )
-            row = cur.fetchone()
-
-            if not row:
-                context = {"error": "Flashcard not found", "title": "Error"}
-                return render(request, "flashcards/detail.html", context, status=404)
-
-            # RealDictCursor returns dict, so row is already a dict
-            card = dict(row)  # Convert to regular dict for template
-
-    except Exception as e:
-        context = {"error": f"Error loading flashcard: {e}", "title": "Error"}
-        return render(request, "flashcards/detail.html", context, status=500)
-
-    context = {"card": card, "title": f"Flashcard: {card['domain']}"}
+    context = {
+        "card": card_dto.to_dict(),
+        "title": f"Flashcard: {card_dto.domain}",
+    }
     return render(request, "flashcards/detail.html", context)
 
 
