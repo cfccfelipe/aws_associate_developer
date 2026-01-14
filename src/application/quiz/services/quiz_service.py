@@ -117,10 +117,59 @@ class QuizApplicationService:
             topic=question_dict["topics"][0] if question_dict.get("topics") else None,
             tags=question_dict.get("topics", []),
             difficulty=question_dict.get("difficulty", "medium"),
+            ease_factor=float(question_dict.get("ease_factor", 2.5)),
+            interval_days=int(question_dict.get("interval_days", 0)),
+            repetitions=int(question_dict.get("repetitions", 0)),
+            last_reviewed=question_dict.get("last_reviewed"),
+            next_review=question_dict.get("next_review"),
+            review_count=int(question_dict.get("review_count", 0)),
+            correct_count=int(question_dict.get("correct_count", 0)),
         )
 
         # Validate answer
         is_correct = question.correct_answer == request_dto.answer
+
+        # Update question SM-2 fields (spaced repetition)
+        question.review(is_correct)
+
+        # Save updated question back to repository
+        try:
+            self.repository.update_question(question)
+        except Exception as e:
+            # Log error but don't block the quiz flow
+            print(f"Error updating question SM-2 fields: {e}")
+
+        # Save question attempt to database
+        try:
+            from datetime import datetime
+            from uuid import uuid4
+
+            from infrastructure.database.database_session_manager import DatabaseSessionManager
+
+            session_manager = DatabaseSessionManager()
+            with session_manager.cursor(commit=True) as cur:
+                cur.execute(
+                    """
+                    INSERT INTO question_attempts
+                    (attempt_id, question_id, user_id, answer_given, is_correct,
+                     domain, topic, time_spent_seconds, timestamp)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        str(uuid4()),
+                        request_dto.question_id,
+                        request_dto.user_id,
+                        request_dto.answer,
+                        is_correct,
+                        question.domain,
+                        question.topic or "",
+                        request_dto.time_spent or 0,
+                        datetime.now(),
+                    ),
+                )
+        except Exception as e:
+            # Log error but don't fail the request
+            print(f"Error saving question attempt: {e}")
 
         return AnswerValidationResponse(
             is_correct=is_correct,

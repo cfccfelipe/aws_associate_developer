@@ -6,7 +6,7 @@ These exceptions provide clear, actionable error messages for common failure sce
 """
 
 
-class LearningSystemException(Exception):
+class LearningSystemException(Exception):  # noqa: N818
     """Base exception for all learning system errors"""
 
     def __init__(self, message: str, details: dict | None = None):

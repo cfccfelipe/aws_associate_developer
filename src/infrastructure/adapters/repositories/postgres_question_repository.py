@@ -101,6 +101,13 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
             topics=row["topics"],
             difficulty=row.get("difficulty", "medium"),
             source_file=row.get("source_file"),
+            ease_factor=float(row.get("ease_factor", 2.5)),
+            interval_days=int(row.get("interval_days", 0)),
+            repetitions=int(row.get("repetitions", 0)),
+            last_reviewed=row.get("last_reviewed"),
+            next_review=row.get("next_review"),
+            review_count=int(row.get("review_count", 0)),
+            correct_count=int(row.get("correct_count", 0)),
         )
 
     # ========================================================================
@@ -411,28 +418,6 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
 
     def clear_and_reload(self) -> int:
         """Clear all questions and reload (not implemented for PostgreSQL)"""
-        raise NotImplementedError("clear_and_reload is not supported for PostgreSQL repository")
-        """
-        Get questions by topic
-
-        Args:
-            topic: Topic name
-            limit: Optional limit on number of questions
-
-        Returns:
-            List of questions as dicts
-        """
-        cursor = self.connection.cursor(cursor_factory=RealDictCursor)
-        try:
-            query = "SELECT * FROM questions WHERE %s = ANY(topics) ORDER BY id"
-            if limit:
-                query += f" LIMIT {limit}"
-
-            cursor.execute(query, (topic,))
-            rows = cursor.fetchall()
-            return [dict(row) for row in rows]
-        finally:
-            cursor.close()
 
     def get_random(
         self,
@@ -586,9 +571,11 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
                 """
                 INSERT INTO questions (
                     id, text, options, correct_answer, explanation,
-                    domain, topics, difficulty, source_file
+                    domain, topics, difficulty, source_file,
+                    ease_factor, interval_days, repetitions, last_reviewed,
+                    next_review, review_count, correct_count
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (id) DO UPDATE SET
                     text = EXCLUDED.text,
                     options = EXCLUDED.options,
@@ -597,7 +584,14 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
                     domain = EXCLUDED.domain,
                     topics = EXCLUDED.topics,
                     difficulty = EXCLUDED.difficulty,
-                    source_file = EXCLUDED.source_file
+                    source_file = EXCLUDED.source_file,
+                    ease_factor = EXCLUDED.ease_factor,
+                    interval_days = EXCLUDED.interval_days,
+                    repetitions = EXCLUDED.repetitions,
+                    last_reviewed = EXCLUDED.last_reviewed,
+                    next_review = EXCLUDED.next_review,
+                    review_count = EXCLUDED.review_count,
+                    correct_count = EXCLUDED.correct_count
                 """,
                 (
                     question.id,
@@ -609,6 +603,13 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
                     topics_array,
                     question.difficulty,
                     source_file,
+                    question.ease_factor,
+                    question.interval_days,
+                    question.repetitions,
+                    question.last_reviewed,
+                    question.next_review,
+                    question.review_count,
+                    question.correct_count,
                 ),
             )
             self.connection.commit()
@@ -710,8 +711,72 @@ class PostgreSQLQuestionRepository(QuestionRepositoryPort):
         finally:
             cursor.close()
 
+    def get_due_questions(
+        self,
+        limit: int | None = None,
+        domain: str | None = None,
+        topic: str | None = None,
+        difficulty: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """
+        Get questions that are due for review (next_review <= now)
+
+        Args:
+            limit: Maximum number of questions to return
+            domain: Filter by domain
+            topic: Filter by topic
+            difficulty: Filter by difficulty
+
+        Returns:
+            List of due questions as dicts, ordered by next_review (oldest first)
+        """
+        from psycopg2.extras import RealDictCursor
+
+        cursor = self.connection.cursor(cursor_factory=RealDictCursor)
+        try:
+            # Build WHERE clause
+            where_clauses = ["(next_review IS NULL OR next_review <= NOW())"]
+            params = []
+
+            if domain:
+                where_clauses.append("domain = %s")
+                params.append(domain)
+
+            if topic:
+                where_clauses.append("%s = ANY(topics)")
+                params.append(topic)
+
+            if difficulty:
+                where_clauses.append("difficulty = %s")
+                params.append(difficulty)
+
+            where_clause = " AND ".join(where_clauses)
+
+            # Build query
+            query = f"""
+                SELECT * FROM questions
+                WHERE {where_clause}
+                ORDER BY
+                    CASE WHEN next_review IS NULL THEN 0 ELSE 1 END,
+                    next_review ASC NULLS FIRST
+            """
+
+            if limit:
+                query += " LIMIT %s"
+                params.append(limit)
+
+            cursor.execute(query, params)
+            rows = cursor.fetchall()
+            return [dict(row) for row in rows]
+        finally:
+            cursor.close()
+
     def __del__(self):
         """Close connection if we own it"""
-        if hasattr(self, "_owns_connection") and self._owns_connection:
-            if hasattr(self, "connection") and self.connection:
-                self.connection.close()
+        if (
+            hasattr(self, "_owns_connection")
+            and self._owns_connection
+            and hasattr(self, "connection")
+            and self.connection
+        ):
+            self.connection.close()

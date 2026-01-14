@@ -217,7 +217,7 @@ class StatsServiceImpl(StatsServicePort):
                         "accuracy": accuracy,
                         "attempts": stats["total"],
                         "correct": stats["correct"],
-                        "recommendation": f"Focus on {domain} - practice more questions in this domain to improve from {accuracy * 100:.0f}% accuracy",
+                        "recommendation": (f"to improve from {accuracy * 100:.0f}% accuracy"),
                     }
                 )
 
@@ -236,7 +236,9 @@ class StatsServiceImpl(StatsServicePort):
                         "accuracy": accuracy,
                         "attempts": stats["total"],
                         "correct": stats["correct"],
-                        "recommendation": f"Review {topic} in {domain} - currently at {accuracy * 100:.0f}% accuracy",
+                        "recommendation": (
+                            f"Review {topic} in {domain} - currently at {accuracy * 100:.0f}% accuracy"
+                        ),
                     }
                 )
 

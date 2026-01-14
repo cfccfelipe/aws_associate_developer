@@ -71,22 +71,26 @@ class PostgreSQLFlashcardRepository(FlashcardRepositoryPort):
             cur.execute(
                 """
                 INSERT INTO flashcards (
-                    id, user_id, question_id, front, back, domain, topic,
-                    ease_factor, interval_days, repetitions,
+                    card_id, question_id, front, back, domain, topics,
+                    ease_factor, interval_days, review_count,
                     last_reviewed, next_review
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (card_id) DO UPDATE SET
+                    front = EXCLUDED.front,
+                    back = EXCLUDED.back,
+                    domain = EXCLUDED.domain,
+                    topics = EXCLUDED.topics
             """,
                 (
-                    flashcard.id,
-                    0,  # user_id default
-                    flashcard.id,  # question_id same as id
+                    flashcard.id,  # card_id
+                    flashcard.id,  # question_id (same as card_id for concept flashcards)
                     flashcard.front,
                     flashcard.back,
                     flashcard.category,  # domain mapped from category
-                    None,  # topic
-                    2.5,  # ease_factor default
-                    0,  # interval_days
-                    flashcard.review_count,  # repetitions
+                    [],  # topics (empty array for now)
+                    flashcard.ease_factor,
+                    flashcard.interval_days,
+                    flashcard.review_count,
                     flashcard.last_reviewed,
                     flashcard.next_review,
                 ),
@@ -134,7 +138,7 @@ class PostgreSQLFlashcardRepository(FlashcardRepositoryPort):
         with self.session_manager.cursor(commit=False) as cur:
             cur.execute(
                 """
-                SELECT * FROM flashcards WHERE id = %s
+                SELECT * FROM flashcards WHERE card_id = %s
             """,
                 (flashcard_id,),
             )
@@ -163,13 +167,13 @@ class PostgreSQLFlashcardRepository(FlashcardRepositoryPort):
         with self.session_manager.cursor(commit=False) as cur:
             query = """
                 SELECT * FROM flashcards
-                WHERE user_id = %s AND next_review <= CURRENT_TIMESTAMP
+                WHERE next_review <= CURRENT_TIMESTAMP
                 ORDER BY next_review ASC
             """
             if limit:
                 query += f" LIMIT {limit}"
 
-            cur.execute(query, (user_id,))
+            cur.execute(query)
             return [self._row_to_flashcard(row) for row in cur.fetchall()]
 
     def get_by_domain(self, domain: str, user_id: int = 0) -> list[FlashCard]:
@@ -208,26 +212,29 @@ class PostgreSQLFlashcardRepository(FlashcardRepositoryPort):
             cur.execute(
                 """
                 UPDATE flashcards SET
-                    front = %s, back = %s, domain = %s, topic = %s,
-                    ease_factor = %s, interval_days = %s, repetitions = %s,
-                    last_reviewed = %s, next_review = %s,
-                    updated_at = CURRENT_TIMESTAMP
-                WHERE id = %s
+                    front = %s, back = %s, domain = %s,
+                    ease_factor = %s, interval_days = %s, review_count = %s,
+                    repetitions = %s, last_reviewed = %s, next_review = %s
+                WHERE card_id = %s
             """,
                 (
                     flashcard.front,
                     flashcard.back,
                     flashcard.category,  # domain mapped from category
-                    None,  # topic
-                    2.5,  # ease_factor
-                    0,  # interval_days
-                    flashcard.review_count,  # repetitions
+                    flashcard.ease_factor,
+                    flashcard.interval_days,
+                    flashcard.review_count,
+                    flashcard.repetitions,
                     flashcard.last_reviewed,
                     flashcard.next_review,
                     flashcard.id,
                 ),
             )
         return flashcard
+
+    def update(self, flashcard: FlashCard) -> FlashCard:
+        """Alias for update_flashcard to match service interface"""
+        return self.update_flashcard(flashcard)
 
     def record_review(
         self,
@@ -357,13 +364,16 @@ class PostgreSQLFlashcardRepository(FlashcardRepositoryPort):
     def _row_to_flashcard(self, row: dict) -> FlashCard:
         """Convert database row to FlashCard object"""
         return FlashCard(
-            id=row["id"],
+            id=row["card_id"],  # Use card_id as the primary identifier
             category=row["domain"],  # domain mapped to category
             front=row["front"],
             back=row["back"],
             difficulty=0,  # Map from ease_factor/repetitions if needed
             last_reviewed=row["last_reviewed"].isoformat() if row["last_reviewed"] else None,
             next_review=row["next_review"].isoformat() if row["next_review"] else None,
-            review_count=row["repetitions"],
+            review_count=row["review_count"],  # Use review_count column
             correct_count=0,  # Not tracked in DB yet
+            ease_factor=float(row["ease_factor"]),
+            interval_days=int(row["interval_days"]),
+            repetitions=row["review_count"],  # Map review_count to repetitions for SM-2
         )

@@ -23,15 +23,16 @@ class TestStatsViews(TestCase):
         self.user = User.objects.create_user(username="testuser", password="testpass123")
 
     def test_stats_dashboard_view(self):
-        """Test stats dashboard view"""
+        """Test stats dashboard view redirects to flashcard progress"""
         # Arrange
         self.client.login(username="testuser", password="testpass123")
 
         # Act
         response = self.client.get(reverse("quiz:dashboard"))
 
-        # Assert
-        self.assertEqual(response.status_code, 200)
+        # Assert - should redirect to flashcard progress
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/flashcards/progress/", response.url)
 
     def test_stats_api_endpoint(self):
         """Test stats API endpoint returns JSON"""

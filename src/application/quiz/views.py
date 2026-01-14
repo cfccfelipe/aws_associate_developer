@@ -174,19 +174,13 @@ def quiz_results(request, session_id):
 
 
 def dashboard(request):
-    """User quiz dashboard with statistics"""
-    # Use anonymous user if not authenticated
-    user_id = request.user.id if request.user.is_authenticated else 1
+    """User quiz dashboard with statistics - REDIRECTS to consolidated flashcard dashboard"""
+    return redirect("flashcards:progress")
 
-    # Delegate to service
-    response_dto = stats_service.get_dashboard_data(user_id)
 
-    # Render template with DTO data
-    context = {
-        "stats": response_dto.to_dict(),
-        "title": "My Quiz Dashboard",
-    }
-    return render(request, "quiz/dashboard.html", context)
+def dashboard_redirect(request):
+    """Redirect old dashboard to consolidated flashcard progress"""
+    return redirect("flashcards:progress")
 
 
 # API Endpoints for AJAX calls

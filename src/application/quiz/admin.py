@@ -211,7 +211,10 @@ class QuestionAdmin(admin.ModelAdmin):
             {
                 "fields": ("topics", "source_file", "created_at"),
                 "classes": ("collapse",),
-                "description": "Additional metadata. Topics should be JSON array. Source file is auto-populated for seeded questions.",
+                "description": (
+                    "Additional metadata. Topics should be JSON array. "
+                    "Source file is auto-populated for seeded questions."
+                ),
             },
         ),
     )
