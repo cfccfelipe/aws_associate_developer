@@ -15,6 +15,7 @@ from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 
+from .schemas import BrowseFlashcardsRequest, ReviewCardRequest
 from .services import FlashcardApplicationService
 
 # Initialize service (in production, use dependency injection)
@@ -186,7 +187,8 @@ def progress_dashboard(request):
             """)
             progress_levels = cur.fetchone()
 
-            # Per-domain breakdown
+            # Per-domain breakdown with normalized domain names
+            # Domain mapping: Flashcards "Troubleshooting and Optimization" → Questions "Optimization"
             cur.execute(
                 """SELECT
                           f.domain,
@@ -197,9 +199,28 @@ def progress_dashboard(request):
                           COUNT(f.*) FILTER (WHERE f.repetitions = 2) as progressing,
                           COUNT(f.*) FILTER (WHERE f.repetitions >= 3) as mastered,
                           AVG(f.ease_factor) as avg_ease,
-                          (SELECT COUNT(*) FROM question_attempts qa WHERE qa.domain = f.domain) as quiz_attempts,
-                          (SELECT COUNT(*) FROM question_attempts qa WHERE qa.domain = f.domain AND qa.is_correct = true) as quiz_correct,
-                          (SELECT COUNT(*) FROM questions qs WHERE qs.domain = f.domain) as quiz_questions
+                          (
+                              SELECT COUNT(*) FROM question_attempts qa
+                              WHERE qa.domain = CASE
+                                  WHEN f.domain = 'Troubleshooting and Optimization' THEN 'Optimization'
+                                  ELSE f.domain
+                              END
+                          ) as quiz_attempts,
+                          (
+                              SELECT COUNT(*) FROM question_attempts qa
+                              WHERE qa.domain = CASE
+                                  WHEN f.domain = 'Troubleshooting and Optimization' THEN 'Optimization'
+                                  ELSE f.domain
+                              END
+                              AND qa.is_correct = true
+                          ) as quiz_correct,
+                          (
+                              SELECT COUNT(*) FROM questions qs
+                              WHERE qs.domain = CASE
+                                  WHEN f.domain = 'Troubleshooting and Optimization' THEN 'Optimization'
+                                  ELSE f.domain
+                              END
+                          ) as quiz_questions
                    FROM flashcards f
                    GROUP BY f.domain
                    ORDER BY f.domain"""

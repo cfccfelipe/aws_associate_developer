@@ -144,7 +144,10 @@ class FlashcardApplicationService:
             BrowseFlashcardsResponse with flashcards and metadata
         """
         # Build SQL query based on filters
-        base_query = "SELECT card_id, domain, front, back, next_review, ease_factor, interval_days, review_count, topics FROM flashcards WHERE 1=1"
+        base_query = (
+            "SELECT card_id, domain, front, back, next_review, ease_factor, "
+            "interval_days, review_count, topics FROM flashcards WHERE 1=1"
+        )
         params = []
 
         # Apply domain filter

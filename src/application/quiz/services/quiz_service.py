@@ -134,7 +134,8 @@ class QuizApplicationService:
                 cur.execute(
                     """
                     INSERT INTO question_attempts
-                    (attempt_id, question_id, user_id, answer_given, is_correct, domain, topic, time_spent_seconds, timestamp)
+                    (attempt_id, question_id, user_id, answer_given, is_correct,
+                     domain, topic, time_spent_seconds, timestamp)
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
