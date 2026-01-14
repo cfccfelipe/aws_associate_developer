@@ -1,6 +1,6 @@
 # 🎓 AWS Developer Associate Exam Study System
 
-A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam preparation with **447 flashcards** and **302 practice questions** featuring spaced repetition learning (SM-2 algorithm).
+A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam preparation with **447 flashcards** and **299 practice questions** featuring spaced repetition learning (SM-2 algorithm).
 
 **Tech Stack**: Python 3.12 | Django 6.0 | PostgreSQL 16 | Docker | uv
 **Last Updated**: January 2026
@@ -23,7 +23,7 @@ make start
 make stop
 ```
 
-**Database is automatically seeded** with 302 questions + 447 flashcards on first start.
+**Database is automatically seeded** with 299 questions + 447 flashcards on first start.
 
 ---
 
@@ -35,12 +35,12 @@ make stop
 - **Smart Scheduling**: Cards return at optimal intervals based on performance
 - **Progress Tracking**: Struggling → Learning → Progressing → Mastered
 
-### 📝 Practice Quizzes (302 questions)
-- **4 Exam Domains**: Development (171), Security (56), Deployment (35), Optimization (40)
+### 📝 Practice Quizzes (299 questions)
+- **4 Exam Domains**: Development (170), Security (54), Deployment (35), Optimization (40)
 - **Real-time Feedback**: Immediate answer validation with detailed explanations
 - **Session Management**: Save, pause, resume, or abandon quiz sessions
 - **Source**: AWS Developer Associate resources + curated practice scenarios
-- **Quality**: Zero duplicates, comprehensive explanations, practical scenarios
+- **Quality**: Zero duplicates, AWS exam-style scenarios, comprehensive explanations
 
 ### 📊 Progress Analytics
 - **Unified Dashboard**: Flashcard and quiz progress by domain
