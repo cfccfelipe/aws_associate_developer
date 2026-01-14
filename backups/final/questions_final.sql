@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict zcUzGi11y2f7RwWY5WyZXyhfgvUcCGgRmEjBCyY9g1C6HRRCNmshx3zRKiEGeyt
+\restrict k6TJApuohiTv6RYxf1M86Io7FIOTn18SVKBrWp0gsJ4etg8Gk0FWTC7Rcb5dBXv
 
 -- Dumped from database version 16.11
 -- Dumped by pg_dump version 16.11
@@ -64,13 +64,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: SQS metrics only show queue processing latency, not the complete event flow.
 
 ✖ D: Custom metrics provide high-level data but not detailed component-level analysis.', 'Optimization', '{exam}', 'medium', 'Developer-Associate/Optimization question.md', '2026-01-14 03:51:45.668392');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_162', 'TravelCompanion is building a mobile application backend that needs to support offline data synchronization. Users should be able to work offline and sync their travel itineraries when connectivity is restored.', '{"A": "Amazon DynamoDB with DynamoDB Streams.", "B": "AWS AppSync with conflict resolution.", "C": "Amazon RDS with read replicas.", "D": "Amazon S3 with versioning enabled."}', 'B', '✔ B is correct: AWS AppSync is specifically designed for offline scenarios with built-in conflict resolution strategies. It provides SDKs that handle offline queuing and automatic synchronization.
-
-✖ A: DynamoDB Streams don''t provide offline synchronization capabilities for mobile clients.
-
-✖ C: RDS read replicas are for scaling reads, not for offline synchronization.
-
-✖ D: S3 versioning is for object versioning, not for structured data synchronization with conflict resolution.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.490748');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Optimization_007', 'A microservices application using multiple Lambda functions and external APIs has distributed tracing issues with errors difficult to correlate across services.', '{"A": "Use CloudWatch Logs with structured logging and correlation IDs across all services.", "B": "Implement custom error reporting in each Lambda function.", "C": "Use X-Ray tracing with error annotation and CloudWatch Logs integration.", "D": "Set up CloudWatch alarms for error thresholds across all services."}', 'C', '✔ C is correct: X-Ray tracing with error annotation provides distributed error tracking across services, while CloudWatch Logs integration ensures comprehensive error collection and correlation. This combination provides the most effective error tracking for microservices.
 
 ✖ A: CloudWatch Logs with correlation IDs provides good error tracking but doesn''t offer the same level of distributed tracing as X-Ray.
@@ -649,34 +642,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: Glacier is for long-term storage but doesn''t provide the same level of retention policy management and legal hold capabilities.
 
 ✖ D: RDS automated backups are database-specific and don''t provide comprehensive data retention management.', 'Security', '{exam}', 'medium', 'Developer-Associate/Security question.md', '2026-01-14 03:51:46.05158');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_088', 'A video processing service needs to transcode uploaded videos into multiple formats and resolutions. The processing can take 10-30 minutes per video and must handle concurrent uploads. What is the MOST scalable architecture?', '{"A": "Use API Gateway with Lambda for synchronous video processing.", "B": "Use S3 event notifications to trigger Step Functions that orchestrate AWS Elemental MediaConvert jobs.", "C": "Use SQS queues with EC2 instances running FFmpeg for video processing.", "D": "Use CloudFront with Lambda@Edge for real-time video transcoding."}', 'B', '✔ B is correct: Step Functions can orchestrate complex video processing workflows with MediaConvert, handle variable processing times, and manage concurrent jobs efficiently. S3 event notifications automatically trigger the workflow when videos are uploaded.
-
-✖ A: Synchronous processing would timeout for video transcoding and doesn''t scale well for concurrent uploads.
-
-✖ C: EC2 instances with FFmpeg require significant infrastructure management and don''t provide the same level of integration as managed services.
-
-✖ D: Lambda@Edge has limitations and isn''t suitable for complex video processing workflows.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.072742');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_089', 'A data transformation service processes CSV files and converts them to JSON format. The service must handle files up to 500 MB and provide real-time progress updates. What is the MOST efficient approach?', '{"A": "Use Lambda functions with S3 event notifications for file processing.", "B": "Use AWS Glue with S3 event notifications and Lambda for progress tracking.", "C": "Use EC2 instances with SQS queues for job distribution.", "D": "Use API Gateway with Lambda for direct file upload and processing."}', 'B', '✔ B is correct: AWS Glue is purpose-built for data transformation and can handle large files efficiently. S3 event notifications trigger the Glue job, and Lambda can provide progress tracking through CloudWatch integration.
-
-✖ A: Lambda has memory and timeout limitations that make it unsuitable for 500 MB files.
-
-✖ C: EC2 instances require significant infrastructure management and don''t provide the same level of integration.
-
-✖ D: API Gateway has payload size limits and Lambda has execution time constraints.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.076351');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_090', 'A real-time chat application needs to support thousands of concurrent users with message delivery guarantees. The application must handle message persistence and offline message delivery. What architecture should be used?', '{"A": "Use API Gateway WebSocket API with DynamoDB for message storage and SQS for offline delivery.", "B": "Use SQS FIFO queues with Lambda functions for message processing.", "C": "Use ElastiCache for Redis with pub/sub for real-time messaging.", "D": "Use EventBridge with Lambda functions for message routing."}', 'A', '✔ A is correct: API Gateway WebSocket API provides real-time bidirectional communication, DynamoDB handles message persistence, and SQS can manage offline message delivery. This combination provides scalability and reliability.
-
-✖ B: SQS FIFO queues don''t provide real-time bidirectional communication needed for chat applications.
-
-✖ C: ElastiCache Redis doesn''t provide message persistence and offline delivery capabilities.
-
-✖ D: EventBridge is for event routing, not for real-time bidirectional communication.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.081557');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_091', 'An automated backup system needs to create daily backups of DynamoDB tables and S3 buckets. The system must handle large datasets and provide backup verification. What is the MOST reliable approach?', '{"A": "Use AWS Backup service with automated scheduling and verification.", "B": "Use Lambda functions with CloudWatch Events to trigger backup operations.", "C": "Use Step Functions to orchestrate backup workflows with manual verification.", "D": "Use EC2 instances with cron jobs to perform backup operations."}', 'A', '✔ A is correct: AWS Backup provides centralized backup management with automated scheduling, cross-region backup, and built-in verification. It''s specifically designed for AWS service backups and provides comprehensive monitoring.
-
-✖ B: Lambda functions have timeout limitations and don''t provide the same level of backup management features.
-
-✖ C: Step Functions would require significant custom development for backup verification.
-
-✖ D: EC2 instances require infrastructure management and don''t provide the same level of integration.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.085595');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_092', 'A multi-channel notification system needs to send personalized messages to users through email, SMS, and push notifications.', '{"A": "Use Amazon SNS with SQS for message queuing and Lambda for personalization.", "B": "Use Amazon SES for email, SNS for SMS, and Pinpoint for push notifications.", "C": "Use EventBridge with Lambda functions for message routing and delivery tracking.", "D": "Use SQS queues with separate Lambda functions for each notification channel."}', 'A', '✔ A is correct: SNS provides multi-channel messaging capabilities, SQS handles message queuing for high throughput, and Lambda can handle message personalization and delivery status tracking.
 
 ✖ B: Using separate services for each channel adds complexity and doesn''t provide unified delivery tracking.
@@ -733,13 +698,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: API Gateway with Lambda requires significant custom development for authentication features.
 
 ✖ D: ElastiCache Redis is not suitable for user management and doesn''t provide SSO capabilities.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.136608');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_100', 'An event sourcing system needs to store and replay application events. The system must handle high event throughput and provide event versioning. What is the MOST scalable architecture?', '{"A": "Use DynamoDB Streams with Lambda functions for event processing and S3 for event storage.", "B": "Use Kinesis Data Streams with Lambda functions for event processing and DynamoDB for storage.", "C": "Use SQS FIFO queues with Lambda functions for event processing and RDS for storage.", "D": "Use EventBridge with Lambda functions for event routing and S3 for storage."}', 'B', '✔ B is correct: Kinesis Data Streams provides high-throughput event streaming with ordering capabilities, Lambda handles event processing, and DynamoDB provides scalable event storage with versioning support.
-
-✖ A: DynamoDB Streams are limited to DynamoDB table changes and don''t provide the same level of event sourcing capabilities.
-
-✖ C: SQS FIFO queues don''t provide the same level of throughput and replay capabilities as Kinesis.
-
-✖ D: EventBridge is for event routing, not for event sourcing and replay functionality.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.145006');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_101', 'A configuration management system needs to store and distribute application configurations across multiple environments. The system must support configuration versioning and secure access.', '{"A": "Use AWS Systems Manager Parameter Store with hierarchical organization and IAM access control.", "B": "Use DynamoDB with encryption enabled for configuration storage and Lambda for distribution.", "C": "Use S3 with versioning enabled for configuration files and CloudFront for distribution.", "D": "Use ElastiCache for Redis with encryption for configuration caching."}', 'A', '✔ A is correct: Parameter Store provides hierarchical parameter management, encryption, versioning, and IAM-based access control. It''s specifically designed for configuration management with secure access.
 
 ✖ B: DynamoDB is not designed for configuration management and doesn''t provide the same level of integration.
@@ -761,20 +719,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: API Gateway with Lambda doesn''t provide the same level of cache invalidation features as CloudFront.
 
 ✖ D: EventBridge is for event routing, not for cache invalidation management.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.168414');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_104', 'A rate limiting service needs to enforce different rate limits for different user tiers and API endpoints. The service must handle high traffic and provide rate limit analytics. What is the MOST scalable approach?', '{"A": "Use API Gateway usage plans with API keys and CloudWatch for analytics.", "B": "Use ElastiCache for Redis with Lambda functions for rate limiting and DynamoDB for analytics.", "C": "Use DynamoDB with TTL for rate limit tracking and Lambda for enforcement.", "D": "Use SQS with Lambda functions for rate limit checking and CloudWatch for monitoring."}', 'A', '✔ A is correct: API Gateway usage plans provide built-in rate limiting with API keys, different tiers, and CloudWatch integration for analytics. This is the most scalable and maintainable approach.
-
-✖ B: ElastiCache with Lambda requires custom development and doesn''t provide the same level of integration.
-
-✖ C: DynamoDB with TTL requires custom rate limiting logic and doesn''t provide the same level of features.
-
-✖ D: SQS with Lambda doesn''t provide real-time rate limiting capabilities needed for API protection.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.174037');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_105', 'A data encryption service needs to encrypt sensitive data before storage and provide key rotation capabilities. The service must handle multiple data types and provide audit trails. What AWS service combination should be used?', '{"A": "Use AWS KMS for key management, Lambda for encryption/decryption, and CloudTrail for audit logging.", "B": "Use DynamoDB with encryption at rest and Lambda functions for custom encryption logic.", "C": "Use S3 with server-side encryption and Lambda@Edge for client-side encryption.", "D": "Use ElastiCache for Redis with encryption and Lambda for key management."}', 'A', '✔ A is correct: KMS provides centralized key management with automatic rotation, Lambda handles encryption/decryption operations, and CloudTrail provides comprehensive audit trails for all KMS operations.
-
-✖ B: DynamoDB encryption at rest doesn''t provide the same level of key management and rotation capabilities.
-
-✖ C: S3 server-side encryption doesn''t provide custom encryption logic for different data types.
-
-✖ D: ElastiCache Redis is not suitable for persistent encrypted data storage.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.178983');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_106', 'A data synchronization service needs to keep data consistent across multiple databases and regions.', '{"A": "Use DynamoDB Global Tables with conflict resolution and CloudWatch for monitoring.", "B": "Use RDS with read replicas and Lambda functions for synchronization logic.", "C": "Use SQS queues with Lambda functions for data synchronization and DynamoDB for status tracking.", "D": "Use EventBridge with Lambda functions for synchronization events and CloudWatch for monitoring."}', 'A', '✔ A is correct: API Gateway supports OpenAPI/Swagger specifications for automatic documentation generation, and Lambda can handle custom documentation logic and interactive testing capabilities.
 
 ✖ B: S3 with CloudFront doesn''t provide the same level of API documentation integration and interactive testing.
@@ -833,20 +777,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: WebSocket adds complexity for a simple notification requirement.
 
 ✖ D: Lambda@Edge has limitations and isn''t suitable for complex file processing workflows.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.228322');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_114', 'APIGateway Corp is building a REST API that needs to support multiple authentication methods (API keys, JWT tokens, OAuth) and provide different rate limits for different user tiers. What is the MOST maintainable approach?', '{"A": "Implement authentication logic in each Lambda function backing the API endpoints.", "B": "Use API Gateway Lambda authorizers with usage plans and API keys.", "C": "Use AWS WAF with custom rules for authentication and rate limiting.", "D": "Use Application Load Balancer with Lambda functions for authentication."}', 'B', '✔ B is correct: API Gateway Lambda authorizers can handle multiple authentication methods and return different IAM policies. Usage plans with API keys provide built-in rate limiting capabilities for different user tiers.
-
-✖ A: Implementing authentication in each function violates DRY principle and increases maintenance overhead.
-
-✖ C: WAF is for web application firewall rules, not for API authentication and rate limiting.
-
-✖ D: ALB doesn''t provide the same level of API management features as API Gateway.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.233317');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_115', 'DatabaseOptimizer is working with a DynamoDB table that stores user profiles. The application frequently queries users by email address and by registration date range. What is the MOST efficient table design?', '{"A": "Use email as the partition key and registration date as the sort key.", "B": "Use user ID as the partition key and create a Global Secondary Index on email.", "C": "Use email as the partition key and create a Global Secondary Index on registration date.", "D": "Use user ID as the partition key and create two Global Secondary Indexes - one on email and one on registration date."}', 'D', '✔ D is correct: Using user ID as the partition key provides even distribution, while separate GSIs on email and registration date allow efficient queries for both access patterns without affecting the main table''s performance.
-
-✖ A: Using email as partition key could lead to hot partitions if many users have similar email domains.
-
-✖ B: A single GSI on email doesn''t support efficient date range queries.
-
-✖ C: A single GSI on registration date doesn''t support efficient email lookups.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.242773');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_116', 'MessageBroker is implementing a publish-subscribe system that needs to support message filtering, dead letter queues, and message retention policies.', '{"A": "Use Amazon SNS with SQS subscriptions for message filtering and DLQ support.", "B": "Use Amazon MQ with ActiveMQ for full message broker capabilities.", "C": "Use SQS FIFO queues with message group IDs for ordering and DLQ support.", "D": "Use EventBridge with SQS targets for event routing and processing."}', 'A', '✔ A is correct: SNS with SQS subscriptions provides pub/sub messaging with message filtering, dead letter queues, and retention policies. SQS FIFO subscriptions can provide message ordering within topics.
 
 ✖ B: Amazon MQ adds unnecessary complexity and cost for a simple pub/sub requirement.
@@ -854,13 +784,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: SQS FIFO alone doesn''t provide pub/sub capabilities or message filtering.
 
 ✖ D: EventBridge is for event routing, not for general-purpose pub/sub messaging.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.246866');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_117', 'ImageResizer is building a service that processes user-uploaded images and creates multiple thumbnail sizes. The service must handle concurrent uploads and provide progress updates. What is the MOST scalable architecture?', '{"A": "Use API Gateway with Lambda for synchronous image processing.", "B": "Use S3 event notifications to trigger Lambda functions for each thumbnail size.", "C": "Use S3 event notifications to trigger Step Functions that orchestrate multiple Lambda functions.", "D": "Use CloudFront with Lambda@Edge for real-time image processing."}', 'C', '✔ C is correct: Step Functions can orchestrate multiple Lambda functions to create different thumbnail sizes in parallel. This approach handles concurrent uploads efficiently and can provide progress tracking through the workflow.
-
-✖ A: Synchronous processing would timeout for large images and doesn''t scale well for concurrent uploads.
-
-✖ B: Multiple S3 event notifications for the same object can cause race conditions and don''t provide progress tracking.
-
-✖ D: Lambda@Edge has limitations and isn''t suitable for complex image processing workflows.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.253483');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_118', 'DataAnalytics Corp is building a real-time analytics platform that needs to process streaming data from multiple sources and provide interactive dashboards.', '{"A": "Use Kinesis Data Streams with Lambda functions for processing and CloudWatch for dashboards.", "B": "Use Kinesis Data Streams with Kinesis Data Analytics for processing and QuickSight for dashboards.", "C": "Use SQS queues with Lambda functions for processing and DynamoDB for storage.", "D": "Use EventBridge with Lambda functions for processing and RDS for storage."}', 'B', '✔ B is correct: Kinesis Data Analytics is purpose-built for real-time stream processing with SQL-like queries for complex aggregations. QuickSight provides interactive dashboards with real-time data connectivity.
 
 ✖ A: Lambda functions are not optimized for complex stream processing and aggregations.
@@ -889,13 +812,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: DynamoDB is a NoSQL database and doesn''t support complex SQL queries.
 
 ✖ D: Aurora is for transactional workloads, not for data warehousing with complex analytics.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.292371');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_122', 'WorkflowEngine is implementing a business process automation system that needs to handle complex workflows with conditional branching, error handling, and human approval steps. What AWS service is MOST suitable?', '{"A": "Use AWS Step Functions with Lambda functions for workflow orchestration.", "B": "Use SQS queues with Lambda functions for workflow processing.", "C": "Use EventBridge with Lambda functions for event-driven workflows.", "D": "Use API Gateway with Lambda for workflow management."}', 'A', '✔ A is correct: Step Functions is purpose-built for workflow orchestration with built-in support for conditional branching, error handling, retry logic, and human approval steps through task tokens.
-
-✖ B: SQS with Lambda requires custom implementation for workflow logic and doesn''t provide built-in error handling or human approval capabilities.
-
-✖ C: EventBridge is for event routing, not for complex workflow orchestration.
-
-✖ D: API Gateway is for API management, not for workflow orchestration.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.29861');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_123', 'ContentDelivery is building a global content delivery system that needs to serve static assets (images, videos, documents) with low latency worldwide.', '{"A": "Use CloudFront with S3 origin for global content delivery.", "B": "Use Application Load Balancer with S3 backend for content serving.", "C": "Use API Gateway with Lambda for content delivery and caching.", "D": "Use Route 53 with S3 for global content distribution."}', 'A', '✔ A is correct: CloudFront is a global CDN that provides low-latency content delivery worldwide. It supports custom domain names, SSL certificates, and integrates seamlessly with S3 as an origin.
 
 ✖ B: ALB doesn''t provide global content delivery capabilities like CloudFront.
@@ -903,13 +819,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: API Gateway with Lambda is not suitable for serving static content efficiently.
 
 ✖ D: Route 53 is for DNS routing, not for content delivery and caching.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.305436');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_124', 'BackupService is implementing an automated backup system for EC2 instances and RDS databases. The system must support different retention policies and provide backup verification. What is the MOST reliable approach?', '{"A": "Use AWS Backup service for centralized backup management.", "B": "Use Lambda functions with AWS SDK to create and manage backups.", "C": "Use CloudWatch Events to trigger backup scripts on EC2 instances.", "D": "Use S3 lifecycle policies with custom backup scripts."}', 'A', '✔ A is correct: AWS Backup provides centralized backup management for multiple AWS services including EC2 and RDS. It supports different retention policies, backup verification, and automated scheduling.
-
-✖ B: Custom Lambda functions require significant development effort and don''t provide the same level of integration as AWS Backup.
-
-✖ C: CloudWatch Events with custom scripts is error-prone and doesn''t provide centralized management.
-
-✖ D: S3 lifecycle policies are for object lifecycle management, not for EC2 and RDS backups.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.310467');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_125', 'LogAggregator is building a centralized logging system that needs to collect logs from multiple AWS services and on-premises systems. The system must support log search, analysis, and alerting.', '{"A": "Use CloudWatch Logs with CloudWatch Insights for log analysis.", "B": "Use Amazon OpenSearch Service with Logstash for log collection and analysis.", "C": "Use S3 with Athena for log storage and querying.", "D": "Use Kinesis Data Firehose with Lambda for log processing and storage."}', 'B', '✔ B is correct: OpenSearch Service provides powerful log search and analysis capabilities with Kibana dashboards. Logstash can collect logs from multiple sources and send them to OpenSearch for centralized analysis.
 
 ✖ A: CloudWatch Logs is limited to AWS services and doesn''t support on-premises log collection.
@@ -931,13 +840,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: Step Functions is for workflow orchestration, not for ETL processing with data quality checks.
 
 ✖ D: Kinesis Data Analytics is for real-time stream processing, not for batch ETL workflows.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.33279');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_128', 'APIVersioning is implementing versioning for their REST API that supports multiple client versions. The API must maintain backward compatibility while allowing new features. What is the MOST maintainable approach?', '{"A": "Use API Gateway with multiple APIs for different versions.", "B": "Use API Gateway with Lambda authorizers to handle version routing.", "C": "Use Application Load Balancer with different target groups for each version.", "D": "Use CloudFront with Lambda@Edge for version-based routing."}', 'A', '✔ A is correct: Using separate APIs for different versions provides clear separation, allows independent deployment and scaling, and maintains backward compatibility without code complexity.
-
-✖ B: Lambda authorizers add complexity and don''t provide the same level of API management as separate APIs.
-
-✖ C: ALB doesn''t provide the same level of API management features as API Gateway.
-
-✖ D: Lambda@Edge is for edge computing, not for API versioning management.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.338914');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_129', 'MonitoringDashboard is building a real-time monitoring dashboard that displays metrics from multiple AWS services and custom applications.', '{"A": "Use CloudWatch Dashboards with custom widgets and CloudWatch Alarms.", "B": "Use Amazon QuickSight for interactive dashboards with real-time data.", "C": "Use Grafana with CloudWatch data sources for custom dashboards.", "D": "Use API Gateway with Lambda for custom dashboard APIs."}', 'A', '✔ A is correct: CloudWatch Dashboards provide real-time monitoring with custom widgets and integrate seamlessly with CloudWatch Alarms for alerting. It supports metrics from multiple AWS services and custom applications.
 
 ✖ B: QuickSight is for business intelligence and analytics, not for real-time operational monitoring.
@@ -969,13 +871,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: Message group IDs are a feature of FIFO queues, not standard queues.
 
 ✖ D: Multiple queues would complicate the architecture and wouldn''t guarantee cross-queue ordering.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.357455');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_133', 'MediaStream Corp is implementing a feature that allows content creators to upload large video files (up to 5 GB) to S3. The application needs to provide progress updates to the user interface during upload. What is the MOST efficient approach?', '{"A": "Use S3 Transfer Acceleration with single PUT operations.", "B": "Implement multipart upload with presigned URLs and client-side progress tracking.", "C": "Upload to EC2 first, then copy to S3 using AWS CLI.", "D": "Use API Gateway with Lambda to stream the upload to S3."}', 'B', '✔ B is correct: Multipart upload is designed for large files, allows parallel uploads, provides better error recovery, and enables progress tracking. Presigned URLs allow direct client-to-S3 uploads without proxying through your application.
-
-✖ A: Single PUT operations are limited to 5 GB but don''t provide progress tracking capabilities and are less reliable for large files.
-
-✖ C: This adds unnecessary complexity, latency, and potential failure points.
-
-✖ D: API Gateway has payload size limits (10 MB) and Lambda has execution time limits, making this approach unsuitable.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.361417');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_134', 'AlertSystem Inc is building a notification system that needs to send messages to multiple subscribers through different channels (SMS, email, mobile push).', '{"A": "Amazon SNS with multiple topics and subscription filters.", "B": "Amazon SQS with multiple queues for different priority levels.", "C": "Amazon EventBridge with rules routing to different targets.", "D": "AWS Step Functions orchestrating multiple Lambda functions."}', 'A', '✔ A is correct: SNS is designed for pub/sub messaging and natively supports multiple protocols (SMS, email, push notifications). Topics can be used to separate critical and batch messages, while subscription filters enable fine-grained routing.
 
 ✖ B: SQS is for point-to-point messaging and doesn''t natively support multiple protocols like SMS and email.
@@ -990,13 +885,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ B: While environment variables can be encrypted, they''re visible in the Lambda console and don''t provide the same level of security and audit capabilities.
 
 ✖ D: DynamoDB isn''t designed for secret storage and adds unnecessary complexity.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.370089');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_136', 'WeatherApp Corp is creating a Lambda function that needs to access a third-party weather API requiring an API key. What is the MOST secure way to store and retrieve this API key?', '{"A": "Hard-code the API key in the Lambda function code.", "B": "Store the API key as a Lambda environment variable.", "C": "Store the API key in AWS Systems Manager Parameter Store as a SecureString.", "D": "Store the API key in a DynamoDB table with encryption enabled."}', 'C', '✔ C is correct: Parameter Store with SecureString provides encryption at rest using AWS KMS, access control through IAM, and audit trails through CloudTrail. It''s designed specifically for storing configuration data and secrets.
-
-✖ A: Hard-coding secrets is a security anti-pattern and makes rotation difficult.
-
-✖ B: While environment variables can be encrypted, they''re visible in the Lambda console and don''t provide the same level of security and audit capabilities.
-
-✖ D: DynamoDB isn''t designed for secret storage and adds unnecessary complexity.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.374312');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_137', 'IoT Analytics is building a data processing pipeline that reads from a Kinesis Data Stream. The application needs to process sensor records in order within each device ID and must handle failures gracefully.', '{"A": "Use Kinesis Client Library (KCL) with checkpoint management.", "B": "Use Lambda with Kinesis triggers and DLQ configuration.", "C": "Poll Kinesis directly using the AWS SDK with manual offset management.", "D": "Use Kinesis Data Firehose to ensure ordered processing."}', 'A', '✔ A is correct: KCL handles complex tasks like load balancing across multiple instances, checkpointing for fault tolerance, and ensures ordered processing within partition keys. It''s the recommended approach for complex stream processing.
 
 ✖ B: Lambda with Kinesis triggers doesn''t guarantee ordered processing across failures and retries.
@@ -1004,13 +892,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: Manual polling and offset management is error-prone and doesn''t provide the built-in features of KCL.
 
 ✖ D: Firehose is for data delivery, not for ordered stream processing with custom logic.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.37923');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_138', 'LegalDocs Inc needs to implement a feature where clients can download their legal documents as a ZIP file containing multiple S3 objects. The ZIP file should be generated on-demand. What is the MOST cost-effective solution?', '{"A": "Pre-generate ZIP files for all clients and store them in S3.", "B": "Use Lambda to read S3 objects, create ZIP in memory, and return via API Gateway.", "C": "Use EC2 with Auto Scaling to generate ZIP files on demand.", "D": "Use Lambda to generate presigned URLs for S3 objects and let the client create the ZIP."}', 'B', '✔ B is correct: Lambda can efficiently generate ZIP files on-demand, reading from S3 and streaming the response through API Gateway. This serverless approach minimizes costs as you only pay for actual usage.
-
-✖ A: Pre-generating files wastes storage and may create outdated archives.
-
-✖ C: EC2 instances would be overkill and more expensive for sporadic ZIP generation.
-
-✖ D: While efficient, this pushes complexity to the client and may not be feasible for all client types.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.383365');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_139', 'PaymentGateway is implementing a webhook endpoint that receives notifications from an external payment processor.', '{"A": "Increase the API Gateway timeout to 30 seconds.", "B": "Use Lambda with asynchronous invocation.", "C": "Receive the webhook with Lambda, send to SQS, and return immediately.", "D": "Use EC2 with a load balancer instead of Lambda."}', 'C', '✔ C is correct: This pattern (webhook -> Lambda -> SQS -> processing Lambda) allows immediate response to the webhook while ensuring reliable asynchronous processing. SQS provides durability and retry capabilities.
 
 ✖ A: API Gateway has a maximum timeout of 29 seconds, but keeping connections open this long is inefficient and may cause client timeouts.
@@ -1025,20 +906,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: RDS read replicas are for scaling reads, not for offline synchronization.
 
 ✖ D: S3 versioning is for object versioning, not for structured data synchronization with conflict resolution.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.39159');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_142', 'DataCorp needs to implement a solution that processes CSV files uploaded to S3, validates the data, transforms it, and loads it into a DynamoDB table. Some files are large (up to 1 GB). What is the BEST approach?', '{"A": "Use S3 event notifications to trigger a Lambda function that processes the entire file.", "B": "Use AWS Glue for ETL processing.", "C": "Use S3 event to trigger Step Functions that orchestrate multiple Lambda functions for chunked processing.", "D": "Use Kinesis Data Firehose with data transformation."}', 'B', '✔ B is correct: AWS Glue is purpose-built for ETL operations, can handle large files efficiently, provides built-in transformations, and can write directly to DynamoDB. It''s the most appropriate service for this use case.
-
-✖ A: Lambda has memory and time limits that make processing 1 GB files challenging.
-
-✖ C: While this could work, it adds complexity compared to using a purpose-built ETL service.
-
-✖ D: Firehose is for streaming data, not for processing uploaded CSV files.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.400473');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_143', 'OrderFlow Inc is implementing a feature that requires generating unique, sequential order numbers for their e-commerce application. The system must handle high concurrency during Black Friday sales and ensure no duplicates. What is the BEST approach?', '{"A": "Use DynamoDB atomic counters.", "B": "Use UUID generation in the application code.", "C": "Use RDS with auto-increment columns.", "D": "Use timestamp-based IDs with random suffixes."}', 'A', '✔ A is correct: DynamoDB atomic counters provide consistent, sequential number generation even under high concurrency. The UpdateItem operation with ADD ensures atomicity without race conditions.
-
-✖ B: UUIDs are not sequential and don''t meet the requirement for order numbers.
-
-✖ C: RDS auto-increment can work but may become a bottleneck under high concurrency and doesn''t scale as well as DynamoDB.
-
-✖ D: Timestamp-based IDs might have collisions under high concurrency and aren''t truly sequential.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.404886');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_144', 'EmailService Pro needs to implement a solution that sends email notifications to users. The system must handle bounces and complaints appropriately to maintain sender reputation.', '{"A": "Amazon SES with SNS notifications for bounce and complaint handling.", "B": "Amazon SNS with email subscriptions.", "C": "Lambda function using SMTP to send emails.", "D": "Amazon WorkMail for automated email sending."}', 'B', '✔ B is correct: WebSocket connections provide real-time, bidirectional communication. This allows the server to push updates immediately when available, providing the best user experience with minimal latency.
 
 ✖ A: Polling every 5 seconds creates unnecessary load and has inherent latency.
@@ -1060,13 +927,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ C: Batch processing with hourly runs creates unacceptable delays for users.
 
 ✖ D: Kinesis is for streaming data, not for file processing workflows.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.417445');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_147', 'GraphQL Hub is implementing a GraphQL API that needs to aggregate data from multiple microservices and databases. The API must support real-time subscriptions for live updates. Which AWS service is MOST suitable?', '{"A": "API Gateway with REST APIs and Lambda integration.", "B": "AWS AppSync with resolvers for different data sources.", "C": "Application Load Balancer with target groups for each microservice.", "D": "Amazon MQ for message-based integration."}', 'B', '✔ B is correct: AWS AppSync is a managed GraphQL service that supports multiple data sources (DynamoDB, Lambda, HTTP endpoints) and provides built-in real-time subscription capabilities.
-
-✖ A: API Gateway REST APIs don''t provide GraphQL or built-in subscription support.
-
-✖ C: ALB is for load balancing, not for GraphQL API implementation.
-
-✖ D: Amazon MQ is for message queuing, not for GraphQL APIs.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.421994');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_148', 'GameTech Studios is building a mobile gaming platform that processes user-uploaded profile pictures. Their Lambda function occasionally fails when processing large images that exceed the 15-minute timeout limit.', '{"A": "Increase the Lambda function timeout to the maximum of 15 minutes and add more memory.", "B": "Use S3 Event Notifications to trigger an SQS queue, then have the Lambda function poll the queue with a longer visibility timeout.", "C": "Implement AWS Step Functions to orchestrate multiple Lambda functions, breaking the processing into smaller tasks.", "D": "Use EC2 instances with Auto Scaling instead of Lambda for image processing."}', 'C', '✔ C is correct: AWS Step Functions allows you to break down complex workflows into smaller, manageable tasks. This approach enables you to handle large images by splitting the processing across multiple Lambda invocations, each handling a specific part of the workflow (e.g., download, resize, metadata extraction, storage).
 
 ✖ A: While increasing timeout and memory might help with some images, it doesn''t solve the fundamental issue of processing very large files that might still exceed the 15-minute limit.
@@ -1088,125 +948,6 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ B: While DynamoDB can work, it''s not optimized for leaderboard queries that require sorting and ranking operations.
 
 ✖ D: Aurora Serverless would be more expensive and less performant than an in-memory solution for this use case.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.435203');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_151', 'CloudCart, an e-commerce platform, is implementing a microservices architecture where their Order Service needs to call their Inventory Service.', '{"A": "Implement exponential backoff with jitter and circuit breaker pattern.", "B": "Use synchronous calls with increased timeout values.", "C": "Deploy multiple instances of the Inventory Service behind a load balancer.", "D": "Cache all responses from the Inventory Service indefinitely."}', 'B', '✔ B is correct: ElastiCache provides a fast, managed in-memory data store perfect for session management. It''s accessible from all EC2 instances and provides the performance needed for session operations.
-
-✖ A: Sticky sessions don''t provide failover capability; if an instance fails, the session data is lost.
-
-✖ C: Local storage isn''t shared across instances and EBS snapshots aren''t suitable for real-time session management.
-
-✖ D: S3 has higher latency and isn''t optimized for the frequent read/write operations typical of session management.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.439341');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_152', 'EduTech Solutions is building a learning management system that needs to store user session data. The application runs on multiple EC2 instances behind an Application Load Balancer.', '{"A": "Enable sticky sessions on the Application Load Balancer.", "B": "Store session data in Amazon ElastiCache.", "C": "Use local instance storage with EBS snapshots.", "D": "Store session data in Amazon S3."}', 'B', '✔ B is correct: ElastiCache provides a fast, managed in-memory data store perfect for session management. It''s accessible from all EC2 instances and provides the performance needed for session operations.
-
-✖ A: Sticky sessions don''t provide failover capability; if an instance fails, the session data is lost.
-
-✖ C: Local storage isn''t shared across instances and EBS snapshots aren''t suitable for real-time session management.
-
-✖ D: S3 has higher latency and isn''t optimized for the frequent read/write operations typical of session management.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.443595');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_153', 'HealthCare Connect needs to process medical records from an SQS queue using Lambda functions. The messages contain patient data updates that must be processed in the exact chronological order they were received.', '{"A": "Use a standard SQS queue with Lambda reserved concurrency set to 1.", "B": "Use a FIFO SQS queue with Lambda reserved concurrency set to 1.", "C": "Use a standard SQS queue with message group IDs.", "D": "Use multiple SQS queues, one for each type of medical record."}', 'B', '✔ B is correct: FIFO queues guarantee message ordering, and setting Lambda reserved concurrency to 1 ensures only one function executes at a time, maintaining the processing order.
-
-✖ A: Standard queues don''t guarantee message ordering, even with concurrency set to 1.
-
-✖ C: Message group IDs are a feature of FIFO queues, not standard queues.
-
-✖ D: Multiple queues would complicate the architecture and wouldn''t guarantee cross-queue ordering.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.447643');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_154', 'MediaStream Corp is implementing a feature that allows content creators to upload large video files (up to 5 GB) to S3. The application needs to provide progress updates to the user interface during upload. What is the MOST efficient approach?', '{"A": "Use S3 Transfer Acceleration with single PUT operations.", "B": "Implement multipart upload with presigned URLs and client-side progress tracking.", "C": "Upload to EC2 first, then copy to S3 using AWS CLI.", "D": "Use API Gateway with Lambda to stream the upload to S3."}', 'B', '✔ B is correct: Multipart upload is designed for large files, allows parallel uploads, provides better error recovery, and enables progress tracking. Presigned URLs allow direct client-to-S3 uploads without proxying through your application.
-
-✖ A: Single PUT operations are limited to 5 GB but don''t provide progress tracking capabilities and are less reliable for large files.
-
-✖ C: This adds unnecessary complexity, latency, and potential failure points.
-
-✖ D: API Gateway has payload size limits (10 MB) and Lambda has execution time limits, making this approach unsuitable.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.452082');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_155', 'AlertSystem Inc is building a notification system that needs to send messages to multiple subscribers through different channels (SMS, email, mobile push).', '{"A": "Amazon SNS with multiple topics and subscription filters.", "B": "Amazon SQS with multiple queues for different priority levels.", "C": "Amazon EventBridge with rules routing to different targets.", "D": "AWS Step Functions orchestrating multiple Lambda functions."}', 'A', '✔ A is correct: SNS is designed for pub/sub messaging and natively supports multiple protocols (SMS, email, push notifications). Topics can be used to separate critical and batch messages, while subscription filters enable fine-grained routing.
-
-✖ B: SQS is for point-to-point messaging and doesn''t natively support multiple protocols like SMS and email.
-
-✖ C: EventBridge is better suited for application integration and event-driven architectures, not for multi-channel notifications.
-
-✖ D: Step Functions would add unnecessary complexity for a straightforward pub/sub scenario.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.456151');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_156', 'RetailSearch needs to implement a search feature for their product catalog containing millions of items. The search must support full-text search, faceted search by category/brand/price, and autocomplete functionality.', '{"A": "Amazon DynamoDB with Global Secondary Indexes.", "B": "Amazon RDS with full-text search indexes.", "C": "Amazon OpenSearch Service (formerly Elasticsearch).", "D": "Amazon CloudSearch."}', 'C', '✔ C is correct: OpenSearch Service provides powerful full-text search capabilities, faceted search, and autocomplete features out of the box. It''s designed for complex search requirements and can handle large datasets efficiently.
-
-✖ A: DynamoDB is not designed for full-text search and doesn''t support the required search features natively.
-
-✖ B: RDS full-text search is limited compared to dedicated search services and doesn''t provide faceted search or autocomplete.
-
-✖ D: CloudSearch is a simpler service that, while capable, doesn''t offer the same level of features and flexibility as OpenSearch.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.462383');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_157', 'WeatherApp Corp is creating a Lambda function that needs to access a third-party weather API requiring an API key. What is the MOST secure way to store and retrieve this API key?', '{"A": "Hard-code the API key in the Lambda function code.", "B": "Store the API key as a Lambda environment variable.", "C": "Store the API key in AWS Systems Manager Parameter Store as a SecureString.", "D": "Store the API key in a DynamoDB table with encryption enabled."}', 'C', '✔ C is correct: Parameter Store with SecureString provides encryption at rest using AWS KMS, access control through IAM, and audit trails through CloudTrail. It''s designed specifically for storing configuration data and secrets.
-
-✖ A: Hard-coding secrets is a security anti-pattern and makes rotation difficult.
-
-✖ B: While environment variables can be encrypted, they''re visible in the Lambda console and don''t provide the same level of security and audit capabilities.
-
-✖ D: DynamoDB isn''t designed for secret storage and adds unnecessary complexity.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.46782');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_158', 'IoT Analytics is building a data processing pipeline that reads from a Kinesis Data Stream. The application needs to process sensor records in order within each device ID and must handle failures gracefully.', '{"A": "Use Kinesis Client Library (KCL) with checkpoint management.", "B": "Use Lambda with Kinesis triggers and DLQ configuration.", "C": "Poll Kinesis directly using the AWS SDK with manual offset management.", "D": "Use Kinesis Data Firehose to ensure ordered processing."}', 'A', '✔ A is correct: KCL handles complex tasks like load balancing across multiple instances, checkpointing for fault tolerance, and ensures ordered processing within partition keys. It''s the recommended approach for complex stream processing.
-
-✖ B: Lambda with Kinesis triggers doesn''t guarantee ordered processing across failures and retries.
-
-✖ C: Manual polling and offset management is error-prone and doesn''t provide the built-in features of KCL.
-
-✖ D: Firehose is for data delivery, not for ordered stream processing with custom logic.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.472408');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_159', 'LegalDocs Inc needs to implement a feature where clients can download their legal documents as a ZIP file containing multiple S3 objects. The ZIP file should be generated on-demand. What is the MOST cost-effective solution?', '{"A": "Pre-generate ZIP files for all clients and store them in S3.", "B": "Use Lambda to read S3 objects, create ZIP in memory, and return via API Gateway.", "C": "Use EC2 with Auto Scaling to generate ZIP files on demand.", "D": "Use Lambda to generate presigned URLs for S3 objects and let the client create the ZIP."}', 'B', '✔ B is correct: Lambda can efficiently generate ZIP files on-demand, reading from S3 and streaming the response through API Gateway. This serverless approach minimizes costs as you only pay for actual usage.
-
-✖ A: Pre-generating files wastes storage and may create outdated archives.
-
-✖ C: EC2 instances would be overkill and more expensive for sporadic ZIP generation.
-
-✖ D: While efficient, this pushes complexity to the client and may not be feasible for all client types.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.476696');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_160', 'PaymentGateway is implementing a webhook endpoint that receives notifications from an external payment processor.', '{"A": "Increase the API Gateway timeout to 30 seconds.", "B": "Use Lambda with asynchronous invocation.", "C": "Receive the webhook with Lambda, send to SQS, and return immediately.", "D": "Use EC2 with a load balancer instead of Lambda."}', 'C', '✔ C is correct: This pattern (webhook -> Lambda -> SQS -> processing Lambda) allows immediate response to the webhook while ensuring reliable asynchronous processing. SQS provides durability and retry capabilities.
-
-✖ A: API Gateway has a maximum timeout of 29 seconds, but keeping connections open this long is inefficient and may cause client timeouts.
-
-✖ B: Asynchronous Lambda invocation doesn''t allow you to return a custom response to the webhook caller.
-
-✖ D: EC2 would be overengineered and more expensive for this use case.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.480819');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_161', 'SocialMedia App needs to implement rate limiting for their REST API to prevent abuse. The API should allow 1000 requests per hour per user, with the ability to burst up to 50 requests.', '{"A": "Use AWS WAF with rate-based rules.", "B": "Implement a token bucket algorithm in Lambda with ElastiCache.", "C": "Use API Gateway usage plans with API keys.", "D": "Implement rate limiting in the application code with DynamoDB counters."}', 'C', '✔ C is correct: API Gateway usage plans provide built-in rate limiting with configurable rates and burst limits. This is a managed solution that doesn''t require custom implementation.
-
-✖ A: WAF rate-based rules are IP-based, not user-based, and don''t provide the fine-grained control needed.
-
-✖ B: While this would work, it requires custom implementation when a built-in solution exists.
-
-✖ D: DynamoDB counters would work but add latency and complexity compared to the built-in solution.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.484825');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_163', 'DataCorp needs to implement a solution that processes CSV files uploaded to S3, validates the data, transforms it, and loads it into a DynamoDB table. Some files are large (up to 1 GB). What is the BEST approach?', '{"A": "Use S3 event notifications to trigger a Lambda function that processes the entire file.", "B": "Use AWS Glue for ETL processing.", "C": "Use S3 event to trigger Step Functions that orchestrate multiple Lambda functions for chunked processing.", "D": "Use Kinesis Data Firehose with data transformation."}', 'B', '✔ B is correct: AWS Glue is purpose-built for ETL operations, can handle large files efficiently, provides built-in transformations, and can write directly to DynamoDB. It''s the most appropriate service for this use case.
-
-✖ A: Lambda has memory and time limits that make processing 1 GB files challenging.
-
-✖ C: While this could work, it adds complexity compared to using a purpose-built ETL service.
-
-✖ D: Firehose is for streaming data, not for processing uploaded CSV files.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.494555');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_164', 'OrderFlow Inc is implementing a feature that requires generating unique, sequential order numbers for their e-commerce application. The system must handle high concurrency during Black Friday sales and ensure no duplicates. What is the BEST approach?', '{"A": "Use DynamoDB atomic counters.", "B": "Use UUID generation in the application code.", "C": "Use RDS with auto-increment columns.", "D": "Use timestamp-based IDs with random suffixes."}', 'A', '✔ A is correct: DynamoDB atomic counters provide consistent, sequential number generation even under high concurrency. The UpdateItem operation with ADD ensures atomicity without race conditions.
-
-✖ B: UUIDs are not sequential and don''t meet the requirement for order numbers.
-
-✖ C: RDS auto-increment can work but may become a bottleneck under high concurrency and doesn''t scale as well as DynamoDB.
-
-✖ D: Timestamp-based IDs might have collisions under high concurrency and aren''t truly sequential.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.499673');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_165', 'EmailService Pro needs to implement a solution that sends email notifications to users. The system must handle bounces and complaints appropriately to maintain sender reputation.', '{"A": "Amazon SES with SNS notifications for bounce and complaint handling.", "B": "Amazon SNS with email subscriptions.", "C": "Lambda function using SMTP to send emails.", "D": "Amazon WorkMail for automated email sending."}', 'A', '✔ A is correct: Amazon SES is designed for application email sending with built-in bounce and complaint handling. SNS notifications allow you to process these events and maintain your sender reputation.
-
-✖ B: SNS email subscriptions are for simple notifications, not for application email with bounce handling.
-
-✖ C: Using SMTP directly doesn''t provide built-in bounce and complaint handling.
-
-✖ D: WorkMail is for business email, not for application email sending.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.504362');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_166', 'StockTracker is building a real-time analytics dashboard that displays stock market metrics from multiple data sources. The dashboard needs to update every 5 seconds with minimal latency.', '{"A": "Use API Gateway with Lambda to poll data sources every 5 seconds.", "B": "Implement WebSocket connections with API Gateway and push updates from Lambda.", "C": "Use CloudWatch dashboards with custom metrics.", "D": "Cache data in ElastiCache and poll from the client."}', 'B', '✔ B is correct: WebSocket connections provide real-time, bidirectional communication. This allows the server to push updates immediately when available, providing the best user experience with minimal latency.
-
-✖ A: Polling every 5 seconds creates unnecessary load and has inherent latency.
-
-✖ C: CloudWatch dashboards have update delays and aren''t suitable for real-time requirements.
-
-✖ D: Client-side polling still has latency issues and creates unnecessary requests.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.508371');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_167', 'DocumentConverter needs to implement a file processing system where users upload documents that need to be converted to different formats.', '{"A": "Synchronous processing with Lambda and API Gateway.", "B": "Asynchronous processing with S3, SQS, and Lambda, returning a job ID for status checking.", "C": "Batch processing with AWS Batch running every hour.", "D": "Stream processing with Kinesis Data Streams."}', 'B', '✔ B is correct: Asynchronous processing with job IDs allows immediate response to users while handling variable processing times. Users can check status or be notified when processing completes.
-
-✖ A: Synchronous processing would timeout for large files and provide poor user experience.
-
-✖ C: Batch processing with hourly runs creates unacceptable delays for users.
-
-✖ D: Kinesis is for streaming data, not for file processing workflows.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.512968');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Development_168', 'GraphQL Hub is implementing a GraphQL API that needs to aggregate data from multiple microservices and databases. The API must support real-time subscriptions for live updates. Which AWS service is MOST suitable?', '{"A": "API Gateway with REST APIs and Lambda integration.", "B": "AWS AppSync with resolvers for different data sources.", "C": "Application Load Balancer with target groups for each microservice.", "D": "Amazon MQ for message-based integration."}', 'B', '✔ B is correct: AWS AppSync is a managed GraphQL service that supports multiple data sources (DynamoDB, Lambda, HTTP endpoints) and provides built-in real-time subscription capabilities.
-
-✖ A: API Gateway REST APIs don''t provide GraphQL or built-in subscription support.
-
-✖ C: ALB is for load balancing, not for GraphQL API implementation.
-
-✖ D: Amazon MQ is for message queuing, not for GraphQL APIs.', 'Development', '{exam}', 'medium', 'Developer-Associate/Development question.md', '2026-01-14 03:51:46.517407');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('Deployment_169', 'A security team is implementing security scanning in their deployment pipeline. They need to scan Docker images for vulnerabilities before deployment. What is the MOST appropriate approach?', '{"A": "Use AWS CodeBuild with security scanning plugins.", "B": "Use Amazon ECR with built-in vulnerability scanning.", "C": "Use AWS Security Hub for container security monitoring.", "D": "Use AWS GuardDuty for threat detection during deployment."}', 'A', '✔ A is correct: CodePipeline with CodeBuild provides managed CI/CD that integrates seamlessly with SAM. CloudFormation handles the deployment with built-in rollback capabilities and environment-specific configurations.
 
 ✖ B: While GitHub Actions can work, it requires more custom configuration and doesn''t provide the same level of AWS service integration as CodePipeline.
@@ -1517,6 +1258,8 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 ✖ B: While environment variables can be encrypted, they''re visible in the Lambda console and don''t provide the same level of security and audit capabilities.
 
 ✖ D: DynamoDB isn''t designed for secret storage and adds unnecessary complexity.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.242324');
+INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('2', 'What is DynamoDB?', '{"A": "NoSQL database", "B": "SQL database", "C": "Cache", "D": "Queue"}', 'A', 'DynamoDB is a NoSQL database', 'Development', '{Database}', 'medium', NULL, '2026-01-14 04:14:32.03238');
+INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('3', 'What is IAM?', '{"A": "Database", "B": "Identity management", "C": "Storage", "D": "Compute"}', 'B', 'IAM manages identities and access', 'Security', '{Authentication}', 'medium', NULL, '2026-01-14 04:14:32.0373');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_11', 'IoT Analytics is building a data processing pipeline that reads from a Kinesis Data Stream. The application needs to process sensor records in order within each device ID and must handle failures gracefully.
 
 What is the correct approach?', '{"A": "Use Kinesis Client Library (KCL) with checkpoint management.", "B": "Use Lambda with Kinesis triggers and DLQ configuration.", "C": "Poll Kinesis directly using the AWS SDK with manual offset management.", "D": "Use Kinesis Data Firehose to ensure ordered processing."}', 'A', '✔ A is correct: KCL handles complex tasks like load balancing across multiple instances, checkpointing for fault tolerance, and ensures ordered processing within partition keys. It''s the recommended approach for complex stream processing.
@@ -1630,6 +1373,7 @@ The data must be encrypted at rest and in transit, and the encryption keys must 
 ✖ C: SSE-C requires you to manage and provide your own keys, which doesn''t meet the requirement for AWS-managed keys.
 
 ✖ D: Client-side encryption adds complexity and doesn''t leverage AWS''s managed encryption services.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.29813');
+INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('1', 'What is AWS Lambda?', '{"A": "Container service", "B": "Serverless compute", "C": "Database", "D": "Storage"}', 'B', 'Lambda is a serverless compute service', 'Development', '{Serverless}', 'medium', NULL, '2026-01-14 04:14:32.021059');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_24', 'FinTech API is implementing an API that needs to authenticate users and authorize access to specific financial resources.
 
 The API should validate JWT tokens and check user permissions. What is the MOST efficient approach using AWS services?', '{"A": "Use API Gateway Lambda authorizers to validate JWT tokens and check permissions in DynamoDB.", "B": "Use Amazon Cognito User Pools with API Gateway Lambda authorizers.", "C": "Implement custom JWT validation in each Lambda function backing the API.", "D": "Use AWS IAM roles and policies for API authorization."}', 'B', '✔ B is correct: Cognito User Pools generates and validates JWT tokens, while Lambda authorizers can efficiently check user permissions. This approach leverages managed services and provides good performance through caching.
@@ -2416,138 +2160,6 @@ What is the MOST appropriate approach?', '{"A": "Use CodePipeline with approval 
 
 [SET 2] Domain 3: Deployment
 Lesson Notes', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.695836');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_119', 'A software development team is implementing a CI/CD pipeline for their serverless application using AWS SAM.
-
-They need to deploy to multiple environments with different configurations and ensure zero-downtime deployments. What is the MOST efficient approach?', '{"A": "Use AWS CodePipeline with CodeBuild for SAM builds and CloudFormation for deployment.", "B": "Use GitHub Actions with AWS SAM CLI for deployment across environments.", "C": "Use Jenkins with AWS plugins for building and deploying SAM applications.", "D": "Use AWS Amplify for serverless application deployment and management."}', 'A', '✔ A is correct: CodePipeline with CodeBuild provides managed CI/CD that integrates seamlessly with SAM. CloudFormation handles the deployment with built-in rollback capabilities and environment-specific configurations.
-
-✖ B: While GitHub Actions can work, it requires more custom configuration and doesn''t provide the same level of AWS service integration as CodePipeline.
-
-✖ C: Jenkins requires self-management and doesn''t provide the same level of AWS service integration.
-
-✖ D: Amplify is more suitable for web and mobile applications, not for general serverless applications.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.699418');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_120', 'CloudScale Startup is deploying a multi-container application using Amazon EKS. They need to implement canary deployment to gradually shift traffic to new versions while monitoring for issues. What is the BEST approach?', '{"A": "Use Kubernetes native rolling updates with health checks.", "B": "Use AWS CodeDeploy with EKS canary deployment configuration.", "C": "Use Application Load Balancer with weighted target groups.", "D": "Use Istio service mesh for traffic management and canary deployments."}', 'D', '✔ D is correct: Istio service mesh provides advanced traffic management capabilities including canary deployments, automatic health monitoring, and fine-grained traffic control. It''s specifically designed for Kubernetes environments.
-
-✖ A: Native rolling updates don''t provide the same level of traffic control and monitoring as canary deployments.
-
-✖ B: CodeDeploy with EKS is more suitable for blue-green deployments, not canary deployments.
-
-✖ C: ALB weighted target groups require manual traffic shifting and don''t provide automatic monitoring-based decisions.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.703954');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_121', 'A DevOps team is implementing automated testing for their containerized application. They need to run unit tests, integration tests, and security scans in their CI/CD pipeline. What is the MOST appropriate testing strategy?', '{"A": "Use AWS CodeBuild with multiple build phases for different test types and security scanning.", "B": "Run all tests in a single container during the build process.", "C": "Use separate ECS tasks for each test type and orchestrate with Step Functions.", "D": "Use EC2 instances with Docker for running all tests in parallel."}', 'A', '✔ A is correct: CodeBuild supports multiple build phases that can run different test types sequentially or in parallel. It provides the flexibility to run unit tests, integration tests, and security scans with appropriate timeouts and reporting.
-
-✖ B: Running all tests in a single container would hit timeout limits and doesn''t provide proper isolation between test types.
-
-✖ C: Using separate ECS tasks adds unnecessary complexity for testing orchestration.
-
-✖ D: EC2 instances would be overkill and more expensive for testing compared to CodeBuild.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.707856');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_122', 'A cloud architect needs to manage environment-specific configurations for their Lambda functions across multiple deployment stages.
-
-The configurations include database connection strings, API endpoints, and feature flags. What is the BEST approach?', '{"A": "Use Lambda environment variables with different values for each stage.", "B": "Use AWS Systems Manager Parameter Store with stage-specific parameters and hierarchical organization.", "C": "Use DynamoDB to store configuration data for each environment.", "D": "Use S3 to store configuration files for each deployment stage."}', 'B', '✔ B is correct: Parameter Store provides hierarchical parameter management, encryption, and environment-specific configurations. It integrates well with Lambda and provides secure access to configuration data with proper organization.
-
-✖ A: Environment variables are limited in size and don''t provide the same level of management as Parameter Store.
-
-✖ C: DynamoDB adds unnecessary complexity and cost for configuration management.
-
-✖ D: S3 configuration files require additional parsing and don''t provide the same level of integration.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.711221');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_123', 'A development team is deploying a multi-container application using Docker Compose. They need to deploy this to AWS with minimal changes to their existing Docker configuration and support auto-scaling.
-
-What is the MOST suitable deployment approach?', '{"A": "Use AWS ECS with task definitions converted from Docker Compose and Application Auto Scaling.", "B": "Use AWS EKS with Kubernetes manifests converted from Docker Compose.", "C": "Use AWS App Runner for containerized applications with auto-scaling.", "D": "Use EC2 instances with Docker installed and Docker Compose files."}', 'A', '✔ A is correct: ECS supports Docker Compose files and can convert them to task definitions. Application Auto Scaling provides automatic scaling based on CPU, memory, or custom metrics. This provides the easiest migration path with minimal changes.
-
-✖ B: Converting to Kubernetes manifests requires significant changes and adds complexity.
-
-✖ C: App Runner is more suitable for single-container applications, not multi-container setups.
-
-✖ D: Using EC2 with Docker requires managing the infrastructure and doesn''t provide the same level of orchestration.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.714588');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_124', 'EnterpriseCorp is implementing a deployment strategy for their web application. They need to ensure zero downtime during deployments and have the ability to quickly rollback if issues are detected.
-
-What deployment method should they use?', '{"A": "Use Elastic Beanstalk with rolling deployment.", "B": "Use Elastic Beanstalk with immutable deployment.", "C": "Use Elastic Beanstalk with blue-green deployment.", "D": "Use Elastic Beanstalk with all-at-once deployment."}', 'C', '✔ C is correct: Blue-green deployment creates a new environment alongside the existing one, allows testing before switching traffic, and provides quick rollback capability. This ensures zero downtime and safe deployments.
-
-✖ A: Rolling deployment can cause partial downtime during the deployment process.
-
-✖ B: Immutable deployment is good but doesn''t provide the same level of testing before traffic switch.
-
-✖ D: All-at-once deployment causes downtime and doesn''t provide rollback capability.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.717981');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_125', 'A platform engineering team needs to store application artifacts (JAR files, Docker images, configuration files) for their CI/CD pipeline.
-
-They need version control, security, and easy access for deployment. What AWS service should they use?', '{"A": "Use Amazon S3 with versioning enabled for all artifacts.", "B": "Use Amazon ECR for Docker images and S3 for other artifacts with lifecycle policies.", "C": "Use AWS CodeArtifact for all application artifacts.", "D": "Use DynamoDB to store artifact metadata and S3 for the actual files."}', 'B', '✔ B is correct: ECR is purpose-built for Docker images with built-in security scanning and lifecycle policies. S3 is ideal for other artifacts like JAR files and configuration files, providing cost-effective storage with versioning and lifecycle management.
-
-✖ A: S3 is not optimized for Docker images and doesn''t provide the same level of container-specific features as ECR.
-
-✖ C: CodeArtifact is primarily for package management, not for general artifact storage.
-
-✖ D: DynamoDB is not suitable for storing large binary artifacts.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.721921');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_126', 'A microservices team is implementing a deployment strategy for their API. They want to gradually shift traffic to the new version while monitoring for issues and automatically rollback if error rates exceed thresholds.
-
-What is the MOST appropriate approach?', '{"A": "Use API Gateway with canary deployment configuration and CloudWatch alarms for automatic rollback.", "B": "Use Application Load Balancer with weighted target groups and manual monitoring.", "C": "Use Route 53 with weighted routing policies and health checks.", "D": "Use CloudFront with origin failover configuration."}', 'A', '✔ A is correct: API Gateway supports canary deployments with automatic traffic shifting based on monitoring metrics. CloudWatch alarms can trigger automatic rollback when error rates exceed thresholds, providing comprehensive deployment control.
-
-✖ B: ALB weighted target groups require manual traffic shifting and don''t provide automatic monitoring-based decisions.
-
-✖ C: Route 53 weighted routing doesn''t provide the same level of monitoring and automatic rollback.
-
-✖ D: CloudFront origin failover is for disaster recovery, not for gradual deployment.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.725767');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_127', 'TestPro QA needs to create isolated testing environments for their application. Each environment should have its own database, cache, and resources. What is the MOST cost-effective approach?', '{"A": "Use separate AWS accounts for each environment.", "B": "Use AWS Organizations with separate accounts for each environment.", "C": "Use different VPCs within the same account for each environment with shared resources where appropriate.", "D": "Use different regions for each environment."}', 'C', '✔ C is correct: Using different VPCs within the same account provides isolation while being cost-effective. It allows sharing of some resources (like NAT Gateways) while maintaining environment separation.
-
-✖ A: Separate accounts provide maximum isolation but increase management overhead and cost.
-
-✖ B: Organizations with separate accounts is overkill for testing environments and increases complexity.
-
-✖ D: Different regions add latency and cost without providing significant benefits for testing.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.729372');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_128', 'A site reliability engineering team is implementing monitoring for their deployment pipeline. They need to track deployment success rates, rollback frequency, deployment duration, and application performance metrics.
-
-What AWS services should they use?', '{"A": "Use CloudWatch for deployment metrics and application monitoring, CloudTrail for deployment logs, and X-Ray for performance tracing.", "B": "Use AWS X-Ray for deployment tracing and monitoring.", "C": "Use AWS Config for deployment configuration tracking.", "D": "Use AWS Systems Manager for deployment automation and monitoring."}', 'A', '✔ A is correct: CloudWatch provides deployment metrics and dashboards, CloudTrail logs all deployment API calls, and X-Ray provides application performance monitoring. This combination provides comprehensive deployment monitoring and application observability.
-
-✖ B: X-Ray is for application performance monitoring, not for deployment monitoring.
-
-✖ C: AWS Config tracks resource configuration changes, not deployment metrics.
-
-✖ D: Systems Manager is for automation, not for comprehensive deployment monitoring.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.732996');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_129', 'An infrastructure team is managing their AWS infrastructure using CloudFormation templates. They need to deploy the same infrastructure to multiple environments with different configurations and ensure consistency.
-
-What is the BEST approach?', '{"A": "Create separate CloudFormation templates for each environment.", "B": "Use CloudFormation parameters and conditions to handle environment-specific configurations with nested stacks.", "C": "Use AWS CDK with different stacks for each environment.", "D": "Use Terraform with different variable files for each environment."}', 'B', '✔ B is correct: CloudFormation parameters and conditions allow you to use a single template with environment-specific values. Nested stacks provide modularity and reusability while ensuring consistency across environments.
-
-✖ A: Separate templates increase maintenance overhead and can lead to drift between environments.
-
-✖ C: CDK is a good alternative but requires learning a new framework.
-
-✖ D: Terraform is not an AWS-native solution and adds complexity.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.736885');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_130', 'A release management team needs to implement automatic rollback for their deployment pipeline. The system should rollback if health checks fail, if error rates exceed thresholds, or if performance metrics degrade.
-
-What is the MOST reliable approach?', '{"A": "Use CloudWatch alarms to trigger Lambda functions for rollback.", "B": "Use CodeDeploy with automatic rollback configuration and CloudWatch integration.", "C": "Use Application Load Balancer with health check-based rollback.", "D": "Use Route 53 with health check-based routing changes."}', 'B', '✔ B is correct: CodeDeploy provides built-in automatic rollback capabilities based on health checks and monitoring. It integrates with CloudWatch for comprehensive monitoring and provides reliable rollback mechanisms.
-
-✖ A: Custom Lambda-based rollback requires significant development and may not be as reliable as built-in solutions.
-
-✖ C: ALB health checks don''t provide automatic rollback capabilities.
-
-✖ D: Route 53 health checks are for DNS-level failover, not for deployment rollback.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.741572');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_131', 'GlobalTech Solutions is deploying their application to multiple AWS regions for global availability and disaster recovery. They need to ensure consistent deployment across regions and centralized management.
-
-What is the BEST approach?', '{"A": "Use CloudFormation StackSets for multi-region deployment with centralized management.", "B": "Use separate deployment pipelines for each region.", "C": "Use AWS Global Accelerator for traffic distribution.", "D": "Use Route 53 with latency-based routing."}', 'A', '✔ A is correct: CloudFormation StackSets allows you to deploy the same stack to multiple regions from a central location. It provides consistent deployment, centralized management, and ensures infrastructure consistency across regions.
-
-✖ B: Separate pipelines increase complexity and can lead to inconsistencies between regions.
-
-✖ C: Global Accelerator is for traffic distribution, not for deployment management.
-
-✖ D: Route 53 routing doesn''t address deployment consistency across regions.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.745595');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_132', 'A cybersecurity team is implementing security scanning in their deployment pipeline. They need to scan Docker images for vulnerabilities, check for secrets in code, and validate infrastructure security.
-
-What is the MOST appropriate approach?', '{"A": "Use AWS CodeBuild with security scanning plugins and AWS Security Hub integration.", "B": "Use Amazon ECR with built-in vulnerability scanning and AWS Config for infrastructure validation.", "C": "Use AWS Security Hub for comprehensive security monitoring.", "D": "Use AWS GuardDuty for threat detection during deployment."}', 'B', '✔ B is correct: ECR provides built-in vulnerability scanning for Docker images. AWS Config validates infrastructure security compliance. This combination provides comprehensive security scanning for both containers and infrastructure.
-
-✖ A: CodeBuild plugins require additional configuration and may not provide the same level of scanning as ECR.
-
-✖ C: Security Hub is for overall security posture, not specifically for deployment security scanning.
-
-✖ D: GuardDuty is for threat detection, not for vulnerability scanning of container images.', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.74977');
-INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_133', 'A compliance team needs to implement approval gates in their deployment pipeline. Certain deployments should require manual approval before proceeding to production, and the approval process should be auditable.
-
-What is the MOST appropriate approach?', '{"A": "Use CodePipeline with approval actions and CloudTrail for audit logging.", "B": "Use Lambda functions to send approval notifications via SNS and store approvals in DynamoDB.", "C": "Use AWS Step Functions with manual approval states and CloudWatch for monitoring.", "D": "Use CloudWatch Events to trigger approval workflows."}', 'A', '✔ A is correct: CodePipeline provides built-in approval actions that can require manual approval before proceeding to the next stage. It integrates with IAM for approval permissions and CloudTrail provides comprehensive audit trails.
-
-✖ B: Custom Lambda-based approval requires significant development and doesn''t provide the same level of integration.
-
-✖ C: Step Functions is more complex and not specifically designed for CI/CD approval gates.
-
-✖ D: CloudWatch Events can trigger workflows but doesn''t provide built-in approval mechanisms.
-
-[SET 3] Domain 1: Development with AWS Services
-Lesson Notes', 'Development', '{cloudfluently}', 'medium', 'cloudfluently.md', '2026-01-14 03:56:30.753598');
 INSERT INTO public.questions (id, text, options, correct_answer, explanation, domain, topics, difficulty, source_file, created_at) VALUES ('CloudFluently_134', 'A video processing service needs to transcode uploaded videos into multiple formats and resolutions. The processing can take 10-30 minutes per video and must handle concurrent uploads. What is the MOST scalable architecture?', '{"A": "Use API Gateway with Lambda for synchronous video processing.", "B": "Use S3 event notifications to trigger Step Functions that orchestrate AWS Elemental MediaConvert jobs.", "C": "Use SQS queues with EC2 instances running FFmpeg for video processing.", "D": "Use CloudFront with Lambda@Edge for real-time video transcoding."}', 'B', '✔ B is correct: Step Functions can orchestrate complex video processing workflows with MediaConvert, handle variable processing times, and manage concurrent jobs efficiently. S3 event notifications automatically trigger the workflow when videos are uploaded.
 
 ✖ A: Synchronous processing would timeout for video transcoding and doesn''t scale well for concurrent uploads.
@@ -3062,5 +2674,5 @@ INSERT INTO public.questions (id, text, options, correct_answer, explanation, do
 -- PostgreSQL database dump complete
 --
 
-\unrestrict zcUzGi11y2f7RwWY5WyZXyhfgvUcCGgRmEjBCyY9g1C6HRRCNmshx3zRKiEGeyt
+\unrestrict k6TJApuohiTv6RYxf1M86Io7FIOTn18SVKBrWp0gsJ4etg8Gk0FWTC7Rcb5dBXv
 

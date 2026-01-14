@@ -1,6 +1,6 @@
 # 🎓 AWS Developer Associate Exam Study System
 
-A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam preparation with **447 flashcards** and **401 practice questions** featuring spaced repetition learning (SM-2 algorithm).
+A comprehensive learning platform for AWS Developer Associate (DVA-C02) exam preparation with **447 flashcards** and **349 practice questions** featuring spaced repetition learning (SM-2 algorithm).
 
 **Tech Stack**: Python 3.12 | Django 6.0 | PostgreSQL 16 | Docker | uv
 **Last Updated**: January 2026
@@ -23,7 +23,7 @@ make start
 make stop
 ```
 
-**Database is automatically seeded** with 401 questions + 447 flashcards on first start.
+**Database is automatically seeded** with 349 questions + 447 flashcards on first start.
 
 ---
 
@@ -35,11 +35,12 @@ make stop
 - **Smart Scheduling**: Cards return at optimal intervals based on performance
 - **Progress Tracking**: Struggling → Learning → Progressing → Mastered
 
-### 📝 Practice Quizzes (401 questions)
-- **4 Exam Domains**: Development (281), Security (52), Deployment (32), Optimization (36)
+### 📝 Practice Quizzes (349 questions)
+- **4 Exam Domains**: Development (229), Security (52), Deployment (32), Optimization (36)
 - **Real-time Feedback**: Immediate answer validation with detailed explanations
 - **Session Management**: Save, pause, resume, or abandon quiz sessions
 - **Source**: AWS Developer Associate resources + CloudFluently practice exams
+- **Quality**: All duplicates removed, avg 525 chars explanation per question
 
 ### 📊 Progress Analytics
 - **Unified Dashboard**: Flashcard and quiz progress by domain
@@ -65,7 +66,7 @@ make start-console      # Start with logs in foreground
 # Database management
 make reset-db           # Reset database and reseed from backups
 make seed-db            # Seed database from backups/final/
-make seed-questions     # Load 401 questions only
+make seed-questions     # Load 349 questions only
 make seed-flashcards    # Load 447 flashcards only
 
 # Testing & Quality
@@ -89,8 +90,8 @@ docker compose logs -f web  # View live logs
 ```
 
 **Backups Location**: `backups/final/`
-- `questions_final.sql` (533KB, 401 questions with full explanations)
-- `flashcards_final.sql` (851KB, 447 flashcards with SM-2 data)
+- `questions_final.sql` (456KB, 349 questions with full explanations, no duplicates)
+- `flashcards_final.sql` (832KB, 447 flashcards with SM-2 data)
 
 ---
 

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict GWrkiP6BfMCHGw3lPBqMJ6kqjciKsevAzMSrXTeY2HTAytndekOcePminKVVLjt
+\restrict MO7EjCS7IvyvN8umaSd54DO9piNOroXwQxiJVlrym6ruyQfjRawB3NIp09ScsKf
 
 -- Dumped from database version 16.11
 -- Dumped by pg_dump version 16.11
@@ -90,6 +90,12 @@ Cold starts: occur when Lambda initializes a new environment, adding latency, wh
 • "Lambda Power Tuning ;;- Optimize memory and CPU allocation."
 • "CloudWatch metrics - Monitor latency and cold start frequency."
 • "Initialization optimization - Reduce static startup tasks."', 'Development', '{}', 2.18, 1, 1, '2026-01-14 01:25:04.339562', '2026-01-15 01:25:04.339562', '2026-01-13 22:44:51.948601', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2d636735-4203-4c2b-8eae-3603868db9de', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', '**Messaging vs streaming**
+
+summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:22.233723', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('80f3b5d5-543f-4452-acb8-fe2288c07f75', 'fc_resources_observability_eventbridge_amazon_eventbridge_advanced_event_patterns_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_advanced_event_patterns_md', '**Amazon Eventbridge Advanced Event Patterns**
+
+context:: EventBridge Advanced Event Patterns enable fine-grained filtering of events based on complex matching rules, allowing precise routing to targets and reducing unnecessary processing in event-driven architectures.', 'context:: EventBridge Advanced Event Patterns enable fine-grained filtering of events based on complex matching rules, allowing precise routing to targets and reducing unnecessary processing in event-driven architectures.', 'Troubleshooting and Optimization', '{}', 2.18, 1, 1, '2026-01-14 03:52:15.338473', '2026-01-15 03:52:15.338473', '2026-01-14 00:06:20.786153', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('495c7dd2-2251-4ae7-9cf2-d4d8931da49a', 'fc_resources_containers_eks_operations_karpenter_basics_md', 'fc_resources_containers_eks_operations_karpenter_basics_md', '**Karpenter basics**
 
 What if your cluster could provision the *perfect* node, just in time, for every workload? That''s the magic of Karpenter. Unlike the traditional Cluster Autoscaler, which manages groups of similar nodes, Karpenter is a flexible, intent-driven node provisioner. It observes pending pods and makes intelligent, real-time decisions to launch the most efficient and cost-effective instance, revolutionizing cluster autoscaling with its speed and efficiency.', '**Best Practices:**
@@ -109,13 +115,7 @@ The company replaced dozens of complex Managed Node Groups with a single Karpent
 - "Karpenter - An open-source, flexible, high-performance Kubernetes cluster autoscaler built by AWS that provisions new nodes in response to unschedulable pods."
 • "Provisioner - A Karpenter CRD that defines a set of rules and constraints for how new nodes should be provisioned (e.g., allowed instance types, taints, startup scripts)."
 • "Consolidation - A key feature of Karpenter that allows it to actively monitor the cluster and replace or terminate nodes to reduce cost and improve utilization."
-• "Intent-driven Provisioning - The core concept of Karpenter. It provisions nodes based on the declared intent (the pod spec) of the workload itself, rather than on abstract group metrics."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:21.981744', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2d636735-4203-4c2b-8eae-3603868db9de', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', '**Messaging vs streaming**
-
-summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:22.233723', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('80f3b5d5-543f-4452-acb8-fe2288c07f75', 'fc_resources_observability_eventbridge_amazon_eventbridge_advanced_event_patterns_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_advanced_event_patterns_md', '**Amazon Eventbridge Advanced Event Patterns**
-
-context:: EventBridge Advanced Event Patterns enable fine-grained filtering of events based on complex matching rules, allowing precise routing to targets and reducing unnecessary processing in event-driven architectures.', 'context:: EventBridge Advanced Event Patterns enable fine-grained filtering of events based on complex matching rules, allowing precise routing to targets and reducing unnecessary processing in event-driven architectures.', 'Troubleshooting and Optimization', '{}', 2.18, 1, 1, '2026-01-14 03:52:15.338473', '2026-01-15 03:52:15.338473', '2026-01-14 00:06:20.786153', 0);
+• "Intent-driven Provisioning - The core concept of Karpenter. It provisions nodes based on the declared intent (the pod spec) of the workload itself, rather than on abstract group metrics."', 'Development', '{}', 2.36, 1, 1, '2026-01-14 04:15:53.68834', '2026-01-15 04:15:53.68834', '2026-01-14 00:06:21.981744', 1);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('05576538-6855-405d-b652-7dc3382bcbf9', 'fc_aws_exam_resources_serverless_scaling_constraints_md', 'fc_aws_exam_resources_serverless_scaling_constraints_md', '**Scaling constraints**
 
 summary:: Scaling constraints define the boundaries of serverless elasticity. Think of them as the guardrails on a highway—without them, traffic (requests) could overwhelm downstream systems. Reflect: are your workloads tuned to respect concurrency limits and downstream capacity, or do they risk hitting invisible walls?', 'summary:: Scaling constraints define the boundaries of serverless elasticity. Think of them as the guardrails on a highway—without them, traffic (requests) could overwhelm downstream systems. Reflect: are your workloads tuned to respect concurrency limits and downstream capacity, or do they risk hitting invisible walls?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:22.309123', 0);
@@ -10162,5 +10162,5 @@ summary:: Validation ensures CloudFormation templates are syntactically correct,
 -- PostgreSQL database dump complete
 --
 
-\unrestrict GWrkiP6BfMCHGw3lPBqMJ6kqjciKsevAzMSrXTeY2HTAytndekOcePminKVVLjt
+\unrestrict MO7EjCS7IvyvN8umaSd54DO9piNOroXwQxiJVlrym6ruyQfjRawB3NIp09ScsKf
 
