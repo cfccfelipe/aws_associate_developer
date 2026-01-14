@@ -7,6 +7,7 @@ and answer validation logic.
 
 import random
 import uuid
+from contextlib import suppress
 from datetime import datetime
 
 from core.commons.exceptions import (
@@ -80,16 +81,14 @@ class QuizServiceImpl(QuizServicePort):
         # First, try to get due questions (those that need review)
         due_question_dicts = []
         if hasattr(self.repository, "get_due_questions"):
-            try:
+            # If get_due_questions fails, continue with normal flow
+            with suppress(Exception):
                 due_question_dicts = self.repository.get_due_questions(
                     limit=count,
                     domain=domain,
                     topic=topic,
                     difficulty=difficulty,
                 )
-            except Exception:
-                # If get_due_questions fails, continue with normal flow
-                pass
 
         # If we don't have enough due questions, supplement with regular questions
         remaining_count = count - len(due_question_dicts)
@@ -492,11 +491,9 @@ class QuizServiceImpl(QuizServicePort):
         question.review(is_correct)
 
         # Save updated question back to repository
-        try:
+        # If update fails, log but don't block the quiz flow
+        with suppress(Exception):
             self.repository.update_question(question)
-        except Exception:
-            # If update fails, log but don't block the quiz flow
-            pass
 
         # Record attempt if repository available
         if self.attempt_repo:

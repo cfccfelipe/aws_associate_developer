@@ -338,7 +338,8 @@ class FlashcardApplicationService:
                 quiz_attempts_today = cur.fetchone()["count"]
 
                 cur.execute(
-                    "SELECT COUNT(*) as count FROM question_attempts WHERE DATE(timestamp) = CURRENT_DATE AND is_correct = true"
+                    "SELECT COUNT(*) as count FROM question_attempts "
+                    "WHERE DATE(timestamp) = CURRENT_DATE AND is_correct = true"
                 )
                 correct_quiz_answers_today = cur.fetchone()["count"]
 
@@ -419,7 +420,8 @@ class FlashcardApplicationService:
 
                     # If there are quiz questions, calculate quiz weight based on coverage
                     if row["quiz_questions"] > 0 and row["quiz_attempts"] > 0:
-                        # Quiz weight: min(0.4, attempts/questions * 0.4) to max out at 40% when all questions attempted
+                        # Quiz weight: min(0.4, attempts/questions * 0.4)
+                        # Max out at 40% when all questions attempted
                         quiz_coverage = min(1.0, row["quiz_attempts"] / row["quiz_questions"])
                         quiz_weight = 0.4 * quiz_coverage
                         flashcard_weight = 1.0 - quiz_weight
