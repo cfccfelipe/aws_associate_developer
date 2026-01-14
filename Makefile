@@ -1,5 +1,8 @@
 .PHONY: help install setup run test clean migrate shell parse-questions docker-build docker-up docker-down docker-logs start stop test-unit test-integration test-api
 
+# UV command - can be overridden with make UV=uv
+UV ?= ~/.local/bin/uv
+
 # Colors for output
 BLUE := \033[0;34m
 GREEN := \033[0;32m
@@ -24,7 +27,7 @@ help: ## Show this help message
 
 install: ## Install all dependencies with uv
 	@echo "$(BLUE)Installing dependencies with uv...$(NC)"
-	~/.local/bin/uv sync
+	$(UV) sync
 	@echo "$(GREEN)✓ Dependencies installed$(NC)"
 
 setup: install parse-questions migrate ## Complete setup (install, parse questions, migrate DB)
@@ -118,53 +121,53 @@ install-project: start migrate seed-db ## Complete project installation (start c
 
 migrate: ## Run Django database migrations
 	@echo "$(BLUE)Running database migrations...$(NC)"
-	cd src/application && ~/.local/bin/uv run python manage.py makemigrations
-	cd src/application && ~/.local/bin/uv run python manage.py migrate
+	cd src/application && $(UV) run python manage.py makemigrations
+	cd src/application && $(UV) run python manage.py migrate
 	@echo "$(GREEN)✓ Database migrated$(NC)"
 
 run: ## Start the Django development server
 	@echo "$(BLUE)Starting Django development server...$(NC)"
 	@echo "$(YELLOW)Access the application at: http://localhost:8000$(NC)"
-	cd src/application && ~/.local/bin/uv run python manage.py runserver
+	cd src/application && $(UV) run python manage.py runserver
 
 run-prod: ## Start the Django server for production (with gunicorn)
 	@echo "$(BLUE)Starting production server...$(NC)"
-	cd src/application && ~/.local/bin/uv run gunicorn aws_exam_web.wsgi:application --bind 0.0.0.0:8000
+	cd src/application && $(UV) run gunicorn aws_exam_web.wsgi:application --bind 0.0.0.0:8000
 
 shell: ## Open Django shell
-	cd src/application && ~/.local/bin/uv run python manage.py shell
+	cd src/application && $(UV) run python manage.py shell
 
 createsuperuser: ## Create Django admin superuser
-	cd src/application && ~/.local/bin/uv run python manage.py createsuperuser
+	cd src/application && $(UV) run python manage.py createsuperuser
 
 test: ## Run all tests with pytest
 	@echo "$(BLUE)Running all tests with pytest...$(NC)"
-	~/.local/bin/uv run pytest
+	$(UV) run pytest
 	@echo "$(GREEN)✓ All tests complete$(NC)"
 
 test-unit: ## Run unit tests (domain logic only)
 	@echo "$(BLUE)Running unit tests...$(NC)"
-	~/.local/bin/uv run pytest -m unit
+	$(UV) run pytest -m unit
 	@echo "$(GREEN)✓ Unit tests complete$(NC)"
 
 test-integration: ## Run integration tests (with test database)
 	@echo "$(BLUE)Running integration tests...$(NC)"
-	~/.local/bin/uv run pytest -m integration
+	$(UV) run pytest -m integration
 	@echo "$(GREEN)✓ Integration tests complete$(NC)"
 
 test-api: ## Run API tests (Django views/endpoints)
 	@echo "$(BLUE)Running API tests...$(NC)"
-	~/.local/bin/uv run pytest -m api
+	$(UV) run pytest -m api
 	@echo "$(GREEN)✓ API tests complete$(NC)"
 
 test-coverage: ## Run tests with coverage report
 	@echo "$(BLUE)Running tests with coverage...$(NC)"
-	~/.local/bin/uv run pytest --cov=src --cov-report=term-missing --cov-report=html
+	$(UV) run pytest --cov=src --cov-report=term-missing --cov-report=html
 	@echo "$(GREEN)✓ Coverage report complete. Open htmlcov/index.html to view$(NC)"
 
 lint: ## Run ruff linter and Pylance type checker
 	@echo "$(BLUE)Running ruff linter...$(NC)"
-	~/.local/bin/uv run ruff check src/
+	$(UV) run ruff check src/
 	@echo "$(BLUE)Running Pylance type checker...$(NC)"
 	@echo "$(YELLOW)Note: Pylance runs in VS Code. Run in editor for real-time feedback.$(NC)"
 	@echo "$(YELLOW)To check errors: Open VS Code and view Problems panel$(NC)"
@@ -172,12 +175,12 @@ lint: ## Run ruff linter and Pylance type checker
 
 format: ## Format code with ruff
 	@echo "$(BLUE)Formatting code with ruff...$(NC)"
-	~/.local/bin/uv run ruff format src/
+	$(UV) run ruff format src/
 	@echo "$(GREEN)✓ Formatting complete$(NC)"
 
 format-check: ## Check code formatting without changes
 	@echo "$(BLUE)Checking code formatting...$(NC)"
-	~/.local/bin/uv run ruff format --check src/
+	$(UV) run ruff format --check src/
 
 lint-types: ## Check type errors with pyright (Pylance CLI)
 	@echo "$(BLUE)Running pyright type checker...$(NC)"
@@ -191,7 +194,7 @@ lint-types: ## Check type errors with pyright (Pylance CLI)
 
 lint-fix: ## Run ruff linter and auto-fix issues
 	@echo "$(BLUE)Running ruff linter with auto-fix...$(NC)"
-	~/.local/bin/uv run ruff check --fix src/
+	$(UV) run ruff check --fix src/
 	@echo "$(GREEN)✓ Linting and fixes complete$(NC)"
 
 clean: ## Clean up generated files and cache
@@ -234,7 +237,7 @@ ci-local: ## Run all CI/CD checks locally (same as GitLab CI pipeline)
 	@echo "$(GREEN)✓ Your commit is ready to push$(NC)"
 
 dev-setup: ## Add development dependencies
-	~/.local/bin/uv add --dev pytest pytest-django ipython gunicorn
+	$(UV) add --dev pytest pytest-django ipython gunicorn
 	@echo "$(GREEN)✓ Development tools installed$(NC)"
 
 git-setup: ## Setup git repository

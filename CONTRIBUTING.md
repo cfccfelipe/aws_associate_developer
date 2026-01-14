@@ -80,6 +80,11 @@ This command runs the exact same checks as the GitLab CI pipeline:
 
 If `make ci-local` passes, your commit is ready to push! 🚀
 
+**Note**: If you installed `uv` differently (e.g., via pip), you can override the UV path:
+```bash
+make ci-local UV=uv
+```
+
 ## 🧪 Testing
 
 ### Running Tests

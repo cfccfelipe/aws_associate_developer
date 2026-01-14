@@ -26,8 +26,10 @@ test:
     - apt-get update && apt-get install -y postgresql-client make
     - pip install uv
     - uv sync
+    - export UV=uv
   script:
     - make test
+    - uv run pytest --cov=src --cov-report=xml --cov-report=html
   coverage: '/TOTAL.*\s+(\d+%)$/'
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -43,6 +45,7 @@ test:
         path: coverage.xml
     paths:
       - htmlcov/
+      - coverage.xml
     expire_in: 1 week
 
 # Lint job
@@ -53,6 +56,7 @@ lint:
     - apt-get update && apt-get install -y make
     - pip install uv
     - uv sync
+    - export UV=uv
   script:
     - make lint
   rules:
@@ -69,6 +73,7 @@ format-check:
     - apt-get update && apt-get install -y make
     - pip install uv
     - uv sync
+    - export UV=uv
   script:
     - make format-check
   allow_failure: true
