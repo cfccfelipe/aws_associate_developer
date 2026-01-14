@@ -117,10 +117,27 @@ class QuizApplicationService:
             topic=question_dict["topics"][0] if question_dict.get("topics") else None,
             tags=question_dict.get("topics", []),
             difficulty=question_dict.get("difficulty", "medium"),
+            ease_factor=float(question_dict.get("ease_factor", 2.5)),
+            interval_days=int(question_dict.get("interval_days", 0)),
+            repetitions=int(question_dict.get("repetitions", 0)),
+            last_reviewed=question_dict.get("last_reviewed"),
+            next_review=question_dict.get("next_review"),
+            review_count=int(question_dict.get("review_count", 0)),
+            correct_count=int(question_dict.get("correct_count", 0)),
         )
 
         # Validate answer
         is_correct = question.correct_answer == request_dto.answer
+
+        # Update question SM-2 fields (spaced repetition)
+        question.review(is_correct)
+
+        # Save updated question back to repository
+        try:
+            self.repository.update_question(question)
+        except Exception as e:
+            # Log error but don't block the quiz flow
+            print(f"Error updating question SM-2 fields: {e}")
 
         # Save question attempt to database
         try:

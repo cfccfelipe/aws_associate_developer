@@ -5,7 +5,7 @@ Data Transfer Objects to decouple web layer from domain layer.
 These schemas validate and structure data between views and services.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
@@ -195,6 +195,11 @@ class ProgressDashboardResponse:
     domain_stats: list[DomainStatsResponse]
     calendar_data: list[dict[str, Any]]
     recommendations: list[dict[str, Any]]
+    questions_due: int = 0
+    total_questions: int = 0
+    questions_reviewed: int = 0
+    questions_due_today: int = 0
+    question_progress: dict[str, int] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to dictionary for JSON serialization"""
@@ -213,4 +218,9 @@ class ProgressDashboardResponse:
             "domain_stats": [stat.to_dict() for stat in self.domain_stats],
             "calendar_data": self.calendar_data,
             "recommendations": self.recommendations,
+            "questions_due": self.questions_due,
+            "total_questions": self.total_questions,
+            "questions_reviewed": self.questions_reviewed,
+            "questions_due_today": self.questions_due_today,
+            "question_progress": self.question_progress,
         }

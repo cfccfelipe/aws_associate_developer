@@ -77,41 +77,68 @@ class QuizServiceImpl(QuizServicePort):
         if difficulty is not None and difficulty not in ["easy", "medium", "hard"]:
             raise ValidationError("difficulty", difficulty, "Must be 'easy', 'medium', or 'hard'")
 
-        # Try to get filtered questions with fallback strategy
-        # 1. Try with all specified filters
-        question_dicts = self.repository.get_with_filters(
-            domain=domain,
-            topics=[topic] if topic else None,
-            difficulty=difficulty,
-            shuffle=random_order,
-        )
+        # First, try to get due questions (those that need review)
+        due_question_dicts = []
+        if hasattr(self.repository, "get_due_questions"):
+            try:
+                due_question_dicts = self.repository.get_due_questions(
+                    limit=count,
+                    domain=domain,
+                    topic=topic,
+                    difficulty=difficulty,
+                )
+            except Exception:
+                # If get_due_questions fails, continue with normal flow
+                pass
 
-        # 2. If not enough questions and difficulty was specified, try without difficulty filter
-        if len(question_dicts) < count and difficulty is not None:
-            question_dicts = self.repository.get_with_filters(
+        # If we don't have enough due questions, supplement with regular questions
+        remaining_count = count - len(due_question_dicts)
+        regular_question_dicts = []
+
+        if remaining_count > 0:
+            # Try to get filtered questions with fallback strategy
+            # 1. Try with all specified filters
+            regular_question_dicts = self.repository.get_with_filters(
                 domain=domain,
                 topics=[topic] if topic else None,
-                difficulty=None,  # Remove difficulty filter
+                difficulty=difficulty,
                 shuffle=random_order,
             )
 
-        # 3. If still not enough and topic was specified, try without topic filter
-        if len(question_dicts) < count and topic is not None:
-            question_dicts = self.repository.get_with_filters(
-                domain=domain,
-                topics=None,  # Remove topic filter
-                difficulty=None,  # Keep difficulty filter removed
-                shuffle=random_order,
-            )
+            # 2. If not enough questions and difficulty was specified, try without difficulty filter
+            if len(regular_question_dicts) < remaining_count and difficulty is not None:
+                regular_question_dicts = self.repository.get_with_filters(
+                    domain=domain,
+                    topics=[topic] if topic else None,
+                    difficulty=None,  # Remove difficulty filter
+                    shuffle=random_order,
+                )
 
-        # 4. If still not enough and domain was specified, try with no filters
-        if len(question_dicts) < count and domain is not None:
-            question_dicts = self.repository.get_with_filters(
-                domain=None,  # Remove domain filter
-                topics=None,
-                difficulty=None,
-                shuffle=random_order,
-            )
+            # 3. If still not enough and topic was specified, try without topic filter
+            if len(regular_question_dicts) < remaining_count and topic is not None:
+                regular_question_dicts = self.repository.get_with_filters(
+                    domain=domain,
+                    topics=None,  # Remove topic filter
+                    difficulty=None,  # Keep difficulty filter removed
+                    shuffle=random_order,
+                )
+
+            # 4. If still not enough and domain was specified, try with no filters
+            if len(regular_question_dicts) < remaining_count and domain is not None:
+                regular_question_dicts = self.repository.get_with_filters(
+                    domain=None,  # Remove domain filter
+                    topics=None,
+                    difficulty=None,
+                    shuffle=random_order,
+                )
+
+        # Combine due questions with regular questions
+        # Remove duplicates by filtering out questions already in due list
+        due_ids = {q["id"] for q in due_question_dicts}
+        unique_regular_dicts = [q for q in regular_question_dicts if q["id"] not in due_ids]
+
+        # Combine: due questions first, then regular questions
+        question_dicts = due_question_dicts + unique_regular_dicts[:remaining_count]
 
         # Convert dicts to Question domain objects
         questions = [
@@ -125,6 +152,13 @@ class QuizServiceImpl(QuizServicePort):
                 topic=q["topics"][0] if q.get("topics") else None,  # Use first topic
                 tags=q.get("topics", []),  # Store all topics as tags
                 difficulty=q.get("difficulty", "medium"),
+                ease_factor=float(q.get("ease_factor", 2.5)),
+                interval_days=int(q.get("interval_days", 0)),
+                repetitions=int(q.get("repetitions", 0)),
+                last_reviewed=q.get("last_reviewed"),
+                next_review=q.get("next_review"),
+                review_count=int(q.get("review_count", 0)),
+                correct_count=int(q.get("correct_count", 0)),
             )
             for q in question_dicts
         ]
@@ -442,10 +476,27 @@ class QuizServiceImpl(QuizServicePort):
                 topic=question_result["topics"][0] if question_result.get("topics") else None,
                 tags=question_result.get("topics", []),
                 difficulty=question_result.get("difficulty", "medium"),
+                ease_factor=float(question_result.get("ease_factor", 2.5)),
+                interval_days=int(question_result.get("interval_days", 0)),
+                repetitions=int(question_result.get("repetitions", 0)),
+                last_reviewed=question_result.get("last_reviewed"),
+                next_review=question_result.get("next_review"),
+                review_count=int(question_result.get("review_count", 0)),
+                correct_count=int(question_result.get("correct_count", 0)),
             )
 
         # Check if correct
         is_correct = question.correct_answer == answer_given
+
+        # Update question SM-2 fields (spaced repetition)
+        question.review(is_correct)
+
+        # Save updated question back to repository
+        try:
+            self.repository.update_question(question)
+        except Exception:
+            # If update fails, log but don't block the quiz flow
+            pass
 
         # Record attempt if repository available
         if self.attempt_repo:

@@ -432,6 +432,43 @@ class FlashcardApplicationService:
                     if row["due_count"] > 0
                 ]
 
+                # Questions due for review
+                cur.execute(
+                    """SELECT COUNT(*) as count
+                       FROM questions
+                       WHERE next_review IS NULL OR next_review <= CURRENT_TIMESTAMP"""
+                )
+                questions_due = cur.fetchone()["count"]
+
+                # Total questions and reviewed questions
+                cur.execute("SELECT COUNT(*) as count FROM questions")
+                total_questions = cur.fetchone()["count"]
+
+                cur.execute("SELECT COUNT(*) as count FROM questions WHERE review_count > 0")
+                questions_reviewed = cur.fetchone()["count"]
+
+                cur.execute("SELECT COUNT(*) as count FROM questions WHERE DATE(last_reviewed) = CURRENT_DATE")
+                questions_due_today = cur.fetchone()["count"]
+
+                # Question progress levels (SM-2 states)
+                cur.execute(
+                    """
+                    SELECT
+                        COUNT(*) FILTER (WHERE review_count = 0) as never_reviewed,
+                        COUNT(*) FILTER (WHERE review_count > 0 AND repetitions <= 1) as learning,
+                        COUNT(*) FILTER (WHERE repetitions = 2 OR repetitions = 3) as progressing,
+                        COUNT(*) FILTER (WHERE repetitions >= 4) as mastered
+                    FROM questions
+                """
+                )
+                question_progress_row = cur.fetchone()
+                question_progress = {
+                    "never_reviewed": question_progress_row["never_reviewed"],
+                    "learning": question_progress_row["learning"],
+                    "progressing": question_progress_row["progressing"],
+                    "mastered": question_progress_row["mastered"],
+                }
+
                 return ProgressDashboardResponse(
                     total_cards=total_cards,
                     cards_reviewed_ever=cards_reviewed_ever,
@@ -447,6 +484,11 @@ class FlashcardApplicationService:
                     domain_stats=domain_stats,
                     calendar_data=calendar_data,
                     recommendations=recommendations,
+                    questions_due=questions_due,
+                    total_questions=total_questions,
+                    questions_reviewed=questions_reviewed,
+                    questions_due_today=questions_due_today,
+                    question_progress=question_progress,
                 )
         except Exception:
             # Return empty stats on error
