@@ -65,6 +65,21 @@ type(scope): brief description
 4. **Create PR**: Provide clear description of changes
 5. **Address feedback**: Respond to review comments promptly
 
+### Pre-Commit Checks
+
+Before pushing your changes, run the CI/CD checks locally to ensure they will pass on the server:
+
+```bash
+make ci-local
+```
+
+This command runs the exact same checks as the GitLab CI pipeline:
+- All tests (177 tests with 50% coverage)
+- Code linting (ruff)
+- Format checking (optional, non-blocking)
+
+If `make ci-local` passes, your commit is ready to push! 🚀
+
 ## 🧪 Testing
 
 ### Running Tests

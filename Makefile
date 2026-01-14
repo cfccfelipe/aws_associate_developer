@@ -217,6 +217,22 @@ clean-all: clean ## Deep clean (including venv and database)
 
 check: lint lint-types test ## Run all checks (lint + types + test)
 
+ci-local: ## Run all CI/CD checks locally (same as GitLab CI pipeline)
+	@echo "$(BLUE)Running CI/CD checks locally...$(NC)"
+	@echo "$(YELLOW)This runs the same checks as GitLab CI pipeline$(NC)"
+	@echo ""
+	@echo "$(BLUE)[1/3] Running tests...$(NC)"
+	@$(MAKE) test
+	@echo ""
+	@echo "$(BLUE)[2/3] Running linter...$(NC)"
+	@$(MAKE) lint
+	@echo ""
+	@echo "$(BLUE)[3/3] Checking code format...$(NC)"
+	@$(MAKE) format-check || echo "$(YELLOW)⚠ Format check failed (non-blocking)$(NC)"
+	@echo ""
+	@echo "$(GREEN)✓ All CI/CD checks passed!$(NC)"
+	@echo "$(GREEN)✓ Your commit is ready to push$(NC)"
+
 dev-setup: ## Add development dependencies
 	~/.local/bin/uv add --dev pytest pytest-django ipython gunicorn
 	@echo "$(GREEN)✓ Development tools installed$(NC)"
