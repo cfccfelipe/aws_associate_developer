@@ -64,7 +64,7 @@ DIFFICULTY_LEVELS = ["easy", "medium", "hard"]
 # ============================================================================
 
 # Default number of questions per quiz
-DEFAULT_QUIZ_SIZE = 20
+DEFAULT_QUIZ_SIZE = 5
 
 # Default difficulty if not specified
 DEFAULT_DIFFICULTY = "medium"

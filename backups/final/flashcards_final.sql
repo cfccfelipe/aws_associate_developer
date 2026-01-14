@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict MO7EjCS7IvyvN8umaSd54DO9piNOroXwQxiJVlrym6ruyQfjRawB3NIp09ScsKf
+\restrict RkUdC0AGs7urliMULKhAoefzlxpLOjLhgRVCeMqJyBuvlYpEe09entT7FfIIj8s
 
 -- Dumped from database version 16.11
 -- Dumped by pg_dump version 16.11
@@ -90,9 +90,6 @@ Cold starts: occur when Lambda initializes a new environment, adding latency, wh
 • "Lambda Power Tuning ;;- Optimize memory and CPU allocation."
 • "CloudWatch metrics - Monitor latency and cold start frequency."
 • "Initialization optimization - Reduce static startup tasks."', 'Development', '{}', 2.18, 1, 1, '2026-01-14 01:25:04.339562', '2026-01-15 01:25:04.339562', '2026-01-13 22:44:51.948601', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2d636735-4203-4c2b-8eae-3603868db9de', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', '**Messaging vs streaming**
-
-summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:22.233723', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('80f3b5d5-543f-4452-acb8-fe2288c07f75', 'fc_resources_observability_eventbridge_amazon_eventbridge_advanced_event_patterns_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_advanced_event_patterns_md', '**Amazon Eventbridge Advanced Event Patterns**
 
 context:: EventBridge Advanced Event Patterns enable fine-grained filtering of events based on complex matching rules, allowing precise routing to targets and reducing unnecessary processing in event-driven architectures.', 'context:: EventBridge Advanced Event Patterns enable fine-grained filtering of events based on complex matching rules, allowing precise routing to targets and reducing unnecessary processing in event-driven architectures.', 'Troubleshooting and Optimization', '{}', 2.18, 1, 1, '2026-01-14 03:52:15.338473', '2026-01-15 03:52:15.338473', '2026-01-14 00:06:20.786153', 0);
@@ -116,35 +113,9 @@ The company replaced dozens of complex Managed Node Groups with a single Karpent
 • "Provisioner - A Karpenter CRD that defines a set of rules and constraints for how new nodes should be provisioned (e.g., allowed instance types, taints, startup scripts)."
 • "Consolidation - A key feature of Karpenter that allows it to actively monitor the cluster and replace or terminate nodes to reduce cost and improve utilization."
 • "Intent-driven Provisioning - The core concept of Karpenter. It provisions nodes based on the declared intent (the pod spec) of the workload itself, rather than on abstract group metrics."', 'Development', '{}', 2.36, 1, 1, '2026-01-14 04:15:53.68834', '2026-01-15 04:15:53.68834', '2026-01-14 00:06:21.981744', 1);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('05576538-6855-405d-b652-7dc3382bcbf9', 'fc_aws_exam_resources_serverless_scaling_constraints_md', 'fc_aws_exam_resources_serverless_scaling_constraints_md', '**Scaling constraints**
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('2d636735-4203-4c2b-8eae-3603868db9de', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', 'fc_aws_exam_resources_serverless_messaging_vs_streaming_md', '**Messaging vs streaming**
 
-summary:: Scaling constraints define the boundaries of serverless elasticity. Think of them as the guardrails on a highway—without them, traffic (requests) could overwhelm downstream systems. Reflect: are your workloads tuned to respect concurrency limits and downstream capacity, or do they risk hitting invisible walls?', 'summary:: Scaling constraints define the boundaries of serverless elasticity. Think of them as the guardrails on a highway—without them, traffic (requests) could overwhelm downstream systems. Reflect: are your workloads tuned to respect concurrency limits and downstream capacity, or do they risk hitting invisible walls?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:22.309123', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5c88c54b-debe-41c8-b3d7-67353136a5ad', 'fc_aws_exam_resources_serverless_security_compliance_patterns_md', 'fc_aws_exam_resources_serverless_security_compliance_patterns_md', '**Security compliance patterns**
-
-"Security compliance patterns ensure serverless systems meet regulatory and organizational standards. Think of them as the seatbelts of cloud architecture: invisible when everything works, but critical when risks arise. Reflect: are your workloads proactively aligned with compliance frameworks, or do you scramble to fix gaps after audits?"', '**Best Practices:**
-• Enforce least privilege with IAM policies.
-• Encrypt all sensitive data at rest and in transit.
-• Enable logging and auditing for accountability.
-
-**Key Insight:**
-- Compliance must be proactive, not reactive.
-  - Encryption and least privilege are foundational.
-  - Logging and auditing ensure accountability.
-
-**Use Case:**
-A healthcare provider must process patient data under HIPAA regulations using serverless services. How can compliance patterns ensure both innovation and regulatory adherence?
-
-**Results:**
-- Audit-ready, compliant serverless workflows.
-  - Reduced risk of breaches and fines.
-  - Increased trust with regulators and customers.
-
-**AWS Services:**
-- "IAM - Enforces least privilege access."
-• "KMS - Manages encryption keys."
-• "CloudTrail - Records API calls for auditing."
-• "Config ;; Tracks resource changes for compliance."
-• "Shield/WAF ;; Protects against DDoS and web attacks."', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:22.318782', 0);
+summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'summary:: Messaging and streaming are two paradigms for delivering events. Messaging is like sending letters—discrete, reliable, and retried if lost. Streaming is like a live broadcast—continuous, ordered, and replayable. Reflect: does your system need discrete delivery guarantees or continuous event replay?', 'Development', '{}', 2.18, 1, 1, '2026-01-14 04:23:00.338871', '2026-01-15 04:23:00.338871', '2026-01-14 00:06:22.233723', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('d8aabd55-9db2-472e-abd9-ecddedc4d804', 'fc_developer_associate_1_development_data_stores_rds_and_aurora_design_md', 'fc_developer_associate_1_development_data_stores_rds_and_aurora_design_md', '**RDS and Aurora design**
 
 RDS and Aurora design ensures relational workloads are scalable, resilient, and secure. Like building a library with multiple reading rooms, replication and distributed storage allow many readers without overwhelming one space. Reflect: do your current relational workloads balance throughput, availability, and compliance effectively?', '**Best Practices:**
@@ -239,12 +210,6 @@ Cross-account pipelines enforce isolation while enabling federated deployments. 
 • "S3/KMS policies - Artifact encryption."
 • "Environment isolation - Segregate workloads."
 • "Tagging strategies - Controlled releases."', 'Deployment', '{}', 2.18, 1, 1, '2026-01-14 01:48:59.205254', '2026-01-15 01:48:59.205254', '2026-01-13 22:44:52.04215', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('8e272970-277c-4afa-838f-7c5d561bfecf', 'fc_resources_security_aws_governance_and_multi_account_aws_governance_and_multi_account_md', 'fc_resources_security_aws_governance_and_multi_account_aws_governance_and_multi_account_md', '**AWS Governance and Multi-Account**
-
-summary:: AWS Organizations allows programmatic or console-based creation and management of AWS accounts, grouping them into Organizational Units (OUs), and applying organization-wide policies such as Service Control Policies AWS. It integrates with security, compliance, and cost governance services, and supports delegated administration for distributed operations.', 'summary:: AWS Organizations allows programmatic or console-based creation and management of AWS accounts, grouping them into Organizational Units (OUs), and applying organization-wide policies such as Service Control Policies AWS. It integrates with security, compliance, and cost governance services, and supports delegated administration for distributed operations.', 'Security', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:05:53.518705', 0);
-INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('1f143a27-c452-4a11-9962-c7d5dfa09040', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', '**Amazon Eventbridge Archives And Replays**
-
-- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', '- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:20.797895', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('b6ebfcad-1067-4f69-b117-6d8a37e7e50d', 'fc_resources_observability_ssm_aws_systems_manager_automation_md', 'fc_resources_observability_ssm_aws_systems_manager_automation_md', '**Aws Systems Manager Automation**
 
 - step-name:: Select or create SSM document - step-description:: Use AWS-managed runbooks or develop custom automation documents. - step-importance:: Provides the blueprint for automation. - step-result:: Document ready for execution. - step-pitfalls:: Syntax errors or unsupported actions. - step-traceability:: Document version control. - step-example:: Using `AWS-StopEC2Instance` managed document.', '- step-name:: Select or create SSM document - step-description:: Use AWS-managed runbooks or develop custom automation documents. - step-importance:: Provides the blueprint for automation. - step-result:: Document ready for execution. - step-pitfalls:: Syntax errors or unsupported actions. - step-traceability:: Document version control. - step-example:: Using `AWS-StopEC2Instance` managed document.', 'Troubleshooting and Optimization', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:21.006202', 0);
@@ -305,6 +270,9 @@ Exponential backoff with jitter: spreads retries randomly to avoid synchronized 
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('eeab4d73-187d-488c-88c9-fd661db331c1', 'fc_aws_exam_resources_containers_container_security_isolation_md', 'fc_aws_exam_resources_containers_container_security_isolation_md', '**Container Security Isolation**
 
 summary:: Container security isolation is the invisible armor that protects workloads from each other and the outside world. It defines how processes, networks, and filesystems are segmented to prevent unauthorized access and resource contention. Like a submarine with sealed compartments, each container must be isolated to survive breaches without sinking the whole system. Are your containers truly isolated, or just loosely packed?', 'summary:: Container security isolation is the invisible armor that protects workloads from each other and the outside world. It defines how processes, networks, and filesystems are segmented to prevent unauthorized access and resource contention. Like a submarine with sealed compartments, each container must be isolated to survive breaches without sinking the whole system. Are your containers truly isolated, or just loosely packed?', 'Development', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:21.868934', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('1f143a27-c452-4a11-9962-c7d5dfa09040', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', 'fc_resources_observability_eventbridge_amazon_eventbridge_archives_and_replays_md', '**Amazon Eventbridge Archives And Replays**
+
+- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', '- step-name:: Monitor archive - step-description:: Track stored event count and retention usage. - step-importance:: Ensures storage efficiency and compliance. - step-result:: Optimized archive usage. - step-pitfalls:: Ignoring storage growth leading to cost overruns. - step-traceability:: CloudWatch metrics. - step-example:: Reviewing daily event ingestion metrics.', 'Troubleshooting and Optimization', '{}', 2.18, 1, 1, '2026-01-14 05:59:51.002634', '2026-01-15 05:59:51.002634', '2026-01-14 00:06:20.797895', 0);
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('620deb2f-4775-4459-b36b-ada6d0d1710b', 'fc_developer_associate_1_development_data_stores_caching_strategies_dev_md', 'fc_developer_associate_1_development_data_stores_caching_strategies_dev_md', '**Caching strategies**
 
 Caching strategies accelerate performance by reducing repeated data fetches. Like keeping a water bottle at your desk instead of walking to the kitchen each time, caching saves time and resources. Reflect: do your current workloads avoid stale data while maximizing speed?', '**Best Practices:**
@@ -10156,11 +10124,43 @@ summary:: Stack lifecycle operations ensure that infrastructure changes are cons
 INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('dcafc02c-2fc0-408d-a045-332b71ad6a2c', 'fc_aws_exam_resources_provisioning_template_validation_issues_md', 'fc_aws_exam_resources_provisioning_template_validation_issues_md', '**Template Validation Issues**
 
 summary:: Validation ensures CloudFormation templates are syntactically correct, logically consistent, and compliant with AWS standards, preventing costly deployment failures. Template validation is like a pre-flight checklist—if skipped, the infrastructure may crash before takeoff.', 'summary:: Validation ensures CloudFormation templates are syntactically correct, logically consistent, and compliant with AWS standards, preventing costly deployment failures. Template validation is like a pre-flight checklist—if skipped, the infrastructure may crash before takeoff.', 'Deployment', '{}', 2.50, 0, 0, NULL, '2026-01-14 00:06:59.738064', '2026-01-14 00:06:23.352784', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('05576538-6855-405d-b652-7dc3382bcbf9', 'fc_aws_exam_resources_serverless_scaling_constraints_md', 'fc_aws_exam_resources_serverless_scaling_constraints_md', '**Scaling constraints**
+
+summary:: Scaling constraints define the boundaries of serverless elasticity. Think of them as the guardrails on a highway—without them, traffic (requests) could overwhelm downstream systems. Reflect: are your workloads tuned to respect concurrency limits and downstream capacity, or do they risk hitting invisible walls?', 'summary:: Scaling constraints define the boundaries of serverless elasticity. Think of them as the guardrails on a highway—without them, traffic (requests) could overwhelm downstream systems. Reflect: are your workloads tuned to respect concurrency limits and downstream capacity, or do they risk hitting invisible walls?', 'Development', '{}', 2.18, 1, 1, '2026-01-14 04:34:59.447754', '2026-01-15 04:34:59.447754', '2026-01-14 00:06:22.309123', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('5c88c54b-debe-41c8-b3d7-67353136a5ad', 'fc_aws_exam_resources_serverless_security_compliance_patterns_md', 'fc_aws_exam_resources_serverless_security_compliance_patterns_md', '**Security compliance patterns**
+
+"Security compliance patterns ensure serverless systems meet regulatory and organizational standards. Think of them as the seatbelts of cloud architecture: invisible when everything works, but critical when risks arise. Reflect: are your workloads proactively aligned with compliance frameworks, or do you scramble to fix gaps after audits?"', '**Best Practices:**
+• Enforce least privilege with IAM policies.
+• Encrypt all sensitive data at rest and in transit.
+• Enable logging and auditing for accountability.
+
+**Key Insight:**
+- Compliance must be proactive, not reactive.
+  - Encryption and least privilege are foundational.
+  - Logging and auditing ensure accountability.
+
+**Use Case:**
+A healthcare provider must process patient data under HIPAA regulations using serverless services. How can compliance patterns ensure both innovation and regulatory adherence?
+
+**Results:**
+- Audit-ready, compliant serverless workflows.
+  - Reduced risk of breaches and fines.
+  - Increased trust with regulators and customers.
+
+**AWS Services:**
+- "IAM - Enforces least privilege access."
+• "KMS - Manages encryption keys."
+• "CloudTrail - Records API calls for auditing."
+• "Config ;; Tracks resource changes for compliance."
+• "Shield/WAF ;; Protects against DDoS and web attacks."', 'Development', '{}', 1.96, 1, 1, '2026-01-14 05:16:40.195381', '2026-01-15 05:16:40.195381', '2026-01-14 00:06:22.318782', 0);
+INSERT INTO public.flashcards (id, card_id, question_id, front, back, domain, topics, ease_factor, interval_days, review_count, last_reviewed, next_review, created_at, repetitions) VALUES ('8e272970-277c-4afa-838f-7c5d561bfecf', 'fc_resources_security_aws_governance_and_multi_account_aws_governance_and_multi_account_md', 'fc_resources_security_aws_governance_and_multi_account_aws_governance_and_multi_account_md', '**AWS Governance and Multi-Account**
+
+summary:: AWS Organizations allows programmatic or console-based creation and management of AWS accounts, grouping them into Organizational Units (OUs), and applying organization-wide policies such as Service Control Policies AWS. It integrates with security, compliance, and cost governance services, and supports delegated administration for distributed operations.', 'summary:: AWS Organizations allows programmatic or console-based creation and management of AWS accounts, grouping them into Organizational Units (OUs), and applying organization-wide policies such as Service Control Policies AWS. It integrates with security, compliance, and cost governance services, and supports delegated administration for distributed operations.', 'Security', '{}', 1.96, 1, 1, '2026-01-14 05:16:43.567202', '2026-01-15 05:16:43.567202', '2026-01-14 00:05:53.518705', 0);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict MO7EjCS7IvyvN8umaSd54DO9piNOroXwQxiJVlrym6ruyQfjRawB3NIp09ScsKf
+\unrestrict RkUdC0AGs7urliMULKhAoefzlxpLOjLhgRVCeMqJyBuvlYpEe09entT7FfIIj8s
 

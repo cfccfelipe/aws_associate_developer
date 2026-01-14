@@ -88,7 +88,7 @@ restart: ## Restart application (rebuild containers and start fresh)
 	@echo "$(YELLOW)Access: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)Logs: docker compose logs -f web$(NC)"
 
-seed-questions: ## Load 398 questions from final backup
+seed-questions: ## Load 310 questions from final backup
 	@echo "$(BLUE)Loading questions from backup...$(NC)"
 	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam < backups/final/questions_final.sql
 	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM questions;" | xargs -I {} echo "$(GREEN)✓ {} questions in database$(NC)"
@@ -98,7 +98,7 @@ seed-flashcards: ## Load 447 flashcards from final backup
 	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam < backups/final/flashcards_final.sql
 	@docker compose exec -T postgres psql -U aws_exam_user -d aws_exam -tAc "SELECT COUNT(*) FROM flashcards;" | xargs -I {} echo "$(GREEN)✓ {} flashcards in database$(NC)"
 
-seed-db: seed-questions seed-flashcards ## Load all data (398 questions + 447 flashcards)
+seed-db: seed-questions seed-flashcards ## Load all data (310 questions + 447 flashcards)
 	@echo "$(GREEN)✓ Database fully seeded$(NC)"
 
 reset-db: ## Reset database (clear all tables and reseed)
